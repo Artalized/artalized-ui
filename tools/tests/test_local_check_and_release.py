@@ -11,10 +11,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-"""Tests for the local check and release scripts that replace GitHub Actions.
+"""Tests for the check and release scripts.
 
-The client repository runs no GitHub Actions (REQ-PLATFORM-080 amendment
-A-002): `scripts/check.sh` runs the checks, `scripts/install-hooks.sh` installs an opt-in
+`scripts/check.sh` runs the checks, locally and on GitHub, `scripts/install-hooks.sh` installs an opt-in
 pre-push hook that runs it, and `scripts/release.sh vX.Y.Z` builds, signs, stages, uploads and
 tags a release from the owner's machine.
 
@@ -230,11 +229,14 @@ def _network_calls(calls: list[str]) -> list[str]:
     return [line for line in calls if line.split(" ", 1)[0] in {"ssh", "rsync", "curl"}]
 
 
-class TestNoGitHubActions:
-    def test_the_client_repository_carries_no_github_actions_workflow(self):
-        workflows = REPO_ROOT / ".github" / "workflows"
-        found = sorted(workflows.glob("*.y*ml")) if workflows.is_dir() else []
-        assert found == []
+class TestGitHubActions:
+    def test_the_only_workflow_runs_the_local_check_and_releases_nothing(self):
+        workflows = sorted((REPO_ROOT / ".github" / "workflows").iterdir())
+        assert [workflow.name for workflow in workflows] == ["ci.yml"]
+        text = workflows[0].read_text(encoding="utf-8")
+        assert "scripts/check.sh" in text
+        assert "release.sh" not in text
+        assert "secrets." not in text
 
 
 class TestContributionTerms:

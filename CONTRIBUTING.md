@@ -37,8 +37,8 @@ scripts/check.sh --no-integration  # dart analyze, flutter test, tool tests, pub
 scripts/install-hooks.sh           # opt in: run scripts/check.sh before every push
 ```
 
-This repository runs no GitHub Actions, so `scripts/check.sh` is the check: run it before you open
-a pull request. The integration tests run against a server installed from the platform's published
+GitHub runs these checks on every pull request, with only one of the integration tests. Run
+`scripts/check.sh` before you open one. The integration tests run against a server installed from the platform's published
 package, pinned in [platform-pin.json](platform-pin.json); [doc/test.md](doc/test.md) describes
 each step.
 

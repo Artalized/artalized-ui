@@ -5,7 +5,8 @@ test it in [test.md](test.md), and how to submit a change in [CONTRIBUTING.md](.
 
 - **Checks**: `scripts/check.sh` runs `dart analyze`, `flutter test`, the tool tests and the
   integration suite against the installed platform package; `scripts/install-hooks.sh` installs an
-  opt-in pre-push hook that runs it ([test.md](test.md)). This repository runs no GitHub Actions.
+  opt-in pre-push hook that runs it ([test.md](test.md)). GitHub runs it on every pull request, with
+  one of the integration tests.
 - **Platform pin**: [platform-pin.json](../platform-pin.json) declares the public API major the client
   speaks and the published `artalized` package version its integration tests install
   ([test.md](test.md#platform-pin)).

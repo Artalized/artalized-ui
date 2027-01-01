@@ -13,10 +13,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-# Run the client's checks locally. This repository runs no GitHub Actions, so
-# this script is the check: run it by hand, from the opt-in pre-push hook
-# (scripts/install-hooks.sh), and from scripts/release.sh before every release. It stops at the
-# first failing step:
+# Run the client's checks: by hand, from the opt-in pre-push hook (scripts/install-hooks.sh), from
+# scripts/release.sh before every release, and on GitHub with only one integration test
+# (.github/workflows/ci.yml). It stops at the first failing step:
 #
 #   1. dart analyze
 #   2. flutter test (corpus tests skip here; step 6 runs them)
@@ -108,7 +107,7 @@ install_platform() {
     package="$(pin platform_package)"
     version="$(pin platform_version)"
     step "install ${package}==${version} into ${PLATFORM_VENV}"
-    [ -x "${PLATFORM_PYTHON}" ] || uv venv --quiet --python 3.12 "${PLATFORM_VENV}"
+    [ -x "${PLATFORM_PYTHON}" ] || uv venv --quiet --python ">=3.12.7" "${PLATFORM_VENV}"
     if [ -n "${ARTALIZED_PLATFORM_DIST:-}" ]; then
         uv pip install --quiet --python "${PLATFORM_PYTHON}" --reinstall-package "${package}" \
             "${ARTALIZED_PLATFORM_DIST}" pytest websockets
@@ -124,13 +123,14 @@ install_platform() {
 }
 
 # The pipelines, demo scenarios and pack pipelines of the pinned platform release, as data only.
+# Prints the directory, so messages go to standard error.
 resolve_corpus() {
     local corpus="${ARTALIZED_PLATFORM_CORPUS:-.platform-corpus}"
     if [ ! -d "${corpus}" ]; then
         local repository tag
         repository="$(pin platform_repository)"
         tag="v$(pin platform_version)"
-        step "fetch the platform corpus ${repository}@${tag} into ${corpus}"
+        step "fetch the platform corpus ${repository}@${tag} into ${corpus}" >&2
         git clone --quiet --depth 1 --branch "${tag}" --filter=blob:none --sparse \
             "https://github.com/${repository}.git" "${corpus}" \
             || fail "cannot fetch ${repository}@${tag}; point ARTALIZED_PLATFORM_CORPUS at a platform checkout"

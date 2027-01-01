@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -241,6 +242,7 @@ void main() {
       Map<String, dynamic>? runARequest;
       WebSocket? runBSocket;
       Map<String, dynamic>? runBRequest;
+      final bothRequested = Completer<void>();
       server = await _StubServer.start((socket, message) {
         switch (message['type'] as String?) {
           case 'runs.subscribe':
@@ -256,6 +258,9 @@ void main() {
             } else {
               runBSocket = socket;
               runBRequest = message;
+            }
+            if (runARequest != null && runBRequest != null) {
+              bothRequested.complete();
             }
         }
       });
@@ -274,9 +279,7 @@ void main() {
       // Wait until the stub has observed both requests before replying, so
       // run-b's request has already overwritten the client's pending
       // run/node fields by the time run-a's reply is delivered.
-      await pumpEventQueue();
-      expect(runARequest, isNotNull);
-      expect(runBRequest, isNotNull);
+      await bothRequested.future.timeout(const Duration(seconds: 10));
 
       runASocket!.add(jsonEncode({
         'type': 'hitl.history',

@@ -6,9 +6,13 @@ documented in the platform repository's `doc/test.md`.
 
 ## What runs where
 
-This repository runs no GitHub Actions. `scripts/check.sh` is the check, run on the
-owner's machine: by hand, from the opt-in pre-push hook, and by `scripts/release.sh` before every
-release. It stops at the first failing step.
+`scripts/check.sh` is the check. Run it by hand or from the opt-in pre-push hook;
+`scripts/release.sh` runs it before every release. It stops at the first failing step.
+
+GitHub runs the same script on every pull request and every push to `main`
+([ci.yml](../.github/workflows/ci.yml)), with only `app_launch_test.dart` of the integration suite,
+because each file is a build of its own. Run the whole suite locally. The workflow pins the Flutter version that
+`pubspec.lock` was made with; change the two together.
 
 | Suite | Command | `scripts/check.sh` step |
 | --- | --- | --- |
@@ -63,7 +67,7 @@ Moving to a new platform release is one commit: bump `platform_version` (and
 `scripts/check.sh` runs these; by hand they are:
 
 ```bash
-uv venv --python 3.12 .temp/platform-venv
+uv venv --python ">=3.12.7" .temp/platform-venv
 uv pip install --python .temp/platform-venv/bin/python \
   --index-url "$(python3 tools/platform_pin.py show package_index)" \
   --extra-index-url https://pypi.org/simple/ --index-strategy unsafe-best-match \

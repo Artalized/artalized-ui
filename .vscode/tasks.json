@@ -1,0 +1,91 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Artalized: Run client (Linux)",
+            "detail": "Launch the Flutter UI on Linux desktop. Reads GOOGLE_CLIENT_SECRET from ~/.artalized/dev.env.json (shared across worktrees), falling back to dev.env.json in this checkout.",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "ENV_FILE=\"$HOME/.artalized/dev.env.json\"; [ -f \"$ENV_FILE\" ] || ENV_FILE=\"dev.env.json\"; flutter run -d linux --dart-define-from-file=\"$ENV_FILE\""
+            ],
+            "group": "build",
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": false
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Artalized: Run client tests",
+            "detail": "Run the full Flutter widget/unit test suite (test/) against fake services \u2014 no server or device required. dev.env.json is passed when it is present (only the token-exchange path needs it). Integration tests (integration_test/) need a device + live server and are not run here.",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "ENV_FILE=\"$HOME/.artalized/dev.env.json\"; [ -f \"$ENV_FILE\" ] || ENV_FILE=\"dev.env.json\"; if [ -f \"$ENV_FILE\" ]; then flutter test --dart-define-from-file=\"$ENV_FILE\"; else flutter test; fi"
+            ],
+            "group": "test",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Artalized: Run client e2e tests",
+            "detail": "Run the Flutter UI integration_test e2e suite via run_integration_tests.sh: every test file in its own 'flutter test -d linux' invocation, under a headless Xvfb display (no visible desktop window needed; isolates the run from stray host key events and avoids the per-file app-restart cascade). Real-server scenarios skip gracefully when no server is reachable; the rest drive the app against in-process fakes. Requires xvfb (sudo apt-get install xvfb).",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "./run_integration_tests.sh"
+            ],
+            "group": "test",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Artalized: Run client scenario e2e tests",
+            "detail": "Drive the canonical demo scenarios (happy_path, review_reject, validation_fail) end to end THROUGH the UI against a running mock-profile server, plus the live-run UI paths (canvas state, draft panel, connection recovery, editor mutations), via run_scenario_tests.sh. The UI sibling of the platform's demo/run-tests.sh. Each scenario_*_test.dart runs in its own 'flutter test -d linux' invocation under headless Xvfb. Server-dependent scenarios skip gracefully when no server is reachable; start one first with 'python3 tools/platform_server.py start', or the platform checkout's './demo/launch.sh --no-auth --no-flutter' for the full demo workspace. Requires xvfb.",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "./run_scenario_tests.sh"
+            ],
+            "group": "test",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Artalized: Run client MCP-driven verification",
+            "detail": "Drive the LIVE Flutter UI app over the Model Context Protocol and assert what it rendered, via run_mcp_tests.sh. The third UI test surface, alongside 'Run client e2e tests' and 'Run client scenario e2e tests': it launches the driver-enabled app headless under Xvfb, connects through 'dart mcp-server', taps through screens and reads rendered text back. This exercises the Flutter client's MCP channel \u2014 not the Artalized server's MCP tools, which the platform repository tests. Defaults to the hermetic fakes-backed target and needs no server; pass --target server for the real stack. Requires xvfb (sudo apt-get install xvfb).",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "./run_mcp_tests.sh"
+            ],
+            "group": "test",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}

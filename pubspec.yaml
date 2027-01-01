@@ -1,0 +1,92 @@
+name: artalized_ui
+description: "Artalized multi-platform UI client (Flutter) for Linux, Windows, macOS, web, iOS, and Android."
+# Licensed under the Apache License 2.0; see LICENSE.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.6.0
+  provider: ^6.1.5+1
+  flutter_secure_storage: ^9.2.4
+  url_launcher: ^6.3.1
+  web_socket_channel: ^3.0.1
+  crypto: ^3.0.6
+  file_picker: ^11.0.2
+  yaml: ^3.1.3
+  shared_preferences: ^2.3.0
+  package_info_plus: ^9.0.1
+  flutter_markdown_plus: ^1.0.12
+  markdown: ^7.3.1
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^7.4.2
+  app_links: ^7.2.2
+  cryptography: ^2.9.0
+  web: ^1.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_driver:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/brand/artalized-icon-1024.png"
+  adaptive_icon_background: "#0F1115"
+  adaptive_icon_foreground: "assets/brand/artalized-icon-maskable-1024.png"
+  macos:
+    generate: true
+    image_path: "assets/brand/artalized-icon-1024.png"
+  web:
+    generate: true
+    image_path: "assets/brand/artalized-icon-1024.png"
+    background_color: "#0F1115"
+    theme_color: "#0F1115"
+  windows:
+    generate: true
+    image_path: "assets/brand/artalized-icon-1024.png"
+    icon_size: 256
+
+flutter:
+  uses-material-design: true
+  assets:
+    - LICENSE
+    - assets/pipeline.schema.json
+    - assets/brand/artalized-icon-1024.png
+  fonts:
+    # Monochrome Noto Emoji (OFL, license alongside the asset): emoji fallback
+    # for hosts without a system emoji font (common on WSL / minimal Linux),
+    # where agent-output emoji would otherwise render as tofu squares. The
+    # monochrome variant is bundled deliberately — color emoji formats
+    # (CBDT/COLR) render inconsistently on the Flutter Linux engine. The file
+    # is subset to U+0080 and above (see doc/development.md): upstream also maps ASCII
+    # space/#/*/digits, which hijacked every digit in the UI when used as a
+    # theme-wide fallback.
+    - family: Noto Emoji
+      fonts:
+        - asset: assets/fonts/NotoEmoji-Regular.ttf
+    # REQ-UI-081: the app's primary type scale (AppTypeScale). OFL, licence
+    # alongside the assets (IBM-Plex-Sans-OFL.txt / JetBrains-Mono-OFL.txt).
+    # Every AppTypeScale style keeps 'Noto Emoji' in fontFamilyFallback so
+    # bundling a primary family does not regress emoji_font_fallback_test.dart
+    # / emoji_font_subset_test.dart.
+    - family: IBM Plex Sans
+      fonts:
+        - asset: assets/fonts/IBMPlexSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSans-SemiBold.ttf
+          weight: 600
+    - family: JetBrains Mono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-Regular.ttf

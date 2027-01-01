@@ -1,0 +1,194 @@
+{
+  "runs_dag": {
+    "type": "run_dag",
+    "dag": {
+      "run_id": "run-overlay-1",
+      "variable_scope": "run-overlay-1",
+      "pipeline_id": "pipeline-overlay-1",
+      "dag_snapshot_id": "snapshot-overlay-1",
+      "nodes": [
+        {
+          "group": null,
+          "id": "begin",
+          "type": "start",
+          "name": "begin",
+          "resource": "main",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "group": null,
+          "id": "step",
+          "type": "agent",
+          "name": "step",
+          "resource": "example-analyse",
+          "interactive": false,
+          "config": {
+            "inputs": {
+              "text": "${nodes.begin.output}"
+            },
+            "contract": "example-analyse"
+          },
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": [],
+          "overlay": {
+            "file": ".artalized/overlays/reference/example-project-overlay.yaml",
+            "changes": [
+              {
+                "base": null,
+                "effective": [
+                  "reference-tools"
+                ],
+                "entry": "mcp_servers",
+                "field": "mcp_servers",
+                "scope": "pipeline"
+              },
+              {
+                "base": null,
+                "effective": [
+                  "Read",
+                  "Grep"
+                ],
+                "entry": "tools",
+                "field": "tools",
+                "scope": "pipeline"
+              }
+            ]
+          }
+        },
+        {
+          "group": null,
+          "id": "override",
+          "type": "agent",
+          "name": "override",
+          "resource": "example-analyse",
+          "interactive": false,
+          "config": {
+            "inputs": {
+              "text": "${nodes.step.output}"
+            },
+            "contract": "example-analyse"
+          },
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": [],
+          "overlay": {
+            "file": ".artalized/overlays/reference/example-project-overlay.yaml",
+            "changes": [
+              {
+                "base": null,
+                "effective": [
+                  "reference-tools"
+                ],
+                "entry": "mcp_servers",
+                "field": "mcp_servers",
+                "scope": "pipeline"
+              },
+              {
+                "base": null,
+                "effective": [
+                  "Read"
+                ],
+                "entry": "nodes.override.tools",
+                "field": "tools",
+                "scope": "node"
+              }
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "begin",
+          "target": "step",
+          "kind": "data"
+        },
+        {
+          "source": "step",
+          "target": "override",
+          "kind": "data"
+        }
+      ],
+      "groups": {}
+    }
+  },
+  "pipeline_read_ok": {
+    "type": "pipeline.read_ok",
+    "workspace": "/workspace",
+    "pipeline_config": "reference:pipelines/example-project-overlay.yaml",
+    "yaml": "# Reference pack example \u2014 a project overlays agent-context fields onto this\n# pack pipeline without owning a copy of it (REQ-PIPELINE-120).\n#\n#   begin --> step --> override\n#\n# This file declares no `mcp_servers`, `instruction_files` or `tools`. The\n# project adds them by committing a small overlay, never by copying the file:\n#\n#   .artalized/overlays/reference/example-project-overlay.yaml\n#\n#   mcp_servers: [reference-tools]        # pipeline default for every AI node\n#   tools: [Read, Grep]                   # pipeline default for nodes with no `tools`\n#   nodes:\n#     override:\n#       tools: [Read]                     # replaces the default for this node\n#\n# The engine merges the overlay onto this pipeline in memory at load time: a\n# node entry replaces that node's list, a pipeline entry replaces the pipeline\n# default, and lists are replaced, never appended. This file is never\n# rewritten, so every later upstream change to it still arrives. Only the three\n# fields above can be overlaid; nodes, edges, `when:` gates, fan-out, `model`,\n# `context`, `base_session` and `agent_environment` stay with the pipeline's\n# author, and an overlay that names any of them, an unknown node id, an MCP\n# server configured nowhere, or `mcp_servers`/`instruction_files` on an ambient\n# pipeline is refused at startup, naming the overlay file and entry.\n#\n# Each run records the overlay it applied (file, content hash, changed node\n# ids) on its run row, and a node's definition hash covers the merged values,\n# so a difference in behaviour or token cost is attributable to the overlay.\n#\n# `demo/setup.sh` writes the overlay and the `reference-tools` server it names\n# into the demo workspace. Without the overlay this pipeline runs unchanged.\n#\n# Scope under `binding_profile: mock`: the mock agent runs no real session and\n# loads nothing, so this run proves the overlay is found, validated, merged\n# and recorded, not a loaded server.\n\npipeline:\n  id: example-project-overlay\n  pack: artalized/reference\n  user_invocable: true\n  description: 'Reference example: a project overlay on a pack pipeline.'\n  keywords:\n    - reference\n    - example\n    - overlay\n    - project\n  binding_profile: mock\n  agent_environment: isolated\n\n  nodes:\n    begin:\n      uuid: 5b0f2a3e-7c41-4d58-9a36-1e8d2c4f6b07\n      type: start\n      run_lane: main\n\n    step:\n      uuid: c3e19d72-5a84-4b6f-8d20-7f1a9e3b5c14\n      type: agent\n      contract: example-analyse\n      input:\n        text: \"${nodes.begin.output}\"\n\n    override:\n      uuid: 8a64f1d9-2b37-4e05-b7c8-3d5e0a9f1c62\n      type: agent\n      contract: example-analyse\n      result: true\n      input:\n        text: \"${nodes.step.output}\"\n",
+    "read_only": true,
+    "read_only_reason": "Pipeline 'reference:pipelines/example-project-overlay.yaml' belongs to pack 'reference', which ships with the platform and is not editable in this project. Copy the pipeline into .artalized/pipelines/ and edit that copy instead.",
+    "node_overlays": {
+      "step": {
+        "file": ".artalized/overlays/reference/example-project-overlay.yaml",
+        "changes": [
+          {
+            "field": "mcp_servers",
+            "entry": "mcp_servers",
+            "scope": "pipeline",
+            "base": null,
+            "effective": [
+              "reference-tools"
+            ]
+          },
+          {
+            "field": "tools",
+            "entry": "tools",
+            "scope": "pipeline",
+            "base": null,
+            "effective": [
+              "Read",
+              "Grep"
+            ]
+          }
+        ]
+      },
+      "override": {
+        "file": ".artalized/overlays/reference/example-project-overlay.yaml",
+        "changes": [
+          {
+            "field": "mcp_servers",
+            "entry": "mcp_servers",
+            "scope": "pipeline",
+            "base": null,
+            "effective": [
+              "reference-tools"
+            ]
+          },
+          {
+            "field": "tools",
+            "entry": "nodes.override.tools",
+            "scope": "node",
+            "base": null,
+            "effective": [
+              "Read"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

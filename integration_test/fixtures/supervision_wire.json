@@ -1,0 +1,182 @@
+{
+  "runs_get": {
+    "type": "run",
+    "run": {
+      "id": "run-supervision-1",
+      "pipeline_id": "pipeline-supervision-1",
+      "branch_id": "b-sup",
+      "branch_name": "main",
+      "run_number": 1,
+      "trigger_source": "api",
+      "trigger_metadata": null,
+      "dag_snapshot_id": "snapshot-supervision-1",
+      "parent_run_id": null,
+      "status": "running",
+      "start_timestamp": "2026-04-01T00:00:00Z",
+      "end_timestamp": null,
+      "failure_reason": null,
+      "failure_kind": null,
+      "validation_errors": [],
+      "invocation_context": null,
+      "result": null,
+      "binding_profile": null,
+      "max_retries": null,
+      "timeout_seconds": null,
+      "audit_option": null,
+      "non_interactive": false,
+      "end_status": null,
+      "end_message": null,
+      "watchdog": {
+        "enabled": true,
+        "active": true,
+        "inactive_reason": null
+      },
+      "audit": null,
+      "node_runs": [
+        {
+          "id": "nr-narrate",
+          "run_id": "run-supervision-1",
+          "node_id": "narrate",
+          "short_id": "narrate",
+          "item_key": null,
+          "attempt": 1,
+          "node_identity": null,
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:01Z",
+          "end_timestamp": null,
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": null,
+          "output_detail": null,
+          "variable_scope": "run-supervision-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": "2026-04-01T00:00:03Z",
+          "output_chunks": [
+            "Hello"
+          ],
+          "resolved_inputs": {},
+          "node_name": "narrate"
+        },
+        {
+          "id": "nr-pick",
+          "run_id": "run-supervision-1",
+          "node_id": "pick",
+          "short_id": "pick",
+          "item_key": null,
+          "attempt": 1,
+          "node_identity": null,
+          "status": "hitl_needed",
+          "start_timestamp": "2026-04-01T00:00:02Z",
+          "end_timestamp": null,
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": null,
+          "output_detail": null,
+          "variable_scope": "run-supervision-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "pick"
+        }
+      ],
+      "usage_total": null,
+      "fan_out_branches": []
+    }
+  },
+  "hitl_get_chunk": {
+    "type": "hitl.get_chunk",
+    "run_id": "run-supervision-1",
+    "node_run_id": "nr-pick",
+    "index": 0,
+    "content": "Confirm to continue?\n\n(Invalid answer. Please choose one of: yes, no.)",
+    "turn_index": 1,
+    "final": true,
+    "created_at": "2026-04-01T00:00:06+00:00",
+    "reprompt": true
+  },
+  "hitl_history": {
+    "type": "hitl.history",
+    "run_id": "run-supervision-1",
+    "node_id": "pick",
+    "node_run_id": "nr-pick",
+    "turns": [
+      {
+        "turn_index": 0,
+        "prompt": "Confirm to continue?",
+        "response": "maybe",
+        "created_at": "2026-04-01T00:00:04+00:00",
+        "reprompt": false
+      },
+      {
+        "turn_index": 1,
+        "prompt": "Confirm to continue?\n\n(Invalid answer. Please choose one of: yes, no.)",
+        "response": null,
+        "created_at": "2026-04-01T00:00:06+00:00",
+        "reprompt": true
+      }
+    ],
+    "output_chunks": []
+  },
+  "incidents_list": {
+    "type": "incidents_list",
+    "incidents": [
+      {
+        "id": 1,
+        "incident_key": "92491a881bfb681437e5087c8b0f80cf8377f19e5396d94eac9458e083a2faa4",
+        "run_id": "run-supervision-1",
+        "scope": null,
+        "pipeline_id": "pipeline-supervision",
+        "run_pipeline_id": "pipeline-supervision-1",
+        "node_id": "deploy",
+        "node_type": "script",
+        "failure_signature": "7f17a7f586379ce21a6212d15272f4b2bb3622181cda36bf528f3e2aef7a6031",
+        "failure_reason": "Script node 'deploy' exited with code 2",
+        "output_detail": null,
+        "severity": "error",
+        "resolved": false,
+        "suggested_fix": null,
+        "attempts": 2,
+        "watchdog_not_attempted": null,
+        "occurrence_count": 1,
+        "budget_consumed": 1234,
+        "created_at": "2026-04-01T00:00:07Z",
+        "last_occurred_at": "2026-04-01T00:00:07Z"
+      }
+    ]
+  }
+}

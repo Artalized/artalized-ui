@@ -1,0 +1,1033 @@
+{
+  "deep_audit_plan": {
+    "type": "deep_audit_plan",
+    "plan": {
+      "id": "id-1",
+      "project_id": "project-deep-1",
+      "pipeline_id": "pipeline-deep-1",
+      "status": "proposed",
+      "plan": {
+        "nodes": [
+          {
+            "node_identity": "reference:pipelines/subject.yaml/alpha",
+            "node_type": "agent",
+            "definition_hash": "hash-alpha",
+            "definition": {
+              "id": "alpha",
+              "type": "agent"
+            },
+            "sources": [],
+            "executions": [
+              {
+                "node_run_id": "id-2",
+                "run_id": "id-3",
+                "status": "completed",
+                "reason": "cheapest",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              },
+              {
+                "node_run_id": "id-4",
+                "run_id": "id-5",
+                "status": "completed",
+                "reason": "most_expensive",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              }
+            ],
+            "scopes": [
+              "intent",
+              "correctness",
+              "efficiency",
+              "fit",
+              "robustness"
+            ],
+            "withheld_scopes": [],
+            "sessions": 1,
+            "model_tier": "sonnet",
+            "estimate_tokens": 1000,
+            "estimate_basis": "evidence_size"
+          },
+          {
+            "node_identity": "reference:pipelines/subject.yaml/beta",
+            "node_type": "agent",
+            "definition_hash": "hash-beta",
+            "definition": {
+              "id": "beta",
+              "type": "agent"
+            },
+            "sources": [],
+            "executions": [
+              {
+                "node_run_id": "id-6",
+                "run_id": "id-3",
+                "status": "completed",
+                "reason": "cheapest",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              },
+              {
+                "node_run_id": "id-7",
+                "run_id": "id-5",
+                "status": "completed",
+                "reason": "most_expensive",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              }
+            ],
+            "scopes": [
+              "intent",
+              "correctness",
+              "efficiency",
+              "fit",
+              "robustness"
+            ],
+            "withheld_scopes": [],
+            "sessions": 1,
+            "model_tier": "sonnet",
+            "estimate_tokens": 1000,
+            "estimate_basis": "evidence_size"
+          }
+        ],
+        "already_judged": [],
+        "model_tier": "sonnet",
+        "cap_tokens": 1000,
+        "audited_run_ids": [
+          "id-5",
+          "id-8",
+          "id-3"
+        ],
+        "request": {
+          "nodes": [
+            "reference:pipelines/subject.yaml/alpha",
+            "reference:pipelines/subject.yaml/beta"
+          ],
+          "suspects": false,
+          "rejudge": [],
+          "last_runs": null
+        }
+      },
+      "cap_tokens": 1000,
+      "approved_cap_tokens": null,
+      "dropped_nodes": [],
+      "evidence_fingerprint": "fingerprint",
+      "audit_run_id": null,
+      "superseded_by": null,
+      "not_covered": [],
+      "status_reason": null,
+      "created_at": "2026-04-01T00:00:00Z",
+      "updated_at": "2026-04-01T00:00:00Z"
+    }
+  },
+  "deep_audit_approval_running": {
+    "type": "deep_audit_approval",
+    "status": "running",
+    "plan": {
+      "id": "id-1",
+      "project_id": "project-deep-1",
+      "pipeline_id": "pipeline-deep-1",
+      "status": "running",
+      "plan": {
+        "nodes": [
+          {
+            "node_identity": "reference:pipelines/subject.yaml/alpha",
+            "node_type": "agent",
+            "definition_hash": "hash-alpha",
+            "definition": {
+              "id": "alpha",
+              "type": "agent"
+            },
+            "sources": [],
+            "executions": [
+              {
+                "node_run_id": "id-2",
+                "run_id": "id-3",
+                "status": "completed",
+                "reason": "cheapest",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              },
+              {
+                "node_run_id": "id-4",
+                "run_id": "id-5",
+                "status": "completed",
+                "reason": "most_expensive",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              }
+            ],
+            "scopes": [
+              "intent",
+              "correctness",
+              "efficiency",
+              "fit",
+              "robustness"
+            ],
+            "withheld_scopes": [],
+            "sessions": 1,
+            "model_tier": "sonnet",
+            "estimate_tokens": 1000,
+            "estimate_basis": "evidence_size"
+          },
+          {
+            "node_identity": "reference:pipelines/subject.yaml/beta",
+            "node_type": "agent",
+            "definition_hash": "hash-beta",
+            "definition": {
+              "id": "beta",
+              "type": "agent"
+            },
+            "sources": [],
+            "executions": [
+              {
+                "node_run_id": "id-6",
+                "run_id": "id-3",
+                "status": "completed",
+                "reason": "cheapest",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              },
+              {
+                "node_run_id": "id-7",
+                "run_id": "id-5",
+                "status": "completed",
+                "reason": "most_expensive",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              }
+            ],
+            "scopes": [
+              "intent",
+              "correctness",
+              "efficiency",
+              "fit",
+              "robustness"
+            ],
+            "withheld_scopes": [],
+            "sessions": 1,
+            "model_tier": "sonnet",
+            "estimate_tokens": 1000,
+            "estimate_basis": "evidence_size"
+          }
+        ],
+        "already_judged": [],
+        "model_tier": "sonnet",
+        "cap_tokens": 1000,
+        "audited_run_ids": [
+          "id-5",
+          "id-8",
+          "id-3"
+        ],
+        "request": {
+          "nodes": [
+            "reference:pipelines/subject.yaml/alpha",
+            "reference:pipelines/subject.yaml/beta"
+          ],
+          "suspects": false,
+          "rejudge": [],
+          "last_runs": null
+        }
+      },
+      "cap_tokens": 1000,
+      "approved_cap_tokens": 1000,
+      "dropped_nodes": [
+        "reference:pipelines/subject.yaml/beta"
+      ],
+      "evidence_fingerprint": "fingerprint",
+      "audit_run_id": "id-9",
+      "superseded_by": null,
+      "not_covered": [],
+      "status_reason": null,
+      "created_at": "2026-04-01T00:00:00Z",
+      "updated_at": "2026-04-01T00:00:00Z"
+    }
+  },
+  "deep_audit_approval_superseded": {
+    "type": "deep_audit_approval",
+    "status": "superseded",
+    "plan": {
+      "id": "id-10",
+      "project_id": "project-deep-1",
+      "pipeline_id": "pipeline-deep-1",
+      "status": "proposed",
+      "plan": {
+        "nodes": [
+          {
+            "node_identity": "reference:pipelines/subject.yaml/alpha",
+            "node_type": "agent",
+            "definition_hash": "hash-alpha",
+            "definition": {
+              "id": "alpha",
+              "type": "agent"
+            },
+            "sources": [],
+            "executions": [
+              {
+                "node_run_id": "id-2",
+                "run_id": "id-3",
+                "status": "completed",
+                "reason": "cheapest",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              },
+              {
+                "node_run_id": "id-11",
+                "run_id": "id-12",
+                "status": "completed",
+                "reason": "most_expensive",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              }
+            ],
+            "scopes": [
+              "intent",
+              "correctness",
+              "efficiency",
+              "fit",
+              "robustness"
+            ],
+            "withheld_scopes": [],
+            "sessions": 1,
+            "model_tier": "sonnet",
+            "estimate_tokens": 1000,
+            "estimate_basis": "deep_audit_costs"
+          },
+          {
+            "node_identity": "reference:pipelines/subject.yaml/beta",
+            "node_type": "agent",
+            "definition_hash": "hash-beta",
+            "definition": {
+              "id": "beta",
+              "type": "agent"
+            },
+            "sources": [],
+            "executions": [
+              {
+                "node_run_id": "id-6",
+                "run_id": "id-3",
+                "status": "completed",
+                "reason": "cheapest",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              },
+              {
+                "node_run_id": "id-13",
+                "run_id": "id-12",
+                "status": "completed",
+                "reason": "most_expensive",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              }
+            ],
+            "scopes": [
+              "intent",
+              "correctness",
+              "efficiency",
+              "fit",
+              "robustness"
+            ],
+            "withheld_scopes": [],
+            "sessions": 1,
+            "model_tier": "sonnet",
+            "estimate_tokens": 1000,
+            "estimate_basis": "deep_audit_costs"
+          }
+        ],
+        "already_judged": [],
+        "model_tier": "sonnet",
+        "cap_tokens": 1000,
+        "audited_run_ids": [
+          "id-12",
+          "id-5",
+          "id-8",
+          "id-3"
+        ],
+        "request": {
+          "nodes": [
+            "reference:pipelines/subject.yaml/alpha",
+            "reference:pipelines/subject.yaml/beta"
+          ],
+          "suspects": false,
+          "rejudge": [
+            "reference:pipelines/subject.yaml/alpha"
+          ],
+          "last_runs": null
+        }
+      },
+      "cap_tokens": 1000,
+      "approved_cap_tokens": null,
+      "dropped_nodes": [],
+      "evidence_fingerprint": "fingerprint",
+      "audit_run_id": null,
+      "superseded_by": null,
+      "not_covered": [],
+      "status_reason": null,
+      "created_at": "2026-04-01T00:00:00Z",
+      "updated_at": "2026-04-01T00:00:00Z"
+    }
+  },
+  "deep_audit_approval_refused": {
+    "type": "error",
+    "code": "invalid_request",
+    "message": "cap_tokens 1000000000000 is above the plan's estimate of 1000 tokens; an approval can only lower the cap",
+    "field": "cap_tokens"
+  },
+  "deep_audit_get": {
+    "type": "deep_audit",
+    "deep_audit": {
+      "id": "id-1",
+      "project_id": "project-deep-1",
+      "pipeline_id": "pipeline-deep-1",
+      "status": "completed",
+      "plan": {
+        "nodes": [
+          {
+            "node_identity": "reference:pipelines/subject.yaml/alpha",
+            "node_type": "agent",
+            "definition_hash": "hash-alpha",
+            "definition": {
+              "id": "alpha",
+              "type": "agent"
+            },
+            "sources": [],
+            "executions": [
+              {
+                "node_run_id": "id-2",
+                "run_id": "id-3",
+                "status": "completed",
+                "reason": "cheapest",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              },
+              {
+                "node_run_id": "id-4",
+                "run_id": "id-5",
+                "status": "completed",
+                "reason": "most_expensive",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              }
+            ],
+            "scopes": [
+              "intent",
+              "correctness",
+              "efficiency",
+              "fit",
+              "robustness"
+            ],
+            "withheld_scopes": [],
+            "sessions": 1,
+            "model_tier": "sonnet",
+            "estimate_tokens": 1000,
+            "estimate_basis": "evidence_size"
+          },
+          {
+            "node_identity": "reference:pipelines/subject.yaml/beta",
+            "node_type": "agent",
+            "definition_hash": "hash-beta",
+            "definition": {
+              "id": "beta",
+              "type": "agent"
+            },
+            "sources": [],
+            "executions": [
+              {
+                "node_run_id": "id-6",
+                "run_id": "id-3",
+                "status": "completed",
+                "reason": "cheapest",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              },
+              {
+                "node_run_id": "id-7",
+                "run_id": "id-5",
+                "status": "completed",
+                "reason": "most_expensive",
+                "transcript_size": 0,
+                "rendered_prompt_size": 0,
+                "log_size": 0,
+                "evidence_size": 1,
+                "missing_evidence": []
+              }
+            ],
+            "scopes": [
+              "intent",
+              "correctness",
+              "efficiency",
+              "fit",
+              "robustness"
+            ],
+            "withheld_scopes": [],
+            "sessions": 1,
+            "model_tier": "sonnet",
+            "estimate_tokens": 1000,
+            "estimate_basis": "evidence_size"
+          }
+        ],
+        "already_judged": [],
+        "model_tier": "sonnet",
+        "cap_tokens": 1000,
+        "audited_run_ids": [
+          "id-5",
+          "id-8",
+          "id-3"
+        ],
+        "request": {
+          "nodes": [
+            "reference:pipelines/subject.yaml/alpha",
+            "reference:pipelines/subject.yaml/beta"
+          ],
+          "suspects": false,
+          "rejudge": [],
+          "last_runs": null
+        }
+      },
+      "cap_tokens": 1000,
+      "approved_cap_tokens": 1000,
+      "dropped_nodes": [
+        "reference:pipelines/subject.yaml/beta"
+      ],
+      "evidence_fingerprint": "fingerprint",
+      "audit_run_id": "id-9",
+      "superseded_by": null,
+      "not_covered": [
+        {
+          "node_identity": "reference:pipelines/subject.yaml/beta",
+          "reason": "dropped at approval"
+        }
+      ],
+      "status_reason": null,
+      "created_at": "2026-04-01T00:00:00Z",
+      "updated_at": "2026-04-01T00:00:00Z",
+      "costs": [
+        {
+          "deep_audit_id": "id-1",
+          "audit_node_run_id": "id-14",
+          "node_identity": "reference:pipelines/subject.yaml/alpha",
+          "definition_hash": "hash-alpha",
+          "model_tier": "sonnet",
+          "input_tokens": 1000,
+          "output_tokens": 1000,
+          "cache_creation_tokens": null,
+          "cache_read_tokens": null,
+          "thinking_tokens": null,
+          "created_at": "2026-04-01T00:00:00Z"
+        }
+      ],
+      "measured_tokens": 2000,
+      "verdicts": [
+        {
+          "node_run_id": "id-2",
+          "node_id": "alpha",
+          "short_id": "alpha",
+          "sub_run_depth": 0,
+          "scope": "intent",
+          "scope_version": 1,
+          "verdict": "pass",
+          "severity": null,
+          "reason": "Evidence satisfies it.",
+          "origin": null,
+          "handbook_rule": null,
+          "proposal": null,
+          "evidence": [
+            {
+              "kind": "node_run",
+              "id": "id-2",
+              "fields": [
+                "inputs",
+                "output",
+                "duration",
+                "status"
+              ]
+            },
+            {
+              "kind": "node_run_turns",
+              "ids": [
+                "turn-id-2"
+              ]
+            },
+            {
+              "kind": "offered_context",
+              "node_run_id": "id-2",
+              "attempt_number": 1
+            },
+            {
+              "kind": "node_run",
+              "id": "id-4",
+              "fields": [
+                "inputs",
+                "output",
+                "duration",
+                "status"
+              ]
+            },
+            {
+              "kind": "node_run_turns",
+              "ids": [
+                "turn-id-4"
+              ]
+            },
+            {
+              "kind": "offered_context",
+              "node_run_id": "id-4",
+              "attempt_number": 1
+            }
+          ],
+          "cached_from_node_run_id": null,
+          "cached_verdict": null,
+          "inputs_digest": "",
+          "verdict_id": "id-15",
+          "deep_audit_id": "id-1",
+          "node_identity": "reference:pipelines/subject.yaml/alpha",
+          "execution_node_run_ids": [
+            "id-2",
+            "id-4"
+          ]
+        },
+        {
+          "node_run_id": "id-2",
+          "node_id": "alpha",
+          "short_id": "alpha",
+          "sub_run_depth": 0,
+          "scope": "correctness",
+          "scope_version": 1,
+          "verdict": "pass",
+          "severity": null,
+          "reason": "Evidence satisfies it.",
+          "origin": null,
+          "handbook_rule": null,
+          "proposal": null,
+          "evidence": [
+            {
+              "kind": "node_run",
+              "id": "id-2",
+              "fields": [
+                "inputs",
+                "output",
+                "duration",
+                "status"
+              ]
+            },
+            {
+              "kind": "node_run_turns",
+              "ids": [
+                "turn-id-2"
+              ]
+            },
+            {
+              "kind": "offered_context",
+              "node_run_id": "id-2",
+              "attempt_number": 1
+            },
+            {
+              "kind": "node_run",
+              "id": "id-4",
+              "fields": [
+                "inputs",
+                "output",
+                "duration",
+                "status"
+              ]
+            },
+            {
+              "kind": "node_run_turns",
+              "ids": [
+                "turn-id-4"
+              ]
+            },
+            {
+              "kind": "offered_context",
+              "node_run_id": "id-4",
+              "attempt_number": 1
+            }
+          ],
+          "cached_from_node_run_id": null,
+          "cached_verdict": null,
+          "inputs_digest": "",
+          "verdict_id": "id-16",
+          "deep_audit_id": "id-1",
+          "node_identity": "reference:pipelines/subject.yaml/alpha",
+          "execution_node_run_ids": [
+            "id-2",
+            "id-4"
+          ]
+        },
+        {
+          "node_run_id": "id-2",
+          "node_id": "alpha",
+          "short_id": "alpha",
+          "sub_run_depth": 0,
+          "scope": "efficiency",
+          "scope_version": 1,
+          "verdict": "pass",
+          "severity": null,
+          "reason": "Evidence satisfies it.",
+          "origin": null,
+          "handbook_rule": null,
+          "proposal": null,
+          "evidence": [
+            {
+              "kind": "node_run",
+              "id": "id-2",
+              "fields": [
+                "inputs",
+                "output",
+                "duration",
+                "status"
+              ]
+            },
+            {
+              "kind": "node_run_turns",
+              "ids": [
+                "turn-id-2"
+              ]
+            },
+            {
+              "kind": "offered_context",
+              "node_run_id": "id-2",
+              "attempt_number": 1
+            },
+            {
+              "kind": "node_run",
+              "id": "id-4",
+              "fields": [
+                "inputs",
+                "output",
+                "duration",
+                "status"
+              ]
+            },
+            {
+              "kind": "node_run_turns",
+              "ids": [
+                "turn-id-4"
+              ]
+            },
+            {
+              "kind": "offered_context",
+              "node_run_id": "id-4",
+              "attempt_number": 1
+            }
+          ],
+          "cached_from_node_run_id": null,
+          "cached_verdict": null,
+          "inputs_digest": "",
+          "verdict_id": "id-17",
+          "deep_audit_id": "id-1",
+          "node_identity": "reference:pipelines/subject.yaml/alpha",
+          "execution_node_run_ids": [
+            "id-2",
+            "id-4"
+          ]
+        },
+        {
+          "node_run_id": "id-2",
+          "node_id": "alpha",
+          "short_id": "alpha",
+          "sub_run_depth": 0,
+          "scope": "fit",
+          "scope_version": 1,
+          "verdict": "pass",
+          "severity": null,
+          "reason": "Evidence satisfies it.",
+          "origin": null,
+          "handbook_rule": null,
+          "proposal": null,
+          "evidence": [
+            {
+              "kind": "node_run",
+              "id": "id-2",
+              "fields": [
+                "inputs",
+                "output",
+                "duration",
+                "status"
+              ]
+            },
+            {
+              "kind": "node_run_turns",
+              "ids": [
+                "turn-id-2"
+              ]
+            },
+            {
+              "kind": "offered_context",
+              "node_run_id": "id-2",
+              "attempt_number": 1
+            },
+            {
+              "kind": "node_run",
+              "id": "id-4",
+              "fields": [
+                "inputs",
+                "output",
+                "duration",
+                "status"
+              ]
+            },
+            {
+              "kind": "node_run_turns",
+              "ids": [
+                "turn-id-4"
+              ]
+            },
+            {
+              "kind": "offered_context",
+              "node_run_id": "id-4",
+              "attempt_number": 1
+            }
+          ],
+          "cached_from_node_run_id": null,
+          "cached_verdict": null,
+          "inputs_digest": "",
+          "verdict_id": "id-18",
+          "deep_audit_id": "id-1",
+          "node_identity": "reference:pipelines/subject.yaml/alpha",
+          "execution_node_run_ids": [
+            "id-2",
+            "id-4"
+          ]
+        },
+        {
+          "node_run_id": "id-2",
+          "node_id": "alpha",
+          "short_id": "alpha",
+          "sub_run_depth": 0,
+          "scope": "robustness",
+          "scope_version": 1,
+          "verdict": "pass",
+          "severity": null,
+          "reason": "Evidence satisfies it.",
+          "origin": null,
+          "handbook_rule": null,
+          "proposal": null,
+          "evidence": [
+            {
+              "kind": "node_run",
+              "id": "id-2",
+              "fields": [
+                "inputs",
+                "output",
+                "duration",
+                "status"
+              ]
+            },
+            {
+              "kind": "node_run_turns",
+              "ids": [
+                "turn-id-2"
+              ]
+            },
+            {
+              "kind": "offered_context",
+              "node_run_id": "id-2",
+              "attempt_number": 1
+            },
+            {
+              "kind": "node_run",
+              "id": "id-4",
+              "fields": [
+                "inputs",
+                "output",
+                "duration",
+                "status"
+              ]
+            },
+            {
+              "kind": "node_run_turns",
+              "ids": [
+                "turn-id-4"
+              ]
+            },
+            {
+              "kind": "offered_context",
+              "node_run_id": "id-4",
+              "attempt_number": 1
+            }
+          ],
+          "cached_from_node_run_id": null,
+          "cached_verdict": null,
+          "inputs_digest": "",
+          "verdict_id": "id-19",
+          "deep_audit_id": "id-1",
+          "node_identity": "reference:pipelines/subject.yaml/alpha",
+          "execution_node_run_ids": [
+            "id-2",
+            "id-4"
+          ]
+        }
+      ]
+    }
+  },
+  "deep_audit_plan_already_judged": {
+    "type": "deep_audit_plan",
+    "plan": {
+      "id": "id-20",
+      "project_id": "project-deep-1",
+      "pipeline_id": "pipeline-deep-1",
+      "status": "proposed",
+      "plan": {
+        "nodes": [],
+        "already_judged": [
+          {
+            "node_identity": "reference:pipelines/subject.yaml/alpha",
+            "definition_hash": "hash-alpha",
+            "verdict_ids": [
+              "id-16",
+              "id-17",
+              "id-18",
+              "id-15",
+              "id-19"
+            ],
+            "withheld_scopes": [],
+            "in_progress_deep_audit_ids": []
+          }
+        ],
+        "model_tier": "sonnet",
+        "cap_tokens": 0,
+        "audited_run_ids": [
+          "id-5",
+          "id-8",
+          "id-3"
+        ],
+        "request": {
+          "nodes": [
+            "reference:pipelines/subject.yaml/alpha"
+          ],
+          "suspects": false,
+          "rejudge": [],
+          "last_runs": null
+        }
+      },
+      "cap_tokens": 0,
+      "approved_cap_tokens": null,
+      "dropped_nodes": [],
+      "evidence_fingerprint": "fingerprint",
+      "audit_run_id": null,
+      "superseded_by": null,
+      "not_covered": [],
+      "status_reason": null,
+      "created_at": "2026-04-01T00:00:00Z",
+      "updated_at": "2026-04-01T00:00:00Z"
+    }
+  },
+  "deep_audit_list": {
+    "type": "deep_audit_list",
+    "pipeline_id": "pipeline-deep-1",
+    "deep_audits": [
+      {
+        "id": "id-20",
+        "status": "proposed",
+        "status_reason": null,
+        "superseded_by": null,
+        "cap_tokens": 0,
+        "approved_cap_tokens": null,
+        "node_count": 0,
+        "created_at": "2026-04-01T00:00:00Z",
+        "updated_at": "2026-04-01T00:00:00Z",
+        "measured_tokens": null
+      },
+      {
+        "id": "id-1",
+        "status": "completed",
+        "status_reason": null,
+        "superseded_by": null,
+        "cap_tokens": 1000,
+        "approved_cap_tokens": 1000,
+        "node_count": 2,
+        "created_at": "2026-04-01T00:00:00Z",
+        "updated_at": "2026-04-01T00:00:00Z",
+        "measured_tokens": 2000
+      }
+    ],
+    "standing_verdicts": [
+      {
+        "node_identity": "reference:pipelines/subject.yaml/alpha",
+        "definition_hash": "hash-alpha",
+        "verdicts": [
+          {
+            "scope": "intent",
+            "scope_version": 1,
+            "verdict": "pass",
+            "severity": null,
+            "deep_audit_id": "id-1"
+          },
+          {
+            "scope": "correctness",
+            "scope_version": 1,
+            "verdict": "pass",
+            "severity": null,
+            "deep_audit_id": "id-1"
+          },
+          {
+            "scope": "efficiency",
+            "scope_version": 1,
+            "verdict": "pass",
+            "severity": null,
+            "deep_audit_id": "id-1"
+          },
+          {
+            "scope": "fit",
+            "scope_version": 1,
+            "verdict": "pass",
+            "severity": null,
+            "deep_audit_id": "id-1"
+          },
+          {
+            "scope": "robustness",
+            "scope_version": 1,
+            "verdict": "pass",
+            "severity": null,
+            "deep_audit_id": "id-1"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "packs_installed": {
+    "type": "packs_installed",
+    "project_id": "project-readiness-1",
+    "packs_installed": [
+      "reference"
+    ],
+    "pipelines_registered": 2,
+    "pipeline_errors": [],
+    "pipeline_readiness": [
+      {
+        "pack": "reference",
+        "pipeline": "ready-one",
+        "ready": true,
+        "issues": []
+      },
+      {
+        "pack": "reference",
+        "pipeline": "refused-one",
+        "ready": false,
+        "issues": [
+          {
+            "reason": "pipeline 'refused-one': model 'no-such-tier' is not among the platform default tiers or the project overrides in .artalized/llm_model_mapping.json; available: ['haiku', 'opus', 'sonnet'] (field=model)",
+            "remedy": "use one of haiku, sonnet, opus or add the alias to .artalized/llm_model_mapping.json"
+          }
+        ]
+      }
+    ]
+  },
+  "pack_readiness": {
+    "type": "pack_readiness",
+    "project_id": "project-readiness-1",
+    "pipeline_readiness": [
+      {
+        "pack": "reference",
+        "pipeline": "ready-one",
+        "ready": true,
+        "issues": []
+      },
+      {
+        "pack": "reference",
+        "pipeline": "refused-one",
+        "ready": false,
+        "issues": [
+          {
+            "reason": "pipeline 'refused-one': model 'no-such-tier' is not among the platform default tiers or the project overrides in .artalized/llm_model_mapping.json; available: ['haiku', 'opus', 'sonnet'] (field=model)",
+            "remedy": "use one of haiku, sonnet, opus or add the alias to .artalized/llm_model_mapping.json"
+          }
+        ]
+      }
+    ]
+  }
+}

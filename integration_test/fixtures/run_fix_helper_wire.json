@@ -1,0 +1,2617 @@
+{
+  "capture": {
+    "source": "Frames of a live no-auth server of the platform's REQ-PLATFORM-083 branch, mock binding, driving artalized:pipelines/run-fix-helper.yaml over the public WebSocket API: a script pipeline fails at 'deploy', runs.fix, an edited proposal, the approval and runs.continue; then one failure each for the grant, inputs and explanation_only answers. Paths are rewritten to /tmp/test-project. Left out of the helper's run frames, which the client does not read there: each node run's output, output_detail, output_chunks, resolved_inputs, invocations and prompt_resolution, and the run's resolved_config. 'node_required' is not a capture: the refusal of server/artalized_server/run_fix_helper.py, with this pipeline's node names.",
+    "date": "2026-12-24"
+  },
+  "failed_pipeline": {
+    "id": "221c2740-8877-4238-952c-0bb7bc444b19",
+    "name": "release",
+    "workspace_path": "/tmp/test-project",
+    "pipeline_config": ".artalized/pipelines/release.yaml",
+    "status": "registered",
+    "retry_count": 0,
+    "last_error": null,
+    "created_at": "2026-12-24T03:46:06.509236+00:00",
+    "updated_at": "2026-12-24T03:46:06.509236+00:00",
+    "user_invocable": true,
+    "pack": null,
+    "quarantined": false,
+    "declared_binding_profile": "default",
+    "provenance": null,
+    "declares_state_probe": false,
+    "registration": {
+      "state": "ready",
+      "message": null
+    }
+  },
+  "helper_pipeline": {
+    "id": "87a8403c-032d-4970-97ab-4fd535e29923",
+    "name": "run-fix-helper",
+    "workspace_path": "/tmp/test-project",
+    "pipeline_config": "artalized:pipelines/run-fix-helper.yaml",
+    "status": "running",
+    "retry_count": 0,
+    "last_error": null,
+    "created_at": "2026-12-24T03:46:05.581861+00:00",
+    "updated_at": "2026-12-24T03:46:17.374221+00:00",
+    "user_invocable": false,
+    "pack": "artalized/artalized",
+    "quarantined": false,
+    "declared_binding_profile": "default",
+    "provenance": "first_party",
+    "declares_state_probe": false,
+    "registration": {
+      "state": "ready",
+      "message": null
+    }
+  },
+  "inputs_pipeline": {
+    "id": "066a429e-7fa1-4539-adfb-378e2baecb2d",
+    "name": "inputs",
+    "workspace_path": "/tmp/test-project",
+    "pipeline_config": ".artalized/pipelines/inputs.yaml",
+    "status": "failed",
+    "retry_count": 0,
+    "last_error": "node 'build' failed: Script node 'build' exited with code 1: MOCK-INPUTS: could not run\n",
+    "created_at": "2026-12-24T03:46:06.916172+00:00",
+    "updated_at": "2026-12-24T03:46:12.405091+00:00",
+    "user_invocable": true,
+    "pack": null,
+    "quarantined": false,
+    "declared_binding_profile": "default",
+    "provenance": null,
+    "declares_state_probe": false,
+    "registration": {
+      "state": "ready",
+      "message": null
+    }
+  },
+  "failed_run": {
+    "runs_list": {
+      "type": "runs_list",
+      "runs": [
+        {
+          "id": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+          "pipeline_id": "221c2740-8877-4238-952c-0bb7bc444b19",
+          "branch_id": "01a2a628-28fc-77f2-b724-8c3a780f0564",
+          "branch_name": "main",
+          "run_number": 1,
+          "trigger_source": "api",
+          "trigger_metadata": null,
+          "dag_snapshot_id": "01a2a627-f63b-76cd-bbd2-1fb0fa20cdd9",
+          "parent_run_id": null,
+          "status": "failed",
+          "start_timestamp": "2026-12-24T03:46:19.534876Z",
+          "end_timestamp": "2026-12-24T03:46:20.365596Z",
+          "failure_reason": "node 'deploy' failed: Script node 'deploy' exited with code 1: unknown deploy target 'DEMO-BROKEN'\n",
+          "failure_kind": "node_failure",
+          "validation_errors": [],
+          "invocation_context": null,
+          "result": null,
+          "binding_profile": "mock",
+          "max_retries": null,
+          "timeout_seconds": null,
+          "audit_option": null,
+          "non_interactive": false,
+          "end_status": null,
+          "end_message": null,
+          "watchdog": null,
+          "usage_total": null
+        }
+      ],
+      "page": 0,
+      "page_size": 20,
+      "has_more": false
+    },
+    "run": {
+      "type": "run",
+      "run": {
+        "id": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+        "pipeline_id": "221c2740-8877-4238-952c-0bb7bc444b19",
+        "branch_id": "01a2a628-28fc-77f2-b724-8c3a780f0564",
+        "branch_name": "main",
+        "run_number": 1,
+        "trigger_source": "api",
+        "trigger_metadata": null,
+        "dag_snapshot_id": "01a2a627-f63b-76cd-bbd2-1fb0fa20cdd9",
+        "parent_run_id": null,
+        "status": "failed",
+        "start_timestamp": "2026-12-24T03:46:19.534876Z",
+        "end_timestamp": "2026-12-24T03:46:20.365596Z",
+        "failure_reason": "node 'deploy' failed: Script node 'deploy' exited with code 1: unknown deploy target 'DEMO-BROKEN'\n",
+        "failure_kind": "node_failure",
+        "validation_errors": [],
+        "invocation_context": null,
+        "result": null,
+        "binding_profile": "mock",
+        "max_retries": null,
+        "timeout_seconds": null,
+        "audit_option": null,
+        "non_interactive": false,
+        "end_status": null,
+        "end_message": null,
+        "watchdog": null,
+        "audit": null,
+        "node_runs": [
+          {
+            "id": "01a2a628-2a65-717f-aaa9-e028cf22b11d",
+            "run_id": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+            "node_id": "74afa618-0cfc-48ef-ae9f-4c8eb3429e01",
+            "short_id": "begin",
+            "item_key": null,
+            "node_identity": "workspace:release/begin",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:19.877175Z",
+            "end_timestamp": "2026-12-24T03:46:19.909979Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "output": null,
+            "output_detail": null,
+            "variable_scope": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "prompt_resolution": null,
+            "invocation_count": 0,
+            "invocations": [],
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "output_chunks": [],
+            "resolved_inputs": {},
+            "node_name": "begin"
+          },
+          {
+            "id": "01a2a628-2aaf-750d-aff9-93a4ae67c1cc",
+            "run_id": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+            "node_id": "8a503af5-0a22-4f20-a9b8-1c2d639b7e02",
+            "short_id": "prepare",
+            "item_key": null,
+            "node_identity": "workspace:release/prepare",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:19.951173Z",
+            "end_timestamp": "2026-12-24T03:46:20.095054Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "output": "{\"output\": \"prepared\"}",
+            "output_detail": "{\"kind\": \"script\"}",
+            "variable_scope": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "prompt_resolution": null,
+            "invocation_count": 0,
+            "invocations": [],
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "output_chunks": [],
+            "resolved_inputs": {
+              "upstream_output": ""
+            },
+            "node_name": "prepare"
+          },
+          {
+            "id": "01a2a628-2b66-738d-bcd9-bf9c53818d4d",
+            "run_id": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+            "node_id": "52e05bb4-cd69-47c2-83a0-e2c5cedd1f03",
+            "short_id": "deploy",
+            "item_key": null,
+            "node_identity": "workspace:release/deploy",
+            "status": "failed",
+            "start_timestamp": "2026-12-24T03:46:20.134200Z",
+            "end_timestamp": "2026-12-24T03:46:20.282451Z",
+            "failure_reason": "Script node 'deploy' exited with code 1: unknown deploy target 'DEMO-BROKEN'\n",
+            "recovery": null,
+            "recovery_outputs": [],
+            "output": "unknown deploy target 'DEMO-BROKEN'\n",
+            "output_detail": "{\"kind\": \"script\", \"stdout\": \"\", \"stderr\": \"unknown deploy target 'DEMO-BROKEN'\\n\"}",
+            "variable_scope": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+            "failure_diagnostic": "{\"node_id\": \"52e05bb4-cd69-47c2-83a0-e2c5cedd1f03\", \"node_type\": \"script\", \"declared_inputs\": [], \"declared_outputs\": [{\"name\": \"output\", \"type\": \"string\", \"required\": true, \"observed\": null, \"supplied\": false}], \"granted_capabilities\": [], \"capability_boundary_note\": \"these are the capabilities this node's execution was granted; they are a fixed boundary for this run and may not be exceeded by recovery\", \"configuration_finding\": false, \"configuration_finding_detail\": null, \"failure_class\": \"code_or_definition\", \"exit_code\": 1}",
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "prompt_resolution": null,
+            "invocation_count": 0,
+            "invocations": [],
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "output_chunks": [],
+            "resolved_inputs": {
+              "upstream_output": "prepared"
+            },
+            "node_name": "deploy"
+          }
+        ],
+        "usage_total": null,
+        "fan_out_branches": []
+      }
+    },
+    "dag": {
+      "type": "run_dag",
+      "dag": {
+        "run_id": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+        "variable_scope": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+        "pipeline_id": "221c2740-8877-4238-952c-0bb7bc444b19",
+        "dag_snapshot_id": "01a2a627-f63b-76cd-bbd2-1fb0fa20cdd9",
+        "nodes": [
+          {
+            "id": "begin",
+            "type": "start",
+            "name": "begin",
+            "resource": "main",
+            "interactive": false,
+            "config": {},
+            "run_state": "completed",
+            "item_runs": [],
+            "failure_reason": null,
+            "elapsed_seconds": 0.0,
+            "attempt": null,
+            "max_attempts": null,
+            "recovery": null,
+            "integration": null,
+            "repair_runs": []
+          },
+          {
+            "id": "prepare",
+            "type": "script",
+            "name": "prepare",
+            "resource": "echo \"prepared\"",
+            "interactive": false,
+            "config": {
+              "inputs": {
+                "upstream_output": "${nodes.begin.output}"
+              },
+              "outputs": {
+                "output": "stdout"
+              },
+              "script": "echo \"prepared\""
+            },
+            "run_state": "completed",
+            "item_runs": [],
+            "failure_reason": null,
+            "elapsed_seconds": 0.1,
+            "attempt": null,
+            "max_attempts": null,
+            "recovery": null,
+            "integration": null,
+            "repair_runs": []
+          },
+          {
+            "id": "deploy",
+            "type": "script",
+            "name": "deploy",
+            "resource": "scripts/deploy.py",
+            "interactive": false,
+            "config": {
+              "inputs": {
+                "upstream_output": "${nodes.prepare.output}"
+              },
+              "outputs": {
+                "output": "stdout"
+              },
+              "script": "scripts/deploy.py"
+            },
+            "run_state": "failed",
+            "item_runs": [],
+            "failure_reason": "Script node 'deploy' exited with code 1: unknown deploy target 'DEMO-BROKEN'\n",
+            "elapsed_seconds": 0.1,
+            "attempt": null,
+            "max_attempts": null,
+            "recovery": null,
+            "integration": null,
+            "repair_runs": []
+          },
+          {
+            "id": "announce",
+            "type": "script",
+            "name": "announce",
+            "resource": "echo \"announced\"",
+            "interactive": false,
+            "config": {
+              "inputs": {
+                "upstream_output": "${nodes.deploy.output}"
+              },
+              "script": "echo \"announced\""
+            },
+            "run_state": null,
+            "item_runs": [],
+            "failure_reason": null,
+            "elapsed_seconds": null,
+            "attempt": null,
+            "max_attempts": null,
+            "recovery": null,
+            "integration": null,
+            "repair_runs": []
+          }
+        ],
+        "edges": [
+          {
+            "source": "begin",
+            "target": "prepare"
+          },
+          {
+            "source": "prepare",
+            "target": "deploy"
+          },
+          {
+            "source": "deploy",
+            "target": "announce"
+          }
+        ]
+      }
+    },
+    "incidents": {
+      "type": "incidents_list",
+      "incidents": [
+        {
+          "id": 4,
+          "incident_key": "ba3e944f373472b1bd24e273223e5923a4ae0d4a23569e999341d045af0f3d65",
+          "run_id": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+          "scope": null,
+          "pipeline_id": "release",
+          "node_id": "deploy",
+          "node_type": "script",
+          "failure_signature": "5dd8ea326e4a725a3bffe5a48337d90133e0679f0504938faebecb7a56710b26",
+          "failure_reason": "Script node 'deploy' exited with code 1: unknown deploy target 'DEMO-BROKEN'\n",
+          "output_detail": "{\"kind\": \"script\", \"stdout\": \"\", \"stderr\": \"unknown deploy target 'DEMO-BROKEN'\\n\"}",
+          "severity": "error",
+          "resolved": false,
+          "suggested_fix": "agent watchdog diagnosis: None; action attempted: None; outcome: failed; attempts: 0; budget_consumed: unmeasured",
+          "attempts": 0,
+          "watchdog_not_attempted": null,
+          "occurrence_count": 1,
+          "budget_consumed": null,
+          "created_at": "2026-12-24T03:46:20.270577Z",
+          "last_occurred_at": "2026-12-24T03:46:20.270577Z"
+        }
+      ]
+    }
+  },
+  "workspace_changed": {
+    "type": "error",
+    "code": "workspace_changed",
+    "message": "workspace changed since the run ended (/tmp/test-project: uncommitted_changes)",
+    "differences": [
+      {
+        "directory": "/tmp/test-project",
+        "difference": "uncommitted_changes",
+        "recorded": null,
+        "present": "e24c0139870e9765c4bcd3c82850ff6da4fa710ebe5edadc23876facda2a029f"
+      }
+    ]
+  },
+  "runs_continue_ok": {
+    "type": "runs.continue_ok",
+    "source_run_id": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+    "continuation_run_id": "01a2a628-4efd-792a-ae1f-86c2e824637f",
+    "plan": [
+      {
+        "node_id": "begin",
+        "decision": "reuse",
+        "reason": null,
+        "source_node_run_id": "01a2a628-2a65-717f-aaa9-e028cf22b11d"
+      },
+      {
+        "node_id": "prepare",
+        "decision": "reuse",
+        "reason": null,
+        "source_node_run_id": "01a2a628-2aaf-750d-aff9-93a4ae67c1cc"
+      },
+      {
+        "node_id": "deploy",
+        "decision": "rerun",
+        "reason": "failed",
+        "source_node_run_id": null
+      },
+      {
+        "node_id": "announce",
+        "decision": "rerun",
+        "reason": "upstream_rerun",
+        "source_node_run_id": null
+      }
+    ],
+    "workspace_differences": [
+      {
+        "directory": "/tmp/test-project",
+        "difference": "uncommitted_changes",
+        "recorded": null,
+        "present": "e24c0139870e9765c4bcd3c82850ff6da4fa710ebe5edadc23876facda2a029f"
+      }
+    ],
+    "dry_run": false,
+    "reused_existing": false,
+    "state_probe_timeout_seconds": 3600
+  },
+  "continuation": {
+    "runs_list": {
+      "type": "runs_list",
+      "runs": [
+        {
+          "id": "01a2a628-4efd-792a-ae1f-86c2e824637f",
+          "pipeline_id": "221c2740-8877-4238-952c-0bb7bc444b19",
+          "branch_id": "01a2a628-28fc-77f2-b724-8c3a780f0564",
+          "branch_name": "main",
+          "run_number": 2,
+          "trigger_source": "api",
+          "trigger_metadata": null,
+          "dag_snapshot_id": "01a2a627-f63b-76cd-bbd2-1fb0fa20cdd9",
+          "parent_run_id": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+          "status": "completed",
+          "start_timestamp": "2026-12-24T03:46:29.245953Z",
+          "end_timestamp": "2026-12-24T03:46:30.011377Z",
+          "failure_reason": null,
+          "failure_kind": null,
+          "validation_errors": [],
+          "invocation_context": null,
+          "result": "announced\n",
+          "binding_profile": "mock",
+          "max_retries": null,
+          "timeout_seconds": null,
+          "audit_option": null,
+          "non_interactive": false,
+          "end_status": null,
+          "end_message": null,
+          "watchdog": null,
+          "continuation_of": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+          "continuation_rerun": [],
+          "workspace_acceptance": {
+            "accepted_by": {
+              "kind": "user",
+              "id": "anonymous"
+            },
+            "accepted_at": "2026-12-24T03:46:29.243605+00:00",
+            "differences": [
+              {
+                "directory": "/tmp/test-project",
+                "difference": "uncommitted_changes",
+                "recorded": null,
+                "present": "e24c0139870e9765c4bcd3c82850ff6da4fa710ebe5edadc23876facda2a029f"
+              }
+            ]
+          },
+          "usage_total": null
+        },
+        {
+          "id": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+          "pipeline_id": "221c2740-8877-4238-952c-0bb7bc444b19",
+          "branch_id": "01a2a628-28fc-77f2-b724-8c3a780f0564",
+          "branch_name": "main",
+          "run_number": 1,
+          "trigger_source": "api",
+          "trigger_metadata": null,
+          "dag_snapshot_id": "01a2a627-f63b-76cd-bbd2-1fb0fa20cdd9",
+          "parent_run_id": null,
+          "status": "failed",
+          "start_timestamp": "2026-12-24T03:46:19.534876Z",
+          "end_timestamp": "2026-12-24T03:46:20.365596Z",
+          "failure_reason": "node 'deploy' failed: Script node 'deploy' exited with code 1: unknown deploy target 'DEMO-BROKEN'\n",
+          "failure_kind": "node_failure",
+          "validation_errors": [],
+          "invocation_context": null,
+          "result": null,
+          "binding_profile": "mock",
+          "max_retries": null,
+          "timeout_seconds": null,
+          "audit_option": null,
+          "non_interactive": false,
+          "end_status": null,
+          "end_message": null,
+          "watchdog": null,
+          "usage_total": null
+        }
+      ],
+      "page": 0,
+      "page_size": 20,
+      "has_more": false
+    },
+    "run": {
+      "type": "run",
+      "run": {
+        "id": "01a2a628-4efd-792a-ae1f-86c2e824637f",
+        "pipeline_id": "221c2740-8877-4238-952c-0bb7bc444b19",
+        "branch_id": "01a2a628-28fc-77f2-b724-8c3a780f0564",
+        "branch_name": "main",
+        "run_number": 2,
+        "trigger_source": "api",
+        "trigger_metadata": null,
+        "dag_snapshot_id": "01a2a627-f63b-76cd-bbd2-1fb0fa20cdd9",
+        "parent_run_id": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+        "status": "completed",
+        "start_timestamp": "2026-12-24T03:46:29.245953Z",
+        "end_timestamp": "2026-12-24T03:46:30.011377Z",
+        "failure_reason": null,
+        "failure_kind": null,
+        "validation_errors": [],
+        "invocation_context": null,
+        "result": "announced\n",
+        "binding_profile": "mock",
+        "max_retries": null,
+        "timeout_seconds": null,
+        "audit_option": null,
+        "non_interactive": false,
+        "end_status": null,
+        "end_message": null,
+        "watchdog": null,
+        "continuation_of": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+        "continuation_rerun": [],
+        "workspace_acceptance": {
+          "accepted_by": {
+            "kind": "user",
+            "id": "anonymous"
+          },
+          "accepted_at": "2026-12-24T03:46:29.243605+00:00",
+          "differences": [
+            {
+              "directory": "/tmp/test-project",
+              "difference": "uncommitted_changes",
+              "recorded": null,
+              "present": "e24c0139870e9765c4bcd3c82850ff6da4fa710ebe5edadc23876facda2a029f"
+            }
+          ]
+        },
+        "audit": null,
+        "node_runs": [
+          {
+            "id": "01a2a628-5027-7078-b96f-6477c55928e7",
+            "run_id": "01a2a628-4efd-792a-ae1f-86c2e824637f",
+            "node_id": "74afa618-0cfc-48ef-ae9f-4c8eb3429e01",
+            "short_id": "begin",
+            "item_key": null,
+            "reused_from_node_run_id": "01a2a628-2a65-717f-aaa9-e028cf22b11d",
+            "node_identity": "workspace:release/begin",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:29.543985Z",
+            "end_timestamp": "2026-12-24T03:46:29.543985Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "output": null,
+            "output_detail": null,
+            "variable_scope": "01a2a628-4efd-792a-ae1f-86c2e824637f",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "prompt_resolution": null,
+            "invocation_count": 0,
+            "invocations": [],
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "output_chunks": [],
+            "resolved_inputs": {},
+            "node_name": "begin"
+          },
+          {
+            "id": "01a2a628-5034-7209-92b8-9352b228b479",
+            "run_id": "01a2a628-4efd-792a-ae1f-86c2e824637f",
+            "node_id": "8a503af5-0a22-4f20-a9b8-1c2d639b7e02",
+            "short_id": "prepare",
+            "item_key": null,
+            "reused_from_node_run_id": "01a2a628-2aaf-750d-aff9-93a4ae67c1cc",
+            "node_identity": "workspace:release/prepare",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:29.556710Z",
+            "end_timestamp": "2026-12-24T03:46:29.556710Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "output": "{\"output\": \"prepared\"}",
+            "output_detail": "{\"kind\": \"script\"}",
+            "variable_scope": "01a2a628-4efd-792a-ae1f-86c2e824637f",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "prompt_resolution": null,
+            "invocation_count": 0,
+            "invocations": [],
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "output_chunks": [],
+            "resolved_inputs": {
+              "upstream_output": ""
+            },
+            "node_name": "prepare"
+          },
+          {
+            "id": "01a2a628-5065-7576-92da-5e00216d5427",
+            "run_id": "01a2a628-4efd-792a-ae1f-86c2e824637f",
+            "node_id": "52e05bb4-cd69-47c2-83a0-e2c5cedd1f03",
+            "short_id": "deploy",
+            "item_key": null,
+            "node_identity": "workspace:release/deploy",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:29.605562Z",
+            "end_timestamp": "2026-12-24T03:46:29.759111Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "output": "{\"output\": \"deployed to 'DEMO-FIXED'\"}",
+            "output_detail": "{\"kind\": \"script\"}",
+            "variable_scope": "01a2a628-4efd-792a-ae1f-86c2e824637f",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "prompt_resolution": null,
+            "invocation_count": 0,
+            "invocations": [],
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "output_chunks": [],
+            "resolved_inputs": {
+              "upstream_output": "prepared"
+            },
+            "node_name": "deploy"
+          },
+          {
+            "id": "01a2a628-5126-7589-b3a2-dc4e98f8f7a6",
+            "run_id": "01a2a628-4efd-792a-ae1f-86c2e824637f",
+            "node_id": "c1d7f0a2-5b3e-4e8a-9a64-7f2b0e1d9c04",
+            "short_id": "announce",
+            "item_key": null,
+            "node_identity": "workspace:release/announce",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:29.798122Z",
+            "end_timestamp": "2026-12-24T03:46:29.930523Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "output": "announced\n",
+            "output_detail": "{\"kind\": \"script\"}",
+            "variable_scope": "01a2a628-4efd-792a-ae1f-86c2e824637f",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "prompt_resolution": null,
+            "invocation_count": 0,
+            "invocations": [],
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "output_chunks": [],
+            "resolved_inputs": {
+              "upstream_output": "deployed to 'DEMO-FIXED'"
+            },
+            "node_name": "announce"
+          }
+        ],
+        "usage_total": null,
+        "attempt_chain": [
+          {
+            "run_id": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+            "status": "failed",
+            "usage_total": null
+          }
+        ],
+        "fan_out_branches": []
+      }
+    },
+    "dag": {
+      "type": "run_dag",
+      "dag": {
+        "run_id": "01a2a628-4efd-792a-ae1f-86c2e824637f",
+        "variable_scope": "01a2a628-4efd-792a-ae1f-86c2e824637f",
+        "pipeline_id": "221c2740-8877-4238-952c-0bb7bc444b19",
+        "dag_snapshot_id": "01a2a627-f63b-76cd-bbd2-1fb0fa20cdd9",
+        "nodes": [
+          {
+            "id": "begin",
+            "type": "start",
+            "name": "begin",
+            "resource": "main",
+            "interactive": false,
+            "config": {},
+            "run_state": "completed",
+            "item_runs": [],
+            "failure_reason": null,
+            "elapsed_seconds": 0.0,
+            "attempt": null,
+            "max_attempts": null,
+            "recovery": null,
+            "integration": null,
+            "repair_runs": []
+          },
+          {
+            "id": "prepare",
+            "type": "script",
+            "name": "prepare",
+            "resource": "echo \"prepared\"",
+            "interactive": false,
+            "config": {
+              "inputs": {
+                "upstream_output": "${nodes.begin.output}"
+              },
+              "outputs": {
+                "output": "stdout"
+              },
+              "script": "echo \"prepared\""
+            },
+            "run_state": "completed",
+            "item_runs": [],
+            "failure_reason": null,
+            "elapsed_seconds": 0.0,
+            "attempt": null,
+            "max_attempts": null,
+            "recovery": null,
+            "integration": null,
+            "repair_runs": []
+          },
+          {
+            "id": "deploy",
+            "type": "script",
+            "name": "deploy",
+            "resource": "scripts/deploy.py",
+            "interactive": false,
+            "config": {
+              "inputs": {
+                "upstream_output": "${nodes.prepare.output}"
+              },
+              "outputs": {
+                "output": "stdout"
+              },
+              "script": "scripts/deploy.py"
+            },
+            "run_state": "completed",
+            "item_runs": [],
+            "failure_reason": null,
+            "elapsed_seconds": 0.2,
+            "attempt": null,
+            "max_attempts": null,
+            "recovery": null,
+            "integration": null,
+            "repair_runs": []
+          },
+          {
+            "id": "announce",
+            "type": "script",
+            "name": "announce",
+            "resource": "echo \"announced\"",
+            "interactive": false,
+            "config": {
+              "inputs": {
+                "upstream_output": "${nodes.deploy.output}"
+              },
+              "script": "echo \"announced\""
+            },
+            "run_state": "completed",
+            "item_runs": [],
+            "failure_reason": null,
+            "elapsed_seconds": 0.1,
+            "attempt": null,
+            "max_attempts": null,
+            "recovery": null,
+            "integration": null,
+            "repair_runs": []
+          }
+        ],
+        "edges": [
+          {
+            "source": "begin",
+            "target": "prepare"
+          },
+          {
+            "source": "prepare",
+            "target": "deploy"
+          },
+          {
+            "source": "deploy",
+            "target": "announce"
+          }
+        ]
+      }
+    }
+  },
+  "superseded": {
+    "type": "error",
+    "code": "superseded",
+    "message": "Run '01a2a628-290e-73cb-893c-63a8a1fa7cd3' was continued and that attempt ended; the latest run of the chain is '01a2a628-4efd-792a-ae1f-86c2e824637f'",
+    "run_id": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+    "latest_run_id": "01a2a628-4efd-792a-ae1f-86c2e824637f"
+  },
+  "diff": {
+    "runs_fix_ok": {
+      "type": "runs.fix_ok",
+      "run_id": "01a2a628-290e-73cb-893c-63a8a1fa7cd3",
+      "node_id": "deploy",
+      "helper_run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c"
+    },
+    "run_working": {
+      "type": "run",
+      "run": {
+        "id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+        "pipeline_id": "87a8403c-032d-4970-97ab-4fd535e29923",
+        "branch_id": "01a2a627-fd40-713a-a0ae-2f8f75d7fbfc",
+        "branch_name": "main",
+        "run_number": 4,
+        "trigger_source": "api",
+        "trigger_metadata": "{\"failure_context_file\": \"/tmp/test-project/.artalized/run-fix/01a2a628-290e-73cb-893c-63a8a1fa7cd3.context.json\", \"failed_run_id\": \"01a2a628-290e-73cb-893c-63a8a1fa7cd3\", \"node_id\": \"deploy\"}",
+        "dag_snapshot_id": "01a2a627-f29e-7ef8-9849-5dc686e8c6e8",
+        "parent_run_id": null,
+        "status": "running",
+        "start_timestamp": "2026-12-24T03:46:20.655302Z",
+        "end_timestamp": null,
+        "failure_reason": null,
+        "failure_kind": null,
+        "validation_errors": [],
+        "invocation_context": null,
+        "result": null,
+        "binding_profile": "mock",
+        "max_retries": null,
+        "timeout_seconds": null,
+        "audit_option": null,
+        "non_interactive": false,
+        "end_status": null,
+        "end_message": null,
+        "watchdog": null,
+        "audit": null,
+        "node_runs": [
+          {
+            "id": "01a2a628-2f3d-7493-a239-74bb92f70ab1",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "3a9d51c8-7e24-4b60-a1f9-c58e02d7b413",
+            "short_id": "begin",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/begin",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:21.117067Z",
+            "end_timestamp": "2026-12-24T03:46:21.139842Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "begin"
+          },
+          {
+            "id": "01a2a628-2f83-74bd-a2de-aac51172536b",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "8f1c6e32-b405-4d97-93a8-0e7d2b5c4a61",
+            "short_id": "stage",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/stage",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:21.187994Z",
+            "end_timestamp": "2026-12-24T03:46:21.388527Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Read the failure context"
+          },
+          {
+            "id": "01a2a628-307a-794f-a083-22e21fdde214",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "d46b0a95-2c7f-4e18-b3d0-96a1f8e57c20",
+            "short_id": "propose",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/propose",
+            "status": "running",
+            "start_timestamp": "2026-12-24T03:46:21.434241Z",
+            "end_timestamp": null,
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null,
+              "cache_lapse": null
+            },
+            "invocation_count": 1,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Explain the failure and propose one fix"
+          }
+        ],
+        "usage_total": null,
+        "fan_out_branches": []
+      }
+    },
+    "run_at_gate": {
+      "type": "run",
+      "run": {
+        "id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+        "pipeline_id": "87a8403c-032d-4970-97ab-4fd535e29923",
+        "branch_id": "01a2a627-fd40-713a-a0ae-2f8f75d7fbfc",
+        "branch_name": "main",
+        "run_number": 4,
+        "trigger_source": "api",
+        "trigger_metadata": "{\"failure_context_file\": \"/tmp/test-project/.artalized/run-fix/01a2a628-290e-73cb-893c-63a8a1fa7cd3.context.json\", \"failed_run_id\": \"01a2a628-290e-73cb-893c-63a8a1fa7cd3\", \"node_id\": \"deploy\"}",
+        "dag_snapshot_id": "01a2a627-f29e-7ef8-9849-5dc686e8c6e8",
+        "parent_run_id": null,
+        "status": "running",
+        "start_timestamp": "2026-12-24T03:46:20.655302Z",
+        "end_timestamp": null,
+        "failure_reason": null,
+        "failure_kind": null,
+        "validation_errors": [],
+        "invocation_context": null,
+        "result": null,
+        "binding_profile": "mock",
+        "max_retries": null,
+        "timeout_seconds": null,
+        "audit_option": null,
+        "non_interactive": false,
+        "end_status": null,
+        "end_message": null,
+        "watchdog": null,
+        "audit": null,
+        "node_runs": [
+          {
+            "id": "01a2a628-2f3d-7493-a239-74bb92f70ab1",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "3a9d51c8-7e24-4b60-a1f9-c58e02d7b413",
+            "short_id": "begin",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/begin",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:21.117067Z",
+            "end_timestamp": "2026-12-24T03:46:21.139842Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "begin"
+          },
+          {
+            "id": "01a2a628-2f83-74bd-a2de-aac51172536b",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "8f1c6e32-b405-4d97-93a8-0e7d2b5c4a61",
+            "short_id": "stage",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/stage",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:21.187994Z",
+            "end_timestamp": "2026-12-24T03:46:21.388527Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Read the failure context"
+          },
+          {
+            "id": "01a2a628-307a-794f-a083-22e21fdde214",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "d46b0a95-2c7f-4e18-b3d0-96a1f8e57c20",
+            "short_id": "propose",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/propose",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:21.434241Z",
+            "end_timestamp": "2026-12-24T03:46:22.129688Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null,
+              "cache_lapse": null
+            },
+            "invocation_count": 1,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Explain the failure and propose one fix"
+          },
+          {
+            "id": "01a2a628-335e-717d-baa3-141f76ab71a3",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "52e7a1d9-0b68-4c3f-8a14-f3c9d06e7b85",
+            "short_id": "render",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/render",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:22.174080Z",
+            "end_timestamp": "2026-12-24T03:46:22.390732Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Build the proposal and diff"
+          },
+          {
+            "id": "01a2a628-3462-727c-a549-fdfd16b6f1cd",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "b0c83f57-91d2-4a6e-8f35-7e2a4d1c9b06",
+            "short_id": "gate",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/gate",
+            "status": "hitl_needed",
+            "start_timestamp": "2026-12-24T03:46:22.434929Z",
+            "end_timestamp": null,
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Review the proposed fix"
+          }
+        ],
+        "usage_total": null,
+        "fan_out_branches": []
+      }
+    },
+    "helper_dag": {
+      "type": "run_dag",
+      "dag": {
+        "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+        "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+        "pipeline_id": "87a8403c-032d-4970-97ab-4fd535e29923",
+        "dag_snapshot_id": "01a2a627-f29e-7ef8-9849-5dc686e8c6e8",
+        "nodes": [
+          {
+            "id": "begin",
+            "type": "start",
+            "name": "begin",
+            "resource": "main",
+            "interactive": false,
+            "config": {},
+            "run_state": "completed",
+            "item_runs": [],
+            "failure_reason": null,
+            "elapsed_seconds": 0.0,
+            "attempt": null,
+            "max_attempts": null,
+            "recovery": null,
+            "integration": null,
+            "repair_runs": []
+          },
+          {
+            "id": "stage",
+            "type": "script",
+            "name": "Read the failure context",
+            "resource": "artalized:nodes/run-fix-helper/scripts/run_fix_helper_pipeline.py",
+            "interactive": false,
+            "config": {
+              "inputs": {
+                "step": "stage",
+                "upstream_output": "${nodes.begin.output}",
+                "failure_context_file": "${pipeline.failure_context_file}",
+                "failed_run_id": "${pipeline.failed_run_id}",
+                "node_id": "${pipeline.node_id}"
+              },
+              "outputs": {
+                "failure_context": {
+                  "type": "string"
+                },
+                "failure_reason": {
+                  "type": "string",
+                  "required": false
+                }
+              },
+              "script": "artalized:nodes/run-fix-helper/scripts/run_fix_helper_pipeline.py"
+            },
+            "run_state": "completed",
+            "item_runs": [],
+            "failure_reason": null,
+            "elapsed_seconds": 0.2,
+            "attempt": null,
+            "max_attempts": null,
+            "recovery": null,
+            "integration": null,
+            "repair_runs": []
+          },
+          {
+            "id": "propose",
+            "type": "agent",
+            "name": "Explain the failure and propose one fix",
+            "resource": "run-fix-helper-propose",
+            "interactive": false,
+            "config": {
+              "inputs": {
+                "failure_context": "${nodes.stage.failure_context}"
+              },
+              "contract": "run-fix-helper-propose"
+            },
+            "run_state": "completed",
+            "item_runs": [],
+            "failure_reason": null,
+            "elapsed_seconds": 0.7,
+            "attempt": null,
+            "max_attempts": null,
+            "recovery": null,
+            "integration": null,
+            "repair_runs": []
+          },
+          {
+            "id": "render",
+            "type": "script",
+            "name": "Build the proposal and diff",
+            "resource": "artalized:nodes/run-fix-helper/scripts/run_fix_helper_pipeline.py",
+            "interactive": false,
+            "config": {
+              "inputs": {
+                "step": "render",
+                "failure_context": "${nodes.stage.failure_context}",
+                "label": "${nodes.propose.label}",
+                "cause": "${nodes.propose.cause}",
+                "remedy_kind": "${nodes.propose.remedy_kind}",
+                "summary": "${nodes.propose.summary}",
+                "target": "${nodes.propose.target}",
+                "edit": "${nodes.propose.edit}",
+                "proposed_content": "${nodes.propose.proposed_content}",
+                "corrected_inputs": "${nodes.propose.corrected_inputs}",
+                "capability": "${nodes.propose.capability}",
+                "pack": "${nodes.propose.pack}"
+              },
+              "outputs": {
+                "proposal": {
+                  "type": "string"
+                }
+              },
+              "script": "artalized:nodes/run-fix-helper/scripts/run_fix_helper_pipeline.py"
+            },
+            "run_state": "completed",
+            "item_runs": [],
+            "failure_reason": null,
+            "elapsed_seconds": 0.2,
+            "attempt": null,
+            "max_attempts": null,
+            "recovery": null,
+            "integration": null,
+            "repair_runs": []
+          },
+          {
+            "id": "gate",
+            "type": "review",
+            "name": "Review the proposed fix",
+            "resource": null,
+            "interactive": false,
+            "config": {
+              "inputs": {
+                "subject": "${nodes.render.proposal}"
+              }
+            },
+            "run_state": "hitl_needed",
+            "item_runs": [],
+            "failure_reason": null,
+            "elapsed_seconds": 0.1,
+            "attempt": null,
+            "max_attempts": null,
+            "recovery": null,
+            "integration": null,
+            "repair_runs": []
+          },
+          {
+            "id": "apply",
+            "type": "script",
+            "name": "Write the approved fix",
+            "resource": "artalized:nodes/run-fix-helper/scripts/run_fix_helper_pipeline.py",
+            "interactive": false,
+            "config": {
+              "inputs": {
+                "step": "apply",
+                "upstream_output": "${nodes.gate.output}"
+              },
+              "outputs": {
+                "result": {
+                  "type": "string"
+                },
+                "applied": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string",
+                  "required": false
+                }
+              },
+              "script": "artalized:nodes/run-fix-helper/scripts/run_fix_helper_pipeline.py"
+            },
+            "run_state": null,
+            "item_runs": [],
+            "failure_reason": null,
+            "elapsed_seconds": null,
+            "attempt": null,
+            "max_attempts": null,
+            "recovery": null,
+            "integration": null,
+            "repair_runs": []
+          }
+        ],
+        "edges": [
+          {
+            "source": "begin",
+            "target": "stage"
+          },
+          {
+            "source": "stage",
+            "target": "propose"
+          },
+          {
+            "source": "stage",
+            "target": "render"
+          },
+          {
+            "source": "propose",
+            "target": "render"
+          },
+          {
+            "source": "render",
+            "target": "gate"
+          },
+          {
+            "source": "gate",
+            "target": "apply"
+          }
+        ]
+      }
+    },
+    "helper_runs_list": {
+      "type": "runs_list",
+      "runs": [
+        {
+          "id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+          "pipeline_id": "87a8403c-032d-4970-97ab-4fd535e29923",
+          "branch_id": "01a2a627-fd40-713a-a0ae-2f8f75d7fbfc",
+          "branch_name": "main",
+          "run_number": 4,
+          "trigger_source": "api",
+          "trigger_metadata": "{\"failure_context_file\": \"/tmp/test-project/.artalized/run-fix/01a2a628-290e-73cb-893c-63a8a1fa7cd3.context.json\", \"failed_run_id\": \"01a2a628-290e-73cb-893c-63a8a1fa7cd3\", \"node_id\": \"deploy\"}",
+          "dag_snapshot_id": "01a2a627-f29e-7ef8-9849-5dc686e8c6e8",
+          "parent_run_id": null,
+          "status": "running",
+          "start_timestamp": "2026-12-24T03:46:20.655302Z",
+          "end_timestamp": null,
+          "failure_reason": null,
+          "failure_kind": null,
+          "validation_errors": [],
+          "invocation_context": null,
+          "result": null,
+          "binding_profile": "mock",
+          "max_retries": null,
+          "timeout_seconds": null,
+          "audit_option": null,
+          "non_interactive": false,
+          "end_status": null,
+          "end_message": null,
+          "watchdog": null,
+          "usage_total": null
+        }
+      ],
+      "page": 0,
+      "page_size": 20,
+      "has_more": false
+    },
+    "hitl_get_chunk": {
+      "type": "hitl.get_chunk",
+      "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+      "node_run_id": "01a2a628-3462-727c-a549-fdfd16b6f1cd",
+      "index": 0,
+      "content": "Review requested for the output of node 'render'",
+      "turn_index": 0,
+      "final": true,
+      "created_at": "2026-12-24T03:46:22.464367+00:00",
+      "reprompt": false,
+      "content_blocks": [
+        {
+          "type": "review",
+          "producer_node_id": "render",
+          "in_band_output": "{\"proposal\": \"{\\\"label\\\": \\\"fix_proposed\\\", \\\"cause\\\": \\\"The script carries a deliberately broken marker that makes it exit non-zero.\\\", \\\"remedy\\\": {\\\"kind\\\": \\\"diff\\\", \\\"file\\\": \\\"scripts/deploy.py\\\", \\\"summary\\\": \\\"Replace the broken marker\\\", \\\"diff\\\": \\\"--- a/scripts/deploy.py\\\\n+++ b/scripts/deploy.py\\\\n@@ -1,7 +1,7 @@\\\\n #!/usr/bin/env python3\\\\n import sys\\\\n \\\\n-TARGET = \\\\\\\"DEMO-BROKEN\\\\\\\"\\\\n+TARGET = \\\\\\\"DEMO-FIXED\\\\\\\"\\\\n \\\\n \\\\n def main() -> int:\\\\n\\\", \\\"redirected\\\": false, \\\"target\\\": \\\"script\\\"}, \\\"followup\\\": {\\\"kind\\\": \\\"continue\\\", \\\"run_id\\\": \\\"01a2a628-290e-73cb-893c-63a8a1fa7cd3\\\", \\\"expected_difference\\\": \\\"scripts/deploy.py\\\", \\\"accept_workspace_changes\\\": false, \\\"requires_confirmation\\\": true}, \\\"proposed_content\\\": \\\"#!/usr/bin/env python3\\\\nimport sys\\\\n\\\\nTARGET = \\\\\\\"DEMO-FIXED\\\\\\\"\\\\n\\\\n\\\\ndef main() -> int:\\\\n    if TARGET != \\\\\\\"DEMO-FIXED\\\\\\\":\\\\n        print(f\\\\\\\"unknown deploy target '{TARGET}'\\\\\\\", file=sys.stderr)\\\\n        return 1\\\\n    print(f\\\\\\\"deployed to '{TARGET}'\\\\\\\")\\\\n    return 0\\\\n\\\\n\\\\nsys.exit(main())\\\\n\\\", \\\"base_sha256\\\": \\\"1e4503157306510e26128c25923ec42a6ec66a18729e3ed601875158f4e9fd3f\\\", \\\"edited\\\": false, \\\"failed_run_id\\\": \\\"01a2a628-290e-73cb-893c-63a8a1fa7cd3\\\", \\\"node_id\\\": \\\"deploy\\\"}\"}",
+          "out_of_band_paths": [],
+          "in_band": true,
+          "output_schema": {
+            "proposal": {
+              "type": "string",
+              "required": true
+            }
+          }
+        }
+      ]
+    },
+    "decide_edit_ok": {
+      "type": "hitl.review.decide_ok",
+      "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+      "node_run_id": "01a2a628-3462-727c-a549-fdfd16b6f1cd",
+      "decision": "rejected"
+    },
+    "hitl_get_chunk_edited": {
+      "type": "hitl.get_chunk",
+      "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+      "node_run_id": "01a2a628-3462-727c-a549-fdfd16b6f1cd",
+      "index": 0,
+      "content": "Review requested for the output of node 'render'",
+      "turn_index": 1,
+      "final": true,
+      "created_at": "2026-12-24T03:46:25.687849+00:00",
+      "reprompt": false,
+      "content_blocks": [
+        {
+          "type": "review",
+          "producer_node_id": "render",
+          "in_band_output": "{\"proposal\": \"{\\\"label\\\": \\\"fix_proposed\\\", \\\"cause\\\": \\\"The script carries a deliberately broken marker that makes it exit non-zero.\\\", \\\"remedy\\\": {\\\"kind\\\": \\\"diff\\\", \\\"file\\\": \\\"scripts/deploy.py\\\", \\\"summary\\\": \\\"Replace the broken marker\\\", \\\"diff\\\": \\\"--- a/scripts/deploy.py\\\\n+++ b/scripts/deploy.py\\\\n@@ -1,9 +1,10 @@\\\\n #!/usr/bin/env python3\\\\n import sys\\\\n \\\\n-TARGET = \\\\\\\"DEMO-BROKEN\\\\\\\"\\\\n+TARGET = \\\\\\\"DEMO-FIXED\\\\\\\"\\\\n \\\\n \\\\n+# edited by hand\\\\n def main() -> int:\\\\n     if TARGET != \\\\\\\"DEMO-FIXED\\\\\\\":\\\\n         print(f\\\\\\\"unknown deploy target '{TARGET}'\\\\\\\", file=sys.stderr)\\\\n\\\", \\\"redirected\\\": false, \\\"target\\\": \\\"script\\\"}, \\\"followup\\\": {\\\"kind\\\": \\\"continue\\\", \\\"run_id\\\": \\\"01a2a628-290e-73cb-893c-63a8a1fa7cd3\\\", \\\"expected_difference\\\": \\\"scripts/deploy.py\\\", \\\"accept_workspace_changes\\\": false, \\\"requires_confirmation\\\": true}, \\\"proposed_content\\\": \\\"#!/usr/bin/env python3\\\\nimport sys\\\\n\\\\nTARGET = \\\\\\\"DEMO-FIXED\\\\\\\"\\\\n\\\\n\\\\n# edited by hand\\\\ndef main() -> int:\\\\n    if TARGET != \\\\\\\"DEMO-FIXED\\\\\\\":\\\\n        print(f\\\\\\\"unknown deploy target '{TARGET}'\\\\\\\", file=sys.stderr)\\\\n        return 1\\\\n    print(f\\\\\\\"deployed to '{TARGET}'\\\\\\\")\\\\n    return 0\\\\n\\\\n\\\\nsys.exit(main())\\\\n\\\", \\\"base_sha256\\\": \\\"1e4503157306510e26128c25923ec42a6ec66a18729e3ed601875158f4e9fd3f\\\", \\\"edited\\\": true, \\\"failed_run_id\\\": \\\"01a2a628-290e-73cb-893c-63a8a1fa7cd3\\\", \\\"node_id\\\": \\\"deploy\\\"}\"}",
+          "out_of_band_paths": [],
+          "in_band": true,
+          "output_schema": {
+            "proposal": {
+              "type": "string",
+              "required": true
+            }
+          }
+        }
+      ]
+    },
+    "decide_approve_ok": {
+      "type": "hitl.review.decide_ok",
+      "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+      "node_run_id": "01a2a628-3462-727c-a549-fdfd16b6f1cd",
+      "decision": "approved"
+    },
+    "run_completed": {
+      "type": "run",
+      "run": {
+        "id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+        "pipeline_id": "87a8403c-032d-4970-97ab-4fd535e29923",
+        "branch_id": "01a2a627-fd40-713a-a0ae-2f8f75d7fbfc",
+        "branch_name": "main",
+        "run_number": 4,
+        "trigger_source": "api",
+        "trigger_metadata": "{\"failure_context_file\": \"/tmp/test-project/.artalized/run-fix/01a2a628-290e-73cb-893c-63a8a1fa7cd3.context.json\", \"failed_run_id\": \"01a2a628-290e-73cb-893c-63a8a1fa7cd3\", \"node_id\": \"deploy\"}",
+        "dag_snapshot_id": "01a2a627-f29e-7ef8-9849-5dc686e8c6e8",
+        "parent_run_id": null,
+        "status": "completed",
+        "start_timestamp": "2026-12-24T03:46:20.655302Z",
+        "end_timestamp": "2026-12-24T03:46:29.021535Z",
+        "failure_reason": null,
+        "failure_kind": null,
+        "validation_errors": [],
+        "invocation_context": null,
+        "result": "{\"result\": \"{\\\"label\\\": \\\"fix_proposed\\\", \\\"cause\\\": \\\"The script carries a deliberately broken marker that makes it exit non-zero.\\\", \\\"remedy\\\": {\\\"kind\\\": \\\"diff\\\", \\\"file\\\": \\\"scripts/deploy.py\\\", \\\"summary\\\": \\\"Replace the broken marker\\\", \\\"diff\\\": \\\"--- a/scripts/deploy.py\\\\n+++ b/scripts/deploy.py\\\\n@@ -1,9 +1,10 @@\\\\n #!/usr/bin/env python3\\\\n import sys\\\\n \\\\n-TARGET = \\\\\\\"DEMO-BROKEN\\\\\\\"\\\\n+TARGET = \\\\\\\"DEMO-FIXED\\\\\\\"\\\\n \\\\n \\\\n+# edited by hand\\\\n def main() -> int:\\\\n     if TARGET != \\\\\\\"DEMO-FIXED\\\\\\\":\\\\n         print(f\\\\\\\"unknown deploy target '{TARGET}'\\\\\\\", file=sys.stderr)\\\\n\\\", \\\"redirected\\\": false, \\\"target\\\": \\\"script\\\"}, \\\"applied\\\": true, \\\"file\\\": \\\"scripts/deploy.py\\\", \\\"followup\\\": {\\\"kind\\\": \\\"continue\\\", \\\"run_id\\\": \\\"01a2a628-290e-73cb-893c-63a8a1fa7cd3\\\", \\\"expected_difference\\\": \\\"scripts/deploy.py\\\", \\\"accept_workspace_changes\\\": false, \\\"requires_confirmation\\\": true}}\", \"applied\": \"true\", \"file\": \"scripts/deploy.py\"}",
+        "binding_profile": "mock",
+        "max_retries": null,
+        "timeout_seconds": null,
+        "audit_option": null,
+        "non_interactive": false,
+        "end_status": null,
+        "end_message": null,
+        "watchdog": null,
+        "audit": null,
+        "node_runs": [
+          {
+            "id": "01a2a628-2f3d-7493-a239-74bb92f70ab1",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "3a9d51c8-7e24-4b60-a1f9-c58e02d7b413",
+            "short_id": "begin",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/begin",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:21.117067Z",
+            "end_timestamp": "2026-12-24T03:46:21.139842Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "begin"
+          },
+          {
+            "id": "01a2a628-2f83-74bd-a2de-aac51172536b",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "8f1c6e32-b405-4d97-93a8-0e7d2b5c4a61",
+            "short_id": "stage",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/stage",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:21.187994Z",
+            "end_timestamp": "2026-12-24T03:46:21.388527Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Read the failure context"
+          },
+          {
+            "id": "01a2a628-307a-794f-a083-22e21fdde214",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "d46b0a95-2c7f-4e18-b3d0-96a1f8e57c20",
+            "short_id": "propose",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/propose",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:21.434241Z",
+            "end_timestamp": "2026-12-24T03:46:22.129688Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null,
+              "cache_lapse": null
+            },
+            "invocation_count": 1,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Explain the failure and propose one fix"
+          },
+          {
+            "id": "01a2a628-335e-717d-baa3-141f76ab71a3",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "52e7a1d9-0b68-4c3f-8a14-f3c9d06e7b85",
+            "short_id": "render",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/render",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:22.174080Z",
+            "end_timestamp": "2026-12-24T03:46:22.390732Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Build the proposal and diff"
+          },
+          {
+            "id": "01a2a628-3462-727c-a549-fdfd16b6f1cd",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "b0c83f57-91d2-4a6e-8f35-7e2a4d1c9b06",
+            "short_id": "gate",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/gate",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:22.434929Z",
+            "end_timestamp": "2026-12-24T03:46:28.730085Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Review the proposed fix"
+          },
+          {
+            "id": "01a2a628-406e-70ce-b9dd-6b88be1cf57c",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "52e7a1d9-0b68-4c3f-8a14-f3c9d06e7b85__review_retry_1",
+            "short_id": "render (review retry 1)",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/render",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:25.518770Z",
+            "end_timestamp": "2026-12-24T03:46:25.675316Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "render (review retry 1)"
+          },
+          {
+            "id": "01a2a628-4d24-71a3-94a6-1d3e64ea9db2",
+            "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "node_id": "6e2d9b14-f7a3-4085-bc61-a9d03e8f5c72",
+            "short_id": "apply",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/apply",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:28.772808Z",
+            "end_timestamp": "2026-12-24T03:46:28.950137Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Write the approved fix"
+          }
+        ],
+        "usage_total": null,
+        "fan_out_branches": []
+      }
+    },
+    "hitl_pending": {
+      "type": "hitl.pending",
+      "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+      "node_id": "gate",
+      "short_id": "gate",
+      "node_run_id": "01a2a628-3462-727c-a549-fdfd16b6f1cd",
+      "node_label": "gate",
+      "turn_index": 0,
+      "created_at": "2026-12-24T03:46:22.464367+00:00",
+      "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c"
+    },
+    "hitl_pending_edited": {
+      "type": "hitl.pending",
+      "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+      "node_id": "gate",
+      "short_id": "gate",
+      "node_run_id": "01a2a628-3462-727c-a549-fdfd16b6f1cd",
+      "node_label": "gate",
+      "turn_index": 1,
+      "created_at": "2026-12-24T03:46:25.687849+00:00",
+      "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c"
+    },
+    "run_state_changed_completed": {
+      "type": "run_state_changed",
+      "pipeline_id": "87a8403c-032d-4970-97ab-4fd535e29923",
+      "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+      "run_number": 4,
+      "status": "completed",
+      "failure_reason": null,
+      "failure_kind": null,
+      "end_status": null,
+      "end_message": null,
+      "started_at": "2026-12-24T03:46:20.655302Z",
+      "ended_at": "2026-12-24T03:46:29.021535Z"
+    },
+    "runs_subscribed": {
+      "type": "runs_subscribed",
+      "scope": "run",
+      "scope_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c"
+    },
+    "node_run_state_changed": {
+      "type": "node_run_state_changed",
+      "run_id": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+      "node_run_id": "01a2a628-4d24-71a3-94a6-1d3e64ea9db2",
+      "node_id": "6e2d9b14-f7a3-4085-bc61-a9d03e8f5c72",
+      "short_id": "apply",
+      "node_name": "Write the approved fix",
+      "status": "completed",
+      "variable_scope": "01a2a628-2d6f-7230-9aa4-10efa888db8c",
+      "item_key": null,
+      "failure_reason": null,
+      "elapsed_seconds": 0.2,
+      "attempt": 1,
+      "recovery": null,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_creation_tokens": null,
+        "cache_read_tokens": null,
+        "thinking_tokens": null,
+        "reported_cost": null,
+        "cache_lapse": null
+      },
+      "invocation_count": 0,
+      "invocations": [],
+      "served_model": null
+    }
+  },
+  "node_required": {
+    "type": "error",
+    "code": "node_required",
+    "message": "Name the node to fix: this run has 2 failed nodes",
+    "failed_nodes": [
+      "deploy",
+      "announce"
+    ]
+  },
+  "unknown_verb": {
+    "type": "error",
+    "message": "Unknown message type: 'runs.fix_not_there'"
+  },
+  "helper_not_offered": {
+    "type": "error",
+    "code": "helper_not_offered",
+    "message": "A run of the run-fix helper is not offered the helper"
+  },
+  "grant": {
+    "runs_fix_ok": {
+      "type": "runs.fix_ok",
+      "run_id": "01a2a627-f976-717f-a0c1-c843cca159a2",
+      "node_id": "build",
+      "helper_run_id": "01a2a627-fd4e-7eef-ba68-5f6146b58be4"
+    },
+    "hitl_get_chunk": {
+      "type": "hitl.get_chunk",
+      "run_id": "01a2a627-fd4e-7eef-ba68-5f6146b58be4",
+      "node_run_id": "01a2a628-04e4-766c-86f2-69f2d3599530",
+      "index": 0,
+      "content": "Review requested for the output of node 'render'",
+      "turn_index": 0,
+      "final": true,
+      "created_at": "2026-12-24T03:46:10.297217+00:00",
+      "reprompt": false,
+      "content_blocks": [
+        {
+          "type": "review",
+          "producer_node_id": "render",
+          "in_band_output": "{\"proposal\": \"{\\\"label\\\": \\\"fix_proposed\\\", \\\"cause\\\": \\\"The node needs the network capability, which its pack does not grant.\\\", \\\"remedy\\\": {\\\"kind\\\": \\\"grant\\\", \\\"summary\\\": \\\"Grant the network capability\\\", \\\"capability\\\": \\\"network\\\", \\\"pack\\\": \\\"demo\\\", \\\"command\\\": \\\"artalized pack grant --capability network --pack demo\\\"}, \\\"followup\\\": {\\\"kind\\\": \\\"new_trigger\\\", \\\"pipeline\\\": \\\".artalized/pipelines/grant.yaml\\\", \\\"inputs\\\": {\\\"count\\\": \\\"zero\\\"}, \\\"after\\\": \\\"artalized pack grant --capability network --pack demo\\\"}, \\\"failed_run_id\\\": \\\"01a2a627-f976-717f-a0c1-c843cca159a2\\\", \\\"node_id\\\": \\\"build\\\"}\"}",
+          "out_of_band_paths": [],
+          "in_band": true,
+          "output_schema": {
+            "proposal": {
+              "type": "string",
+              "required": true
+            }
+          }
+        }
+      ]
+    },
+    "run_ended": {
+      "type": "run",
+      "run": {
+        "id": "01a2a627-fd4e-7eef-ba68-5f6146b58be4",
+        "pipeline_id": "87a8403c-032d-4970-97ab-4fd535e29923",
+        "branch_id": "01a2a627-fd40-713a-a0ae-2f8f75d7fbfc",
+        "branch_name": "main",
+        "run_number": 1,
+        "trigger_source": "api",
+        "trigger_metadata": "{\"failure_context_file\": \"/tmp/test-project/.artalized/run-fix/01a2a627-f976-717f-a0c1-c843cca159a2.context.json\", \"failed_run_id\": \"01a2a627-f976-717f-a0c1-c843cca159a2\", \"node_id\": \"build\"}",
+        "dag_snapshot_id": "01a2a627-f29e-7ef8-9849-5dc686e8c6e8",
+        "parent_run_id": null,
+        "status": "completed",
+        "start_timestamp": "2026-12-24T03:46:08.334256Z",
+        "end_timestamp": "2026-12-24T03:46:11.592099Z",
+        "failure_reason": null,
+        "failure_kind": null,
+        "validation_errors": [],
+        "invocation_context": null,
+        "result": "{\"result\": \"{\\\"label\\\": \\\"fix_proposed\\\", \\\"cause\\\": \\\"The node needs the network capability, which its pack does not grant.\\\", \\\"remedy\\\": {\\\"kind\\\": \\\"grant\\\", \\\"summary\\\": \\\"Grant the network capability\\\", \\\"capability\\\": \\\"network\\\", \\\"pack\\\": \\\"demo\\\", \\\"command\\\": \\\"artalized pack grant --capability network --pack demo\\\"}, \\\"applied\\\": false, \\\"file\\\": \\\"\\\", \\\"followup\\\": {\\\"kind\\\": \\\"new_trigger\\\", \\\"pipeline\\\": \\\".artalized/pipelines/grant.yaml\\\", \\\"inputs\\\": {\\\"count\\\": \\\"zero\\\"}, \\\"after\\\": \\\"artalized pack grant --capability network --pack demo\\\"}}\", \"applied\": \"false\", \"file\": \"\"}",
+        "binding_profile": "mock",
+        "max_retries": null,
+        "timeout_seconds": null,
+        "audit_option": null,
+        "non_interactive": false,
+        "end_status": null,
+        "end_message": null,
+        "watchdog": null,
+        "audit": null,
+        "node_runs": [
+          {
+            "id": "01a2a627-ffd5-73a2-8d3d-e3b7fded3338",
+            "run_id": "01a2a627-fd4e-7eef-ba68-5f6146b58be4",
+            "node_id": "3a9d51c8-7e24-4b60-a1f9-c58e02d7b413",
+            "short_id": "begin",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/begin",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:08.981205Z",
+            "end_timestamp": "2026-12-24T03:46:09.002010Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a627-fd4e-7eef-ba68-5f6146b58be4",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "begin"
+          },
+          {
+            "id": "01a2a628-0013-7e98-bbe5-5933f31d73f8",
+            "run_id": "01a2a627-fd4e-7eef-ba68-5f6146b58be4",
+            "node_id": "8f1c6e32-b405-4d97-93a8-0e7d2b5c4a61",
+            "short_id": "stage",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/stage",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:09.043487Z",
+            "end_timestamp": "2026-12-24T03:46:09.245467Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a627-fd4e-7eef-ba68-5f6146b58be4",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Read the failure context"
+          },
+          {
+            "id": "01a2a628-00f9-7cce-bf53-5d6e62928d4f",
+            "run_id": "01a2a627-fd4e-7eef-ba68-5f6146b58be4",
+            "node_id": "d46b0a95-2c7f-4e18-b3d0-96a1f8e57c20",
+            "short_id": "propose",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/propose",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:09.273190Z",
+            "end_timestamp": "2026-12-24T03:46:09.969042Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a627-fd4e-7eef-ba68-5f6146b58be4",
+            "failure_diagnostic": null,
+            "usage": {
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null,
+              "cache_lapse": null
+            },
+            "invocation_count": 1,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Explain the failure and propose one fix"
+          },
+          {
+            "id": "01a2a628-03d7-7e75-bdca-3db253918eae",
+            "run_id": "01a2a627-fd4e-7eef-ba68-5f6146b58be4",
+            "node_id": "52e7a1d9-0b68-4c3f-8a14-f3c9d06e7b85",
+            "short_id": "render",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/render",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:10.008014Z",
+            "end_timestamp": "2026-12-24T03:46:10.236855Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a627-fd4e-7eef-ba68-5f6146b58be4",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Build the proposal and diff"
+          },
+          {
+            "id": "01a2a628-04e4-766c-86f2-69f2d3599530",
+            "run_id": "01a2a627-fd4e-7eef-ba68-5f6146b58be4",
+            "node_id": "b0c83f57-91d2-4a6e-8f35-7e2a4d1c9b06",
+            "short_id": "gate",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/gate",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:10.276403Z",
+            "end_timestamp": "2026-12-24T03:46:11.321180Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a627-fd4e-7eef-ba68-5f6146b58be4",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Review the proposed fix"
+          },
+          {
+            "id": "01a2a628-0913-7886-9ea7-5e25a5901899",
+            "run_id": "01a2a627-fd4e-7eef-ba68-5f6146b58be4",
+            "node_id": "6e2d9b14-f7a3-4085-bc61-a9d03e8f5c72",
+            "short_id": "apply",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/apply",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:11.347894Z",
+            "end_timestamp": "2026-12-24T03:46:11.519902Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a627-fd4e-7eef-ba68-5f6146b58be4",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Write the approved fix"
+          }
+        ],
+        "usage_total": null,
+        "fan_out_branches": []
+      }
+    }
+  },
+  "inputs": {
+    "runs_fix_ok": {
+      "type": "runs.fix_ok",
+      "run_id": "01a2a628-0a76-7eab-8fbb-40a6f26dae19",
+      "node_id": "build",
+      "helper_run_id": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60"
+    },
+    "hitl_get_chunk": {
+      "type": "hitl.get_chunk",
+      "run_id": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60",
+      "node_run_id": "01a2a628-1614-7509-9539-624de7d62717",
+      "index": 0,
+      "content": "Review requested for the output of node 'render'",
+      "turn_index": 0,
+      "final": true,
+      "created_at": "2026-12-24T03:46:14.708152+00:00",
+      "reprompt": false,
+      "content_blocks": [
+        {
+          "type": "review",
+          "producer_node_id": "render",
+          "in_band_output": "{\"proposal\": \"{\\\"label\\\": \\\"fix_proposed\\\", \\\"cause\\\": \\\"The run was triggered with an input value the node cannot use.\\\", \\\"remedy\\\": {\\\"kind\\\": \\\"inputs\\\", \\\"summary\\\": \\\"Use a valid count\\\", \\\"inputs\\\": {\\\"count\\\": \\\"3\\\"}}, \\\"followup\\\": {\\\"kind\\\": \\\"new_trigger\\\", \\\"pipeline\\\": \\\".artalized/pipelines/inputs.yaml\\\", \\\"inputs\\\": {\\\"count\\\": \\\"3\\\"}}, \\\"failed_run_id\\\": \\\"01a2a628-0a76-7eab-8fbb-40a6f26dae19\\\", \\\"node_id\\\": \\\"build\\\"}\"}",
+          "out_of_band_paths": [],
+          "in_band": true,
+          "output_schema": {
+            "proposal": {
+              "type": "string",
+              "required": true
+            }
+          }
+        }
+      ]
+    },
+    "run_ended": {
+      "type": "run",
+      "run": {
+        "id": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60",
+        "pipeline_id": "87a8403c-032d-4970-97ab-4fd535e29923",
+        "branch_id": "01a2a627-fd40-713a-a0ae-2f8f75d7fbfc",
+        "branch_name": "main",
+        "run_number": 2,
+        "trigger_source": "api",
+        "trigger_metadata": "{\"failure_context_file\": \"/tmp/test-project/.artalized/run-fix/01a2a628-0a76-7eab-8fbb-40a6f26dae19.context.json\", \"failed_run_id\": \"01a2a628-0a76-7eab-8fbb-40a6f26dae19\", \"node_id\": \"build\"}",
+        "dag_snapshot_id": "01a2a627-f29e-7ef8-9849-5dc686e8c6e8",
+        "parent_run_id": null,
+        "status": "completed",
+        "start_timestamp": "2026-12-24T03:46:12.680963Z",
+        "end_timestamp": "2026-12-24T03:46:16.117796Z",
+        "failure_reason": null,
+        "failure_kind": null,
+        "validation_errors": [],
+        "invocation_context": null,
+        "result": "{\"result\": \"{\\\"label\\\": \\\"fix_proposed\\\", \\\"cause\\\": \\\"The run was triggered with an input value the node cannot use.\\\", \\\"remedy\\\": {\\\"kind\\\": \\\"inputs\\\", \\\"summary\\\": \\\"Use a valid count\\\", \\\"inputs\\\": {\\\"count\\\": \\\"3\\\"}}, \\\"applied\\\": false, \\\"file\\\": \\\"\\\", \\\"followup\\\": {\\\"kind\\\": \\\"new_trigger\\\", \\\"pipeline\\\": \\\".artalized/pipelines/inputs.yaml\\\", \\\"inputs\\\": {\\\"count\\\": \\\"3\\\"}}}\", \"applied\": \"false\", \"file\": \"\"}",
+        "binding_profile": "mock",
+        "max_retries": null,
+        "timeout_seconds": null,
+        "audit_option": null,
+        "non_interactive": false,
+        "end_status": null,
+        "end_message": null,
+        "watchdog": null,
+        "audit": null,
+        "node_runs": [
+          {
+            "id": "01a2a628-10b1-7514-9ac8-6ba6fb3b6d83",
+            "run_id": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60",
+            "node_id": "3a9d51c8-7e24-4b60-a1f9-c58e02d7b413",
+            "short_id": "begin",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/begin",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:13.297223Z",
+            "end_timestamp": "2026-12-24T03:46:13.323490Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "begin"
+          },
+          {
+            "id": "01a2a628-10fc-72a6-b39f-1a59298d9382",
+            "run_id": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60",
+            "node_id": "8f1c6e32-b405-4d97-93a8-0e7d2b5c4a61",
+            "short_id": "stage",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/stage",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:13.372870Z",
+            "end_timestamp": "2026-12-24T03:46:13.570159Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Read the failure context"
+          },
+          {
+            "id": "01a2a628-11eb-7060-9252-2d655890aeb4",
+            "run_id": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60",
+            "node_id": "d46b0a95-2c7f-4e18-b3d0-96a1f8e57c20",
+            "short_id": "propose",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/propose",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:13.611895Z",
+            "end_timestamp": "2026-12-24T03:46:14.333400Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60",
+            "failure_diagnostic": null,
+            "usage": {
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null,
+              "cache_lapse": null
+            },
+            "invocation_count": 1,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Explain the failure and propose one fix"
+          },
+          {
+            "id": "01a2a628-14ec-7996-a215-faa07e209e9e",
+            "run_id": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60",
+            "node_id": "52e7a1d9-0b68-4c3f-8a14-f3c9d06e7b85",
+            "short_id": "render",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/render",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:14.380172Z",
+            "end_timestamp": "2026-12-24T03:46:14.628336Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Build the proposal and diff"
+          },
+          {
+            "id": "01a2a628-1614-7509-9539-624de7d62717",
+            "run_id": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60",
+            "node_id": "b0c83f57-91d2-4a6e-8f35-7e2a4d1c9b06",
+            "short_id": "gate",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/gate",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:14.676335Z",
+            "end_timestamp": "2026-12-24T03:46:15.757928Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Review the proposed fix"
+          },
+          {
+            "id": "01a2a628-1a7b-731f-9ce7-2518c7e2bdfa",
+            "run_id": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60",
+            "node_id": "6e2d9b14-f7a3-4085-bc61-a9d03e8f5c72",
+            "short_id": "apply",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/apply",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:15.803983Z",
+            "end_timestamp": "2026-12-24T03:46:16.019979Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-0e48-7d3f-b2c1-147d97cf8b60",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Write the approved fix"
+          }
+        ],
+        "usage_total": null,
+        "fan_out_branches": []
+      }
+    }
+  },
+  "explain": {
+    "runs_fix_ok": {
+      "type": "runs.fix_ok",
+      "run_id": "01a2a628-1cba-729f-a782-7bb8ce5f6db4",
+      "node_id": "build",
+      "helper_run_id": "01a2a628-208f-747e-9874-145f1e1a0939"
+    },
+    "hitl_get_chunk": {
+      "type": "hitl.get_chunk",
+      "run_id": "01a2a628-208f-747e-9874-145f1e1a0939",
+      "node_run_id": "01a2a628-278c-7aa3-beaf-4c34ca062eb3",
+      "index": 0,
+      "content": "Review requested for the output of node 'render'",
+      "turn_index": 0,
+      "final": true,
+      "created_at": "2026-12-24T03:46:19.180852+00:00",
+      "reprompt": false,
+      "content_blocks": [
+        {
+          "type": "review",
+          "producer_node_id": "render",
+          "in_band_output": "{\"proposal\": \"{\\\"label\\\": \\\"explanation_only\\\", \\\"cause\\\": \\\"The failure comes from an external service; no safe automatic fix exists.\\\\n\\\\nNo safe automatic fix exists for this failure.\\\", \\\"remedy\\\": null, \\\"followup\\\": null, \\\"failed_run_id\\\": \\\"01a2a628-1cba-729f-a782-7bb8ce5f6db4\\\", \\\"node_id\\\": \\\"build\\\"}\"}",
+          "out_of_band_paths": [],
+          "in_band": true,
+          "output_schema": {
+            "proposal": {
+              "type": "string",
+              "required": true
+            }
+          }
+        }
+      ]
+    },
+    "run_ended": {
+      "type": "run",
+      "run": {
+        "id": "01a2a628-208f-747e-9874-145f1e1a0939",
+        "pipeline_id": "87a8403c-032d-4970-97ab-4fd535e29923",
+        "branch_id": "01a2a627-fd40-713a-a0ae-2f8f75d7fbfc",
+        "branch_name": "main",
+        "run_number": 3,
+        "trigger_source": "api",
+        "trigger_metadata": "{\"failure_context_file\": \"/tmp/test-project/.artalized/run-fix/01a2a628-1cba-729f-a782-7bb8ce5f6db4.context.json\", \"failed_run_id\": \"01a2a628-1cba-729f-a782-7bb8ce5f6db4\", \"node_id\": \"build\"}",
+        "dag_snapshot_id": "01a2a627-f29e-7ef8-9849-5dc686e8c6e8",
+        "parent_run_id": null,
+        "status": "cancelled",
+        "start_timestamp": "2026-12-24T03:46:17.359266Z",
+        "end_timestamp": "2026-12-24T03:46:19.258699Z",
+        "failure_reason": null,
+        "failure_kind": null,
+        "validation_errors": [],
+        "invocation_context": null,
+        "result": null,
+        "binding_profile": "mock",
+        "max_retries": null,
+        "timeout_seconds": null,
+        "audit_option": null,
+        "non_interactive": false,
+        "end_status": null,
+        "end_message": null,
+        "watchdog": null,
+        "audit": null,
+        "node_runs": [
+          {
+            "id": "01a2a628-2275-7e35-bf1f-4a0ac7e3c68b",
+            "run_id": "01a2a628-208f-747e-9874-145f1e1a0939",
+            "node_id": "3a9d51c8-7e24-4b60-a1f9-c58e02d7b413",
+            "short_id": "begin",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/begin",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:17.845531Z",
+            "end_timestamp": "2026-12-24T03:46:17.870496Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-208f-747e-9874-145f1e1a0939",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "begin"
+          },
+          {
+            "id": "01a2a628-22b8-718c-8b42-e1e6112d6a3e",
+            "run_id": "01a2a628-208f-747e-9874-145f1e1a0939",
+            "node_id": "8f1c6e32-b405-4d97-93a8-0e7d2b5c4a61",
+            "short_id": "stage",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/stage",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:17.912649Z",
+            "end_timestamp": "2026-12-24T03:46:18.102731Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-208f-747e-9874-145f1e1a0939",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Read the failure context"
+          },
+          {
+            "id": "01a2a628-239e-74f7-82a6-a3ed3d271c11",
+            "run_id": "01a2a628-208f-747e-9874-145f1e1a0939",
+            "node_id": "d46b0a95-2c7f-4e18-b3d0-96a1f8e57c20",
+            "short_id": "propose",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/propose",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:18.142941Z",
+            "end_timestamp": "2026-12-24T03:46:18.817576Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-208f-747e-9874-145f1e1a0939",
+            "failure_diagnostic": null,
+            "usage": {
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null,
+              "cache_lapse": null
+            },
+            "invocation_count": 1,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Explain the failure and propose one fix"
+          },
+          {
+            "id": "01a2a628-2672-70f9-95ee-7e06eb6e41ee",
+            "run_id": "01a2a628-208f-747e-9874-145f1e1a0939",
+            "node_id": "52e7a1d9-0b68-4c3f-8a14-f3c9d06e7b85",
+            "short_id": "render",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/render",
+            "status": "completed",
+            "start_timestamp": "2026-12-24T03:46:18.866980Z",
+            "end_timestamp": "2026-12-24T03:46:19.104496Z",
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-208f-747e-9874-145f1e1a0939",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Build the proposal and diff"
+          },
+          {
+            "id": "01a2a628-278c-7aa3-beaf-4c34ca062eb3",
+            "run_id": "01a2a628-208f-747e-9874-145f1e1a0939",
+            "node_id": "b0c83f57-91d2-4a6e-8f35-7e2a4d1c9b06",
+            "short_id": "gate",
+            "item_key": null,
+            "node_identity": "artalized:run-fix-helper/gate",
+            "status": "cancelled",
+            "start_timestamp": "2026-12-24T03:46:19.148143Z",
+            "end_timestamp": null,
+            "failure_reason": null,
+            "recovery": null,
+            "recovery_outputs": [],
+            "variable_scope": "01a2a628-208f-747e-9874-145f1e1a0939",
+            "failure_diagnostic": null,
+            "usage": {
+              "cache_lapse": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_creation_tokens": null,
+              "cache_read_tokens": null,
+              "thinking_tokens": null,
+              "reported_cost": null
+            },
+            "invocation_count": 0,
+            "served_model": null,
+            "audit_verdicts": [],
+            "audit_tokens": null,
+            "integration": null,
+            "last_output_at": null,
+            "node_name": "Review the proposed fix"
+          }
+        ],
+        "usage_total": null,
+        "fan_out_branches": []
+      }
+    },
+    "runs_cancel_ok": {
+      "type": "runs.cancel_ok",
+      "run_id": "01a2a628-208f-747e-9874-145f1e1a0939",
+      "status": "cancelled"
+    }
+  }
+}

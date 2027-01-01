@@ -1,0 +1,95 @@
+{
+  "capture": {
+    "source": "Real `artalized-engine run --binding-profile mock` of packs/artalized/pipelines/editor-fix-helper.yaml (driven by pipeline/tests/test_editor_fix_helper_e2e.py's _drive); `content_blocks` is the pending hitl_items row verbatim, wrapped in the `hitl.get_chunk` envelope of server _handle_hitl_get. The `malformed_mapping_json` class targets .artalized/pipelines/demo.mapping.json (DEV-001).",
+    "date": "2026-10-05"
+  },
+  "run_id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d",
+  "node_run_id": "01a10abd-5df5-76b1-bb19-fd95dfb27967",
+  "hitl_get_chunk": {
+    "schema_validation": {
+      "type": "hitl.get_chunk",
+      "run_id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d",
+      "node_run_id": "01a10abd-5df5-76b1-bb19-fd95dfb27967",
+      "index": 0,
+      "content": "Review requested for the output of node 'render'",
+      "turn_index": 0,
+      "final": true,
+      "content_blocks": [
+        {
+          "type": "review",
+          "producer_node_id": "render",
+          "in_band_output": "{\"proposal\": \"{\\\"error_class\\\": \\\"schema_validation\\\", \\\"error_message\\\": \\\"Schema validation failed: None is not of type 'array'\\\", \\\"file\\\": \\\".artalized/pipelines/broken-schema.yaml\\\", \\\"field\\\": \\\"pipeline.tags\\\", \\\"summary\\\": \\\"Replace the null value with an empty list\\\", \\\"rationale\\\": \\\"The schema requires an array here; an empty list satisfies it without inventing content.\\\", \\\"diff\\\": \\\"--- a/.artalized/pipelines/broken-schema.yaml\\\\n+++ b/.artalized/pipelines/broken-schema.yaml\\\\n@@ -1,7 +1,7 @@\\\\n pipeline:\\\\n   id: broken-schema\\\\n   variables:\\\\n-    tags: null\\\\n+    tags: []\\\\n   nodes:\\\\n     begin:\\\\n       uuid: 00000000-0000-4000-8000-000000000001\\\\n\\\", \\\"write_diff\\\": \\\"--- a/.artalized/pipelines/broken-schema.yaml\\\\n+++ b/.artalized/pipelines/broken-schema.yaml\\\\n@@ -1,7 +1,7 @@\\\\n pipeline:\\\\n   id: broken-schema\\\\n   variables:\\\\n-    tags: null\\\\n+    tags: []\\\\n   nodes:\\\\n     begin:\\\\n       uuid: 00000000-0000-4000-8000-000000000001\\\\n\\\", \\\"proposed_content\\\": \\\"pipeline:\\\\n  id: broken-schema\\\\n  variables:\\\\n    tags: []\\\\n  nodes:\\\\n    begin:\\\\n      uuid: 00000000-0000-4000-8000-000000000001\\\\n      type: start\\\\n      run_lane: main\\\\n\\\", \\\"base_sha256\\\": \\\"8ce24133264f65f532a5ca513a4f3d2548d0cae9c5525c0e276647dc19269b0a\\\", \\\"edited\\\": false}\"}",
+          "out_of_band_paths": []
+        }
+      ]
+    },
+    "malformed_mapping_json": {
+      "type": "hitl.get_chunk",
+      "run_id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d",
+      "node_run_id": "01a10abd-5df5-76b1-bb19-fd95dfb27967",
+      "index": 0,
+      "content": "Review requested for the output of node 'render'",
+      "turn_index": 0,
+      "final": true,
+      "content_blocks": [
+        {
+          "type": "review",
+          "producer_node_id": "render",
+          "in_band_output": "{\"proposal\": \"{\\\"error_class\\\": \\\"malformed_mapping_json\\\", \\\"error_message\\\": \\\"Malformed demo.mapping.json: Expecting property name\\\", \\\"file\\\": \\\".artalized/pipelines/demo.mapping.json\\\", \\\"field\\\": \\\"mapping.json\\\", \\\"summary\\\": \\\"Remove the trailing comma that makes the JSON malformed\\\", \\\"rationale\\\": \\\"A trailing comma before the closing brace is not valid JSON.\\\", \\\"diff\\\": \\\"--- a/.artalized/pipelines/demo.mapping.json\\\\n+++ b/.artalized/pipelines/demo.mapping.json\\\\n@@ -1,4 +1,4 @@\\\\n {\\\\n   \\\\\\\"opus\\\\\\\": \\\\\\\"model-a\\\\\\\",\\\\n-  \\\\\\\"haiku\\\\\\\": \\\\\\\"model-b\\\\\\\",\\\\n+  \\\\\\\"haiku\\\\\\\": \\\\\\\"model-b\\\\\\\"\\\\n }\\\\n\\\", \\\"write_diff\\\": \\\"--- a/.artalized/pipelines/demo.mapping.json\\\\n+++ b/.artalized/pipelines/demo.mapping.json\\\\n@@ -1,4 +1,4 @@\\\\n {\\\\n   \\\\\\\"opus\\\\\\\": \\\\\\\"model-a\\\\\\\",\\\\n-  \\\\\\\"haiku\\\\\\\": \\\\\\\"model-b\\\\\\\",\\\\n+  \\\\\\\"haiku\\\\\\\": \\\\\\\"model-b\\\\\\\"\\\\n }\\\\n\\\", \\\"proposed_content\\\": \\\"{\\\\n  \\\\\\\"opus\\\\\\\": \\\\\\\"model-a\\\\\\\",\\\\n  \\\\\\\"haiku\\\\\\\": \\\\\\\"model-b\\\\\\\"\\\\n}\\\\n\\\", \\\"base_sha256\\\": \\\"9f12ef64ee821b638debede8cac3ca6f66ff32ab87749bfa6bcf838cef6fb039\\\", \\\"edited\\\": false}\"}",
+          "out_of_band_paths": []
+        }
+      ]
+    },
+    "invalid_edge_target": {
+      "type": "hitl.get_chunk",
+      "run_id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d",
+      "node_run_id": "01a10abd-5df5-76b1-bb19-fd95dfb27967",
+      "index": 0,
+      "content": "Review requested for the output of node 'render'",
+      "turn_index": 0,
+      "final": true,
+      "content_blocks": [
+        {
+          "type": "review",
+          "producer_node_id": "render",
+          "in_band_output": "{\"proposal\": \"{\\\"error_class\\\": \\\"invalid_edge_target\\\", \\\"error_message\\\": \\\"node 'finish' references unknown node 'ghost'\\\", \\\"file\\\": \\\".artalized/pipelines/broken-edge.yaml\\\", \\\"field\\\": \\\"pipeline.nodes.finish.input.upstream_output\\\", \\\"summary\\\": \\\"Point the reference at the start node\\\", \\\"rationale\\\": \\\"The reference names a node that does not exist; the start node is the nearest valid producer.\\\", \\\"diff\\\": \\\"--- a/.artalized/pipelines/broken-edge.yaml\\\\n+++ b/.artalized/pipelines/broken-edge.yaml\\\\n@@ -12,4 +12,4 @@\\\\n       type: script\\\\n       script: 'echo hi'\\\\n       input:\\\\n-        upstream_output: \\\\\\\"${nodes.ghost.output}\\\\\\\"\\\\n+        upstream_output: \\\\\\\"${nodes.begin.output}\\\\\\\"\\\\n\\\", \\\"write_diff\\\": \\\"--- a/.artalized/pipelines/broken-edge.yaml\\\\n+++ b/.artalized/pipelines/broken-edge.yaml\\\\n@@ -12,4 +12,4 @@\\\\n       type: script\\\\n       script: 'echo hi'\\\\n       input:\\\\n-        upstream_output: \\\\\\\"${nodes.ghost.output}\\\\\\\"\\\\n+        upstream_output: \\\\\\\"${nodes.begin.output}\\\\\\\"\\\\n\\\", \\\"proposed_content\\\": \\\"pipeline:\\\\n  id: broken-edge\\\\n  pack: artalized/reference\\\\n  user_invocable: true\\\\n  nodes:\\\\n    begin:\\\\n      uuid: 00000000-0000-4000-8000-000000000001\\\\n      type: start\\\\n      run_lane: main\\\\n    finish:\\\\n      uuid: 00000000-0000-4000-8000-000000000002\\\\n      type: script\\\\n      script: 'echo hi'\\\\n      input:\\\\n        upstream_output: \\\\\\\"${nodes.begin.output}\\\\\\\"\\\\n\\\", \\\"base_sha256\\\": \\\"d46a8db29a47fed60e7be3672560e295f8a12982df72b77d13113f4ba91bd60c\\\", \\\"edited\\\": false}\"}",
+          "out_of_band_paths": []
+        }
+      ]
+    },
+    "read_only_pack": {
+      "type": "hitl.get_chunk",
+      "run_id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d",
+      "node_run_id": "01a10abd-5df5-76b1-bb19-fd95dfb27967",
+      "index": 0,
+      "content": "Review requested for the output of node 'render'",
+      "turn_index": 0,
+      "final": true,
+      "content_blocks": [
+        {
+          "type": "review",
+          "producer_node_id": "render",
+          "in_band_output": "{\"proposal\": \"{\\\"error_class\\\": \\\"read_only_pack\\\", \\\"error_message\\\": \\\"This pipeline belongs to pack artalized/reference and is read-only\\\", \\\"file\\\": \\\".artalized/pipelines/copied-pack-pipeline.yaml\\\", \\\"field\\\": \\\"pipeline\\\", \\\"summary\\\": \\\"No change proposed for the read-only pack copy\\\", \\\"rationale\\\": \\\"The editable copy is already in place; no content change is needed to clear this error.\\\", \\\"diff\\\": \\\"\\\", \\\"write_diff\\\": \\\"\\\", \\\"proposed_content\\\": \\\"pipeline:\\\\n  id: copied-pack-pipeline\\\\n  note: belongs to pack\\\\n  nodes:\\\\n    begin:\\\\n      uuid: 00000000-0000-4000-8000-000000000001\\\\n      type: start\\\\n      run_lane: main\\\\n\\\", \\\"base_sha256\\\": \\\"bcf15359303116f4cb6d0d83db9a9f7d0a4b3edb8d4f1700f8cc5a002c4745ea\\\", \\\"edited\\\": false}\"}",
+          "out_of_band_paths": []
+        }
+      ]
+    }
+  },
+  "hitl_get_chunk_edited": {
+    "type": "hitl.get_chunk",
+    "run_id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d",
+    "node_run_id": "01a10abd-5df5-76b1-bb19-fd95dfb27967",
+    "index": 0,
+    "content": "Review requested for the output of node 'render'",
+    "turn_index": 1,
+    "final": true,
+    "content_blocks": [
+      {
+        "type": "review",
+        "producer_node_id": "render",
+        "in_band_output": "{\"proposal\": \"{\\\"error_class\\\": \\\"schema_validation\\\", \\\"error_message\\\": \\\"Schema validation failed: None is not of type 'array'\\\", \\\"file\\\": \\\".artalized/pipelines/broken-schema.yaml\\\", \\\"field\\\": \\\"pipeline.tags\\\", \\\"summary\\\": \\\"Replace the null value with an empty list\\\", \\\"rationale\\\": \\\"The schema requires an array here; an empty list satisfies it without inventing content.\\\", \\\"diff\\\": \\\"--- a/.artalized/pipelines/broken-schema.yaml\\\\n+++ b/.artalized/pipelines/broken-schema.yaml\\\\n@@ -1,7 +1,8 @@\\\\n pipeline:\\\\n   id: broken-schema\\\\n   variables:\\\\n-    tags: null\\\\n+    tags:\\\\n+      - hand-edited\\\\n   nodes:\\\\n     begin:\\\\n       uuid: 00000000-0000-4000-8000-000000000001\\\\n\\\", \\\"write_diff\\\": \\\"--- a/.artalized/pipelines/broken-schema.yaml\\\\n+++ b/.artalized/pipelines/broken-schema.yaml\\\\n@@ -1,7 +1,8 @@\\\\n pipeline:\\\\n   id: broken-schema\\\\n   variables:\\\\n-    tags: null\\\\n+    tags:\\\\n+      - hand-edited\\\\n   nodes:\\\\n     begin:\\\\n       uuid: 00000000-0000-4000-8000-000000000001\\\\n\\\", \\\"proposed_content\\\": \\\"pipeline:\\\\n  id: broken-schema\\\\n  variables:\\\\n    tags:\\\\n      - hand-edited\\\\n  nodes:\\\\n    begin:\\\\n      uuid: 00000000-0000-4000-8000-000000000001\\\\n      type: start\\\\n      run_lane: main\\\\n\\\", \\\"base_sha256\\\": \\\"8ce24133264f65f532a5ca513a4f3d2548d0cae9c5525c0e276647dc19269b0a\\\", \\\"edited\\\": true}\"}",
+        "out_of_band_paths": []
+      }
+    ]
+  }
+}

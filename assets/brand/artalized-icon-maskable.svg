@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Artalized</title>
+  <desc>Split tile: an accent half with an on-accent A, an on-accent half with an accent I (maskable, full-bleed).</desc>
+  <rect width="1024" height="1024" rx="0" ry="0" fill="#DBCB9F"/>
+  <path d="M 512 0 H 1024 V 1024 H 512 Z" fill="#0E1014"/>
+  <path d="M 320.0 353.8 L 432.0 670.2 L 384.4 670.2 L 363.1 610.0 L 276.9 610.0 L 255.6 670.2 L 208.0 670.2 Z M 320.0 488.3 L 347.7 566.6 L 292.3 566.6 Z" fill="#0E1014" fill-rule="evenodd"/>
+  <path d="M 615.4 353.8 L 792.6 353.8 L 792.6 396.8 L 731.1 396.8 L 731.1 627.2 L 792.6 627.2 L 792.6 670.2 L 615.4 670.2 L 615.4 627.2 L 676.9 627.2 L 676.9 396.8 L 615.4 396.8 Z" fill="#DBCB9F"/>
+</svg>

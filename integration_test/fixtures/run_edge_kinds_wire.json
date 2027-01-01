@@ -1,0 +1,652 @@
+{
+  "runs_dag": {
+    "type": "run_dag",
+    "dag": {
+      "run_id": "run-lifecycle-1",
+      "variable_scope": "run-lifecycle-1",
+      "pipeline_id": "pipeline-lifecycle-1",
+      "dag_snapshot_id": "snapshot-lifecycle-1",
+      "nodes": [
+        {
+          "id": "begin",
+          "type": "start",
+          "name": "begin",
+          "resource": "main",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "sync_integration",
+          "type": "script",
+          "name": "Sync Integration Branches",
+          "resource": "acme-ops:scripts/integration_sync.py",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "call_breakdown",
+          "type": "pipeline",
+          "name": "call_breakdown",
+          "resource": "acme:acme-breakdown",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": [],
+          "sub_run_scopes": [],
+          "variable_scope": null,
+          "sub_run_urgency": null
+        },
+        {
+          "id": "list_open_questions",
+          "type": "script",
+          "name": "List Open Questions",
+          "resource": "acme-ops:scripts/list_open_questions.py",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "answer_open_questions",
+          "type": "agent",
+          "name": "Answer Open Questions By Policy",
+          "resource": "open-question-answer-agent",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "ask_open_questions",
+          "type": "agent",
+          "name": "Ask Open Questions",
+          "resource": "open-question-ask-agent",
+          "interactive": true,
+          "config": {},
+          "run_state": "skipped",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "resolve_open_questions",
+          "type": "script",
+          "name": "Check And Commit The Answers",
+          "resource": "acme-ops:scripts/resolve_open_questions.py",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "park_unanswered_question",
+          "type": "script",
+          "name": "Park On An Unanswered Question",
+          "resource": "acme-ops:scripts/open_question_park.py",
+          "interactive": false,
+          "config": {},
+          "run_state": "skipped",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "call_implement",
+          "type": "pipeline",
+          "name": "call_implement",
+          "resource": "acme:acme-implement",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 2,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": [],
+          "sub_run_scopes": [],
+          "variable_scope": null,
+          "sub_run_urgency": null
+        },
+        {
+          "id": "classify_implement_ending",
+          "type": "script",
+          "name": "Classify The Implement Ending",
+          "resource": "acme-ops:scripts/implement_ending.py",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 2,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "park_implement_question",
+          "type": "script",
+          "name": "Park On Implement's Open Question",
+          "resource": "acme-ops:scripts/open_question_park.py",
+          "interactive": false,
+          "config": {},
+          "run_state": "skipped",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "implement_gate",
+          "type": "script",
+          "name": "Implement Gate",
+          "resource": "acme-ops:scripts/implement_gate.py",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 2,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "provision_review_worktree",
+          "type": "script",
+          "name": "Provision Review Worktree",
+          "resource": "acme-ops:scripts/provision_review_worktree.py",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 2,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "call_review",
+          "type": "pipeline",
+          "name": "call_review",
+          "resource": "acme:acme-review",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 2,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": [],
+          "sub_run_scopes": [],
+          "variable_scope": null,
+          "sub_run_urgency": null
+        },
+        {
+          "id": "carry_findings",
+          "type": "script",
+          "name": "Carry Review Findings",
+          "resource": "acme-ops:scripts/carry_review_findings.py",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 2,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "build_feedback_input",
+          "type": "script",
+          "name": "Build Feedback Input",
+          "resource": "acme-ops:scripts/feedback_input.py",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 2,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "call_feedback",
+          "type": "pipeline",
+          "name": "call_feedback",
+          "resource": "acme:acme-feedback",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 2,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": [],
+          "sub_run_scopes": [],
+          "variable_scope": null,
+          "sub_run_urgency": null
+        },
+        {
+          "id": "review_outcome",
+          "type": "script",
+          "name": "Review Outcome",
+          "resource": "acme-ops:scripts/review_outcome.py",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 2,
+          "max_attempts": 2,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "teardown_review_worktree",
+          "type": "script",
+          "name": "Teardown Review Worktree",
+          "resource": "acme-ops:scripts/teardown_review_worktree.py",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "lifecycle_retry_exhausted",
+          "type": "script",
+          "name": "Implement Outcome",
+          "resource": "acme-ops:scripts/retry_exhausted.py",
+          "interactive": false,
+          "config": {},
+          "run_state": "skipped",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "call_test",
+          "type": "pipeline",
+          "name": "call_test",
+          "resource": "acme:acme-verify",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": [],
+          "sub_run_scopes": [],
+          "variable_scope": null,
+          "sub_run_urgency": null
+        },
+        {
+          "id": "finalize_gate",
+          "type": "script",
+          "name": "Finalize Gate",
+          "resource": "acme-ops:scripts/finalize_gate.py",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "call_finalize",
+          "type": "pipeline",
+          "name": "call_finalize",
+          "resource": "acme:acme-finalize",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": [],
+          "sub_run_scopes": [],
+          "variable_scope": null,
+          "sub_run_urgency": null
+        }
+      ],
+      "edges": [
+        {
+          "source": "begin",
+          "target": "sync_integration",
+          "kind": "data"
+        },
+        {
+          "source": "sync_integration",
+          "target": "call_breakdown",
+          "kind": "data"
+        },
+        {
+          "source": "call_breakdown",
+          "target": "list_open_questions",
+          "kind": "data"
+        },
+        {
+          "source": "list_open_questions",
+          "target": "answer_open_questions",
+          "kind": "conditional",
+          "when": "nodes.list_open_questions.autonomous == true"
+        },
+        {
+          "source": "call_breakdown",
+          "target": "answer_open_questions",
+          "kind": "data"
+        },
+        {
+          "source": "list_open_questions",
+          "target": "ask_open_questions",
+          "kind": "conditional",
+          "when": "nodes.list_open_questions.interactive == true"
+        },
+        {
+          "source": "call_breakdown",
+          "target": "ask_open_questions",
+          "kind": "data"
+        },
+        {
+          "source": "list_open_questions",
+          "target": "resolve_open_questions",
+          "kind": "data"
+        },
+        {
+          "source": "answer_open_questions",
+          "target": "resolve_open_questions",
+          "kind": "data"
+        },
+        {
+          "source": "ask_open_questions",
+          "target": "resolve_open_questions",
+          "kind": "data"
+        },
+        {
+          "source": "call_breakdown",
+          "target": "resolve_open_questions",
+          "kind": "data"
+        },
+        {
+          "source": "resolve_open_questions",
+          "target": "park_unanswered_question",
+          "kind": "conditional",
+          "when": "nodes.resolve_open_questions.blocked == true"
+        },
+        {
+          "source": "call_breakdown",
+          "target": "park_unanswered_question",
+          "kind": "data"
+        },
+        {
+          "source": "resolve_open_questions",
+          "target": "call_implement",
+          "kind": "conditional",
+          "when": "nodes.resolve_open_questions.proceed == true"
+        },
+        {
+          "source": "call_breakdown",
+          "target": "call_implement",
+          "kind": "data"
+        },
+        {
+          "source": "call_implement",
+          "target": "classify_implement_ending",
+          "kind": "data"
+        },
+        {
+          "source": "call_breakdown",
+          "target": "classify_implement_ending",
+          "kind": "data"
+        },
+        {
+          "source": "classify_implement_ending",
+          "target": "park_implement_question",
+          "kind": "conditional",
+          "when": "nodes.classify_implement_ending.parked == true"
+        },
+        {
+          "source": "classify_implement_ending",
+          "target": "implement_gate",
+          "kind": "conditional",
+          "when": "nodes.classify_implement_ending.proceed == true"
+        },
+        {
+          "source": "call_implement",
+          "target": "implement_gate",
+          "kind": "data"
+        },
+        {
+          "source": "implement_gate",
+          "target": "provision_review_worktree",
+          "kind": "conditional",
+          "when": "nodes.implement_gate.proceed == true"
+        },
+        {
+          "source": "provision_review_worktree",
+          "target": "call_review",
+          "kind": "data"
+        },
+        {
+          "source": "call_review",
+          "target": "carry_findings",
+          "kind": "data"
+        },
+        {
+          "source": "provision_review_worktree",
+          "target": "carry_findings",
+          "kind": "data"
+        },
+        {
+          "source": "call_review",
+          "target": "build_feedback_input",
+          "kind": "conditional",
+          "when": "nodes.call_review.findings_open != 0"
+        },
+        {
+          "source": "provision_review_worktree",
+          "target": "build_feedback_input",
+          "kind": "data"
+        },
+        {
+          "source": "build_feedback_input",
+          "target": "call_feedback",
+          "kind": "conditional",
+          "when": "nodes.build_feedback_input.hand_off == true"
+        },
+        {
+          "source": "call_review",
+          "target": "review_outcome",
+          "kind": "data"
+        },
+        {
+          "source": "carry_findings",
+          "target": "review_outcome",
+          "kind": "data"
+        },
+        {
+          "source": "call_feedback",
+          "target": "review_outcome",
+          "kind": "data"
+        },
+        {
+          "source": "implement_gate",
+          "target": "review_outcome",
+          "kind": "data"
+        },
+        {
+          "source": "review_outcome",
+          "target": "call_implement",
+          "kind": "retry",
+          "max_attempts": 2
+        },
+        {
+          "source": "review_outcome",
+          "target": "teardown_review_worktree",
+          "kind": "data"
+        },
+        {
+          "source": "implement_gate",
+          "target": "teardown_review_worktree",
+          "kind": "data"
+        },
+        {
+          "source": "provision_review_worktree",
+          "target": "teardown_review_worktree",
+          "kind": "data"
+        },
+        {
+          "source": "review_outcome",
+          "target": "lifecycle_retry_exhausted",
+          "kind": "conditional",
+          "when": "nodes.review_outcome.proceed == false"
+        },
+        {
+          "source": "teardown_review_worktree",
+          "target": "lifecycle_retry_exhausted",
+          "kind": "data"
+        },
+        {
+          "source": "implement_gate",
+          "target": "lifecycle_retry_exhausted",
+          "kind": "data"
+        },
+        {
+          "source": "review_outcome",
+          "target": "call_test",
+          "kind": "conditional",
+          "when": "nodes.review_outcome.proceed == true"
+        },
+        {
+          "source": "call_breakdown",
+          "target": "call_test",
+          "kind": "data"
+        },
+        {
+          "source": "call_test",
+          "target": "finalize_gate",
+          "kind": "data"
+        },
+        {
+          "source": "finalize_gate",
+          "target": "call_finalize",
+          "kind": "conditional",
+          "when": "nodes.finalize_gate.proceed == true"
+        },
+        {
+          "source": "call_breakdown",
+          "target": "call_finalize",
+          "kind": "data"
+        }
+      ]
+    }
+  }
+}

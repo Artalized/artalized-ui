@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Artalized client (Linux)",
+            "type": "dart",
+            "request": "launch",
+            "program": "lib/main.dart",
+            "cwd": "${workspaceFolder}",
+            "deviceId": "linux",
+            "toolArgs": [
+                "--dart-define=GOOGLE_CLIENT_SECRET=${env:GOOGLE_CLIENT_SECRET}"
+            ]
+        }
+    ]
+}

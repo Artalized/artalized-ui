@@ -1,0 +1,138 @@
+{
+  "installed_packs_list": {
+    "type": "installed_packs_list",
+    "packs": [
+      {
+        "name": "alpha-pack",
+        "version": "0.1.0",
+        "description": "First platform pack.",
+        "signature": {
+          "status": "first_party"
+        },
+        "provenance": "first_party",
+        "pipelines_shipped": 1,
+        "pipelines_registered": 1,
+        "state": "installed"
+      },
+      {
+        "name": "beta-pack",
+        "version": "0.1.0",
+        "description": "Second platform pack.",
+        "signature": {
+          "status": "first_party"
+        },
+        "provenance": "first_party",
+        "pipelines_shipped": 1,
+        "pipelines_registered": 0,
+        "state": "unregistered"
+      },
+      {
+        "name": "gamma-pack",
+        "version": "0.1.0",
+        "description": "Installed from a third-party origin.",
+        "signature": {
+          "status": "unsigned"
+        },
+        "provenance": "fetched",
+        "pipelines_shipped": 1,
+        "pipelines_registered": 1,
+        "state": "installed"
+      }
+    ]
+  },
+  "available_packs_list": {
+    "type": "available_packs_list",
+    "packs": [
+      {
+        "name": "alpha-pack",
+        "version": "0.1.0",
+        "description": "First platform pack."
+      },
+      {
+        "name": "beta-pack",
+        "version": "0.1.0",
+        "description": "Second platform pack."
+      }
+    ]
+  },
+  "pack_removed_platform": {
+    "type": "pack_removed",
+    "project_id": "<project-id>",
+    "pack": "alpha-pack"
+  },
+  "installed_packs_list_after_platform_removal": {
+    "type": "installed_packs_list",
+    "packs": [
+      {
+        "name": "alpha-pack",
+        "version": "0.1.0",
+        "description": "First platform pack.",
+        "signature": {
+          "status": "first_party"
+        },
+        "provenance": "first_party",
+        "pipelines_shipped": 1,
+        "pipelines_registered": 0,
+        "state": "unregistered"
+      },
+      {
+        "name": "beta-pack",
+        "version": "0.1.0",
+        "description": "Second platform pack.",
+        "signature": {
+          "status": "first_party"
+        },
+        "provenance": "first_party",
+        "pipelines_shipped": 1,
+        "pipelines_registered": 0,
+        "state": "unregistered"
+      },
+      {
+        "name": "gamma-pack",
+        "version": "0.1.0",
+        "description": "Installed from a third-party origin.",
+        "signature": {
+          "status": "unsigned"
+        },
+        "provenance": "fetched",
+        "pipelines_shipped": 1,
+        "pipelines_registered": 1,
+        "state": "installed"
+      }
+    ]
+  },
+  "pack_removed_third_party": {
+    "type": "pack_removed",
+    "project_id": "<project-id>",
+    "pack": "gamma-pack"
+  },
+  "installed_packs_list_after_removal": {
+    "type": "installed_packs_list",
+    "packs": [
+      {
+        "name": "alpha-pack",
+        "version": "0.1.0",
+        "description": "First platform pack.",
+        "signature": {
+          "status": "first_party"
+        },
+        "provenance": "first_party",
+        "pipelines_shipped": 1,
+        "pipelines_registered": 0,
+        "state": "unregistered"
+      },
+      {
+        "name": "beta-pack",
+        "version": "0.1.0",
+        "description": "Second platform pack.",
+        "signature": {
+          "status": "first_party"
+        },
+        "provenance": "first_party",
+        "pipelines_shipped": 1,
+        "pipelines_registered": 0,
+        "state": "unregistered"
+      }
+    ]
+  }
+}

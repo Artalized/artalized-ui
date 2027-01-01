@@ -1,0 +1,157 @@
+{
+  "runs_list": {
+    "type": "runs_list",
+    "runs": [
+      {
+        "id": "run-refused-1",
+        "pipeline_id": "pipeline-refused-1",
+        "branch_id": "branch-refused-1",
+        "branch_name": "main",
+        "run_number": 1,
+        "trigger_source": "api",
+        "trigger_metadata": null,
+        "dag_snapshot_id": "snapshot-refused-1",
+        "parent_run_id": null,
+        "status": "failed",
+        "start_timestamp": "2026-01-01T00:00:00Z",
+        "end_timestamp": "2026-01-01T00:00:00Z",
+        "failure_reason": "node 'classify_intent': model 'haiku' is not among the platform default tiers",
+        "failure_kind": "configuration_error",
+        "validation_errors": [
+          {
+            "reason": "node 'classify_intent': model 'haiku' is not among the platform default tiers",
+            "remedy": "use one of haiku, sonnet, opus"
+          },
+          {
+            "reason": "the deployed build 'v0.31.0' is outside the build range '>=0.28.0, <0.29.0'",
+            "remedy": "redeploy"
+          }
+        ],
+        "invocation_context": null,
+        "result": null,
+        "binding_profile": null,
+        "max_retries": null,
+        "timeout_seconds": null,
+        "audit_option": null,
+        "non_interactive": false,
+        "end_status": null,
+        "end_message": null,
+        "watchdog": null,
+        "usage_total": null
+      }
+    ],
+    "page": 0,
+    "page_size": 20,
+    "has_more": false
+  },
+  "runs_get": {
+    "type": "run",
+    "run": {
+      "id": "run-refused-1",
+      "pipeline_id": "pipeline-refused-1",
+      "branch_id": "branch-refused-1",
+      "branch_name": "main",
+      "run_number": 1,
+      "trigger_source": "api",
+      "trigger_metadata": null,
+      "dag_snapshot_id": "snapshot-refused-1",
+      "parent_run_id": null,
+      "status": "failed",
+      "start_timestamp": "2026-01-01T00:00:00Z",
+      "end_timestamp": "2026-01-01T00:00:00Z",
+      "failure_reason": "node 'classify_intent': model 'haiku' is not among the platform default tiers",
+      "failure_kind": "configuration_error",
+      "validation_errors": [
+        {
+          "reason": "node 'classify_intent': model 'haiku' is not among the platform default tiers",
+          "remedy": "use one of haiku, sonnet, opus"
+        },
+        {
+          "reason": "the deployed build 'v0.31.0' is outside the build range '>=0.28.0, <0.29.0'",
+          "remedy": "redeploy"
+        }
+      ],
+      "invocation_context": null,
+      "result": null,
+      "binding_profile": null,
+      "max_retries": null,
+      "timeout_seconds": null,
+      "audit_option": null,
+      "non_interactive": false,
+      "end_status": null,
+      "end_message": null,
+      "watchdog": null,
+      "audit": null,
+      "node_runs": [],
+      "usage_total": null,
+      "fan_out_branches": []
+    }
+  },
+  "runs_dag": {
+    "type": "run_dag",
+    "dag": {
+      "run_id": "run-refused-1",
+      "variable_scope": "run-refused-1",
+      "pipeline_id": "pipeline-refused-1",
+      "dag_snapshot_id": "snapshot-refused-1",
+      "nodes": [
+        {
+          "group": null,
+          "id": "classify_intent",
+          "type": "agent",
+          "config": {},
+          "run_state": null,
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": null,
+          "attempt": null,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "group": null,
+          "id": "build",
+          "type": "script",
+          "config": {},
+          "run_state": null,
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": null,
+          "attempt": null,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "group": null,
+          "id": "review",
+          "type": "agent_router",
+          "config": {},
+          "run_state": null,
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": null,
+          "attempt": null,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        }
+      ],
+      "edges": [
+        {
+          "source": "classify_intent",
+          "target": "build"
+        },
+        {
+          "source": "build",
+          "target": "review"
+        }
+      ],
+      "groups": {}
+    }
+  }
+}

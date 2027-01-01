@@ -1,0 +1,48 @@
+{
+  "capture": {
+    "source": "Real engine run (pipeline/tests/test_decision_form_wire_fixture.py, e2e_harness): a script producer declaring produces.decision_form, gated by a review node. `content_blocks` is the pending hitl_items row verbatim, wrapped in the `hitl.get_chunk` envelope of server _handle_hitl_get. Run ids are fixed placeholders. The test fails when the block drifts from a live engine row.",
+    "date": "2026-11-29"
+  },
+  "run_id": "01b00000-0000-7000-8000-00000000d129",
+  "node_run_id": "01b00000-0000-7000-8000-00000000d130",
+  "hitl_get_chunk": {
+    "type": "hitl.get_chunk",
+    "run_id": "01b00000-0000-7000-8000-00000000d129",
+    "node_run_id": "01b00000-0000-7000-8000-00000000d130",
+    "index": 0,
+    "content": "Review requested for the output of node 'producer'",
+    "turn_index": 0,
+    "final": true,
+    "content_blocks": [
+      {
+        "type": "review",
+        "producer_node_id": "producer",
+        "in_band_output": "{\"rows\": [{\"item\": \"flour\", \"note\": \"500 g\", \"decision\": \"keep\", \"comment\": \"\"}, {\"item\": \"butter\", \"note\": \"250 g\", \"decision\": \"keep\", \"comment\": \"\"}, {\"item\": \"sugar\", \"note\": \"100 g\", \"decision\": \"drop\", \"comment\": \"too sweet\"}]}",
+        "out_of_band_paths": [],
+        "in_band": true,
+        "output_schema": {
+          "rows": {
+            "type": "list",
+            "required": true
+          }
+        },
+        "decision_form": {
+          "rows": "rows",
+          "label": "item",
+          "context": "note",
+          "choice": {
+            "key": "decision",
+            "choices": [
+              "keep",
+              "swap",
+              "drop"
+            ]
+          },
+          "text_fields": [
+            "comment"
+          ]
+        }
+      }
+    ]
+  }
+}

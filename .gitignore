@@ -1,0 +1,62 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Local build-time secrets (see dev.env.json.example). The file holds the
+# Google OAuth client_secret consumed via --dart-define-from-file.
+dev.env.json
+
+# Local tool state: the platform server's state directory and port record
+# (tools/platform_server.py), the MCP rig's state, pytest scratch space.
+/.temp/
+/.artalized/*
+# Release packages written by scripts/release-ui.py --build.
+/dist/
+# The platform pipeline corpus the parser tests read (test/support/platform_corpus.dart):
+# a checkout of the platform repository at the pinned tag, or a symlink to one.
+/.platform-corpus
+
+# Python bytecode from the tooling tests.
+__pycache__/

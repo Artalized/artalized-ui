@@ -1,0 +1,30 @@
+{
+  "type": "run_interactions",
+  "run_id": "run-seed-1",
+  "node_id": "plan",
+  "attempt": 1,
+  "turns": [
+    {
+      "turn_index": 0,
+      "turn_kind": "human_prompt",
+      "prompt_source": "node_prompt",
+      "tool_name": null,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 9000,
+      "input_tokens": 10,
+      "output_tokens": 50,
+      "sub_agent": null
+    },
+    {
+      "turn_index": 1,
+      "turn_kind": "tool_round_trip",
+      "prompt_source": null,
+      "tool_name": "mcp__ws__read_file",
+      "cache_read_tokens": 9000,
+      "cache_write_tokens": 0,
+      "input_tokens": 2,
+      "output_tokens": 150,
+      "sub_agent": null
+    }
+  ]
+}

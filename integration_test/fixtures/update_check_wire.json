@@ -1,0 +1,233 @@
+{
+  "request": {
+    "type": "update.check"
+  },
+  "upgrade_available": {
+    "type": "update.check_ok",
+    "check": "ok",
+    "unavailable_reason": null,
+    "running_version": "0.1.0",
+    "running_public_api_major": 1,
+    "newest_version": "0.2.0",
+    "newest_public_api_major": 2,
+    "newest_public_api_major_reason": null,
+    "install_method": "uv-tool",
+    "can_upgrade": true,
+    "cannot_upgrade_reason": null,
+    "cannot_upgrade_message": null,
+    "manual_steps": [
+      "uv tool install --upgrade artalized --default-index https://index.example/simple/",
+      "artalized server restart"
+    ],
+    "upgrade_in_progress": null,
+    "last_upgrade": null
+  },
+  "not_owner": {
+    "type": "update.check_ok",
+    "check": "ok",
+    "unavailable_reason": null,
+    "running_version": "0.1.0",
+    "running_public_api_major": 1,
+    "newest_version": "0.2.0",
+    "newest_public_api_major": 2,
+    "newest_public_api_major_reason": null,
+    "install_method": "uv-tool",
+    "can_upgrade": false,
+    "cannot_upgrade_reason": "not_owner",
+    "cannot_upgrade_message": "only the owner of this server can upgrade it",
+    "manual_steps": [
+      "uv tool install --upgrade artalized --default-index https://index.example/simple/",
+      "artalized server restart"
+    ],
+    "upgrade_in_progress": null,
+    "last_upgrade": null
+  },
+  "last_upgrade_failed": {
+    "type": "update.check_ok",
+    "check": "ok",
+    "unavailable_reason": null,
+    "running_version": "0.1.0",
+    "running_public_api_major": 1,
+    "newest_version": "0.2.0",
+    "newest_public_api_major": 2,
+    "newest_public_api_major_reason": null,
+    "install_method": "uv-tool",
+    "can_upgrade": true,
+    "cannot_upgrade_reason": null,
+    "cannot_upgrade_message": null,
+    "manual_steps": [
+      "uv tool install --upgrade artalized --default-index https://index.example/simple/",
+      "artalized server restart"
+    ],
+    "upgrade_in_progress": null,
+    "last_upgrade": {
+      "attempt_id": "attempt-1",
+      "previous_version": "0.1.0",
+      "target_version": "0.2.0",
+      "outcome": "rollback_failed",
+      "error": "the new version did not answer within 120 seconds",
+      "rollback_error": "the install command ended with exit code 1",
+      "manual_steps": [
+        "uv tool install --force artalized==0.1.0",
+        "artalized server restart"
+      ],
+      "finished_at": "2026-12-24T10:00:00Z"
+    }
+  },
+  "upgrade_in_progress": {
+    "type": "update.check_ok",
+    "check": "ok",
+    "unavailable_reason": null,
+    "running_version": "0.1.0",
+    "running_public_api_major": 1,
+    "newest_version": "0.2.0",
+    "newest_public_api_major": 2,
+    "newest_public_api_major_reason": null,
+    "install_method": "uv-tool",
+    "can_upgrade": false,
+    "cannot_upgrade_reason": "upgrade_in_progress",
+    "cannot_upgrade_message": "an upgrade is already in progress",
+    "manual_steps": [
+      "uv tool install --upgrade artalized --default-index https://index.example/simple/",
+      "artalized server restart"
+    ],
+    "upgrade_in_progress": {
+      "attempt_id": "attempt-2",
+      "target_version": "0.2.0",
+      "phase": "install"
+    },
+    "last_upgrade": {
+      "attempt_id": "attempt-1",
+      "previous_version": "0.1.0",
+      "target_version": "0.2.0",
+      "outcome": "rollback_failed",
+      "error": "the new version did not answer within 120 seconds",
+      "rollback_error": "the install command ended with exit code 1",
+      "manual_steps": [
+        "uv tool install --force artalized==0.1.0",
+        "artalized server restart"
+      ],
+      "finished_at": "2026-12-24T10:00:00Z"
+    }
+  },
+  "up_to_date": {
+    "type": "update.check_ok",
+    "check": "ok",
+    "unavailable_reason": null,
+    "running_version": "0.1.0",
+    "running_public_api_major": 1,
+    "newest_version": "0.1.0",
+    "newest_public_api_major": 1,
+    "newest_public_api_major_reason": null,
+    "install_method": "uv-tool",
+    "can_upgrade": false,
+    "cannot_upgrade_reason": "no_newer_version",
+    "cannot_upgrade_message": "no newer version is available",
+    "manual_steps": [
+      "uv tool install --upgrade artalized --default-index https://index.example/simple/",
+      "artalized server restart"
+    ],
+    "upgrade_in_progress": null,
+    "last_upgrade": null
+  },
+  "unknown_api_major": {
+    "type": "update.check_ok",
+    "check": "ok",
+    "unavailable_reason": null,
+    "running_version": "0.1.0",
+    "running_public_api_major": 1,
+    "newest_version": "0.3.0",
+    "newest_public_api_major": null,
+    "newest_public_api_major_reason": "the platform manifest does not list version 0.3.0",
+    "install_method": "uv-tool",
+    "can_upgrade": false,
+    "cannot_upgrade_reason": "unknown_api_major",
+    "cannot_upgrade_message": "the platform manifest does not list version 0.3.0",
+    "manual_steps": [
+      "uv tool install --upgrade artalized --default-index https://index.example/simple/",
+      "artalized server restart"
+    ],
+    "upgrade_in_progress": null,
+    "last_upgrade": null
+  },
+  "unavailable": {
+    "type": "update.check_ok",
+    "check": "unavailable",
+    "unavailable_reason": "the package index is not available: https://index.example/simple/artalized/ answered HTTP 503",
+    "running_version": "0.1.0",
+    "running_public_api_major": 1,
+    "newest_version": null,
+    "newest_public_api_major": null,
+    "newest_public_api_major_reason": null,
+    "install_method": "uv-tool",
+    "can_upgrade": false,
+    "cannot_upgrade_reason": "check_unavailable",
+    "cannot_upgrade_message": "the package index is not available: https://index.example/simple/artalized/ answered HTTP 503",
+    "manual_steps": [
+      "uv tool install --upgrade artalized --default-index https://index.example/simple/",
+      "artalized server restart"
+    ],
+    "upgrade_in_progress": null,
+    "last_upgrade": null
+  },
+  "not_registered": {
+    "type": "update.check_ok",
+    "check": "ok",
+    "unavailable_reason": null,
+    "running_version": "0.1.0",
+    "running_public_api_major": 1,
+    "newest_version": "0.2.0",
+    "newest_public_api_major": 2,
+    "newest_public_api_major_reason": null,
+    "install_method": "uv-tool",
+    "can_upgrade": false,
+    "cannot_upgrade_reason": "not_registered",
+    "cannot_upgrade_message": "this server does not run as the registered service",
+    "manual_steps": [
+      "uv tool install --upgrade artalized --default-index https://index.example/simple/",
+      "artalized server restart"
+    ],
+    "upgrade_in_progress": null,
+    "last_upgrade": null
+  },
+  "checkout": {
+    "type": "update.check_ok",
+    "check": "ok",
+    "unavailable_reason": null,
+    "running_version": "0.1.0",
+    "running_public_api_major": 1,
+    "newest_version": "0.2.0",
+    "newest_public_api_major": 2,
+    "newest_public_api_major_reason": null,
+    "install_method": "checkout",
+    "can_upgrade": false,
+    "cannot_upgrade_reason": "checkout_install",
+    "cannot_upgrade_message": "this server runs from the checkout at /home/user/artalized",
+    "manual_steps": [
+      "Update the checkout at /home/user/artalized.",
+      "artalized server restart"
+    ],
+    "upgrade_in_progress": null,
+    "last_upgrade": null
+  },
+  "disabled": {
+    "type": "update.check_ok",
+    "check": "disabled",
+    "unavailable_reason": null,
+    "running_version": "0.1.0",
+    "running_public_api_major": 1,
+    "newest_version": null,
+    "newest_public_api_major": null,
+    "newest_public_api_major_reason": null,
+    "install_method": "checkout",
+    "can_upgrade": false,
+    "cannot_upgrade_reason": "update_check_off",
+    "cannot_upgrade_message": "the update check is switched off on this server",
+    "manual_steps": [
+      "Update the checkout at /home/user/artalized.",
+      "artalized server restart"
+    ],
+    "upgrade_in_progress": null,
+    "last_upgrade": null
+  }
+}

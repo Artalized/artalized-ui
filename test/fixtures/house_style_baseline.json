@@ -1,0 +1,638 @@
+{
+  "dark": {
+    "ramp": {
+      "chrome": "#FF0B0D11",
+      "canvas": "#FF0E1014",
+      "surface": "#FF111418",
+      "card": "#FF161A20",
+      "raised": "#FF1A1E25",
+      "line": "#FF1E222B",
+      "lineStrong": "#FF2A2F3A",
+      "text": "#FFE7E9EE",
+      "textMuted": "#FFA3ABB8",
+      "textFaint": "#FF7F889A",
+      "accent": "#FFDBCB9F",
+      "accentText": "#FFDBCB9F",
+      "onAccent": "#FF0E1014",
+      "skeleton": "#FF1A1E25",
+      "skeletonHighlight": "#FF2A2F3A",
+      "hoverOverlay": "#1FDBCB9F",
+      "focusOverlay": "#33DBCB9F",
+      "focusRing": "#FFDBCB9F"
+    },
+    "status": {
+      "idle": "#00000000",
+      "running": "#FF58A6FF",
+      "hitlNeeded": "#FFD29922",
+      "completed": "#FF3FB950",
+      "failed": "#FFF85149",
+      "paused": "#FFD29922",
+      "cancelled": "#FF484F58",
+      "skipped": "#FF6E7681",
+      "incomplete": "#FFD29922",
+      "recovering": "#FFDB6D28",
+      "pendingBorder": "#FF2A2F3A",
+      "runningText": "#FF8CC4FF",
+      "succeededText": "#FF6FD88A",
+      "failedText": "#FFFF8F88",
+      "waitingText": "#FFE8B955",
+      "recoveringText": "#FFF0883E"
+    },
+    "statusIcons": {
+      "idle": {
+        "codePoint": 61267,
+        "family": "MaterialIcons"
+      },
+      "running": {
+        "codePoint": 58573,
+        "family": "MaterialIcons"
+      },
+      "hitlNeeded": {
+        "codePoint": 984336,
+        "family": "MaterialIcons"
+      },
+      "completed": {
+        "codePoint": 57689,
+        "family": "MaterialIcons"
+      },
+      "failed": {
+        "codePoint": 57657,
+        "family": "MaterialIcons"
+      },
+      "paused": {
+        "codePoint": 58494,
+        "family": "MaterialIcons"
+      },
+      "cancelled": {
+        "codePoint": 57569,
+        "family": "MaterialIcons"
+      },
+      "skipped": {
+        "codePoint": 57837,
+        "family": "MaterialIcons"
+      },
+      "incomplete": {
+        "codePoint": 58695,
+        "family": "MaterialIcons"
+      },
+      "recovering": {
+        "codePoint": 58116,
+        "family": "MaterialIcons"
+      }
+    },
+    "code": {
+      "key": "#FFE7E9EE",
+      "string": "#FF5FB8AD",
+      "number": "#FFC9849A",
+      "comment": "#FF7F889A",
+      "punctuation": "#FFA3ABB8"
+    },
+    "kind": {
+      "start": "#FFB8C96A",
+      "watch": "#FFE0A37A",
+      "agent": "#FF2EC4B6",
+      "script": "#FF9AA7FF",
+      "agentRouter": "#FFD8C58E",
+      "hitl": "#FFF07FB4",
+      "fanOut": "#FFA6B8C8",
+      "merge": "#FFC4AE9C",
+      "pipeline": "#FFC9A2F0",
+      "review": "#FFE7A0E0"
+    },
+    "colorScheme": {
+      "primary": "#FFDBCB9F",
+      "onPrimary": "#FF0E1014",
+      "primaryContainer": "#FF45443E",
+      "secondaryContainer": "#FF1A1E25",
+      "tertiary": "#FF58A6FF",
+      "onTertiary": "#FF0E1014",
+      "tertiaryContainer": "#FF213044",
+      "onTertiaryContainer": "#FF8CC4FF",
+      "error": "#FFF85149",
+      "onError": "#FF0E1014",
+      "errorContainer": "#FF3A2327",
+      "onErrorContainer": "#FFFF8F88",
+      "surface": "#FF111418",
+      "surfaceContainerLowest": "#FF0E1014",
+      "surfaceContainerHigh": "#FF161A20",
+      "surfaceContainerHighest": "#FF1A1E25",
+      "outline": "#FF1E222B",
+      "outlineVariant": "#FF2A2F3A"
+    },
+    "textTheme": {
+      "titleLarge": {
+        "family": "IBM Plex Sans",
+        "fallback": [
+          "Noto Emoji"
+        ],
+        "weight": 600,
+        "size": 14.0,
+        "letterSpacing": null,
+        "height": null,
+        "color": "#FFE7E9EE"
+      },
+      "titleMedium": {
+        "family": "IBM Plex Sans",
+        "fallback": [
+          "Noto Emoji"
+        ],
+        "weight": 400,
+        "size": 13.0,
+        "letterSpacing": null,
+        "height": null,
+        "color": "#FFE7E9EE"
+      },
+      "titleSmall": {
+        "family": "IBM Plex Sans",
+        "fallback": [
+          "Noto Emoji"
+        ],
+        "weight": 600,
+        "size": 10.5,
+        "letterSpacing": 0.8,
+        "height": null,
+        "color": "#FFA3ABB8"
+      },
+      "bodyLarge": {
+        "family": "IBM Plex Sans",
+        "fallback": [
+          "Noto Emoji"
+        ],
+        "weight": 400,
+        "size": 13.0,
+        "letterSpacing": null,
+        "height": null,
+        "color": "#FFE7E9EE"
+      },
+      "bodySmall": {
+        "family": "IBM Plex Sans",
+        "fallback": [
+          "Noto Emoji"
+        ],
+        "weight": 400,
+        "size": 12.0,
+        "letterSpacing": null,
+        "height": null,
+        "color": "#FFA3ABB8"
+      },
+      "labelLarge": {
+        "family": "IBM Plex Sans",
+        "fallback": [
+          "Noto Emoji"
+        ],
+        "weight": 400,
+        "size": 12.0,
+        "letterSpacing": null,
+        "height": null,
+        "color": "#FFE7E9EE"
+      },
+      "labelSmall": {
+        "family": "IBM Plex Sans",
+        "fallback": [
+          "Noto Emoji"
+        ],
+        "weight": 600,
+        "size": 10.5,
+        "letterSpacing": 0.8,
+        "height": null,
+        "color": "#FFA3ABB8"
+      }
+    }
+  },
+  "light": {
+    "ramp": {
+      "chrome": "#FFF6F7F9",
+      "canvas": "#FFF6F7F9",
+      "surface": "#FFFFFFFF",
+      "card": "#FFFFFFFF",
+      "raised": "#FFF2F3F6",
+      "line": "#FFE2E5EA",
+      "lineStrong": "#FFC9CED8",
+      "text": "#FF14171C",
+      "textMuted": "#FF4D5563",
+      "textFaint": "#FF646E82",
+      "accent": "#FFDBCB9F",
+      "accentText": "#FF6B5A22",
+      "onAccent": "#FF14171C",
+      "skeleton": "#FFF2F3F6",
+      "skeletonHighlight": "#FFE2E5EA",
+      "hoverOverlay": "#14DBCB9F",
+      "focusOverlay": "#29DBCB9F",
+      "focusRing": "#FF6B5A22"
+    },
+    "status": {
+      "idle": "#00000000",
+      "running": "#FF0969DA",
+      "hitlNeeded": "#FF9A6700",
+      "completed": "#FF1A7F37",
+      "failed": "#FFCF222E",
+      "paused": "#FF9A6700",
+      "cancelled": "#FF57606A",
+      "skipped": "#FF6E7681",
+      "incomplete": "#FF9A6700",
+      "recovering": "#FFBC4C00",
+      "pendingBorder": "#FFC9CED8",
+      "runningText": "#FF0861C9",
+      "succeededText": "#FF177231",
+      "failedText": "#FFBE1F2A",
+      "waitingText": "#FF845B00",
+      "recoveringText": "#FFA84300"
+    },
+    "statusIcons": {
+      "idle": {
+        "codePoint": 61267,
+        "family": "MaterialIcons"
+      },
+      "running": {
+        "codePoint": 58573,
+        "family": "MaterialIcons"
+      },
+      "hitlNeeded": {
+        "codePoint": 984336,
+        "family": "MaterialIcons"
+      },
+      "completed": {
+        "codePoint": 57689,
+        "family": "MaterialIcons"
+      },
+      "failed": {
+        "codePoint": 57657,
+        "family": "MaterialIcons"
+      },
+      "paused": {
+        "codePoint": 58494,
+        "family": "MaterialIcons"
+      },
+      "cancelled": {
+        "codePoint": 57569,
+        "family": "MaterialIcons"
+      },
+      "skipped": {
+        "codePoint": 57837,
+        "family": "MaterialIcons"
+      },
+      "incomplete": {
+        "codePoint": 58695,
+        "family": "MaterialIcons"
+      },
+      "recovering": {
+        "codePoint": 58116,
+        "family": "MaterialIcons"
+      }
+    },
+    "code": {
+      "key": "#FF14171C",
+      "string": "#FF1E7C71",
+      "number": "#FFA04D68",
+      "comment": "#FF646E82",
+      "punctuation": "#FF4D5563"
+    },
+    "kind": {
+      "start": "#FF5F7020",
+      "watch": "#FF9A5426",
+      "agent": "#FF0F7F76",
+      "script": "#FF4B57C4",
+      "agentRouter": "#FF7A6726",
+      "hitl": "#FFB23A78",
+      "fanOut": "#FF4A6278",
+      "merge": "#FF6E5646",
+      "pipeline": "#FF7B4BB0",
+      "review": "#FF9A3E93"
+    },
+    "colorScheme": {
+      "primary": "#FFDBCB9F",
+      "onPrimary": "#FF14171C",
+      "primaryContainer": "#FFF6F3E8",
+      "secondaryContainer": "#FFF2F3F6",
+      "tertiary": "#FF0969DA",
+      "onTertiary": "#FFFFFFFF",
+      "tertiaryContainer": "#FFD8E7F9",
+      "onTertiaryContainer": "#FF0861C9",
+      "error": "#FFCF222E",
+      "onError": "#FFFFFFFF",
+      "errorContainer": "#FFF7DCDE",
+      "onErrorContainer": "#FFBE1F2A",
+      "surface": "#FFFFFFFF",
+      "surfaceContainerLowest": "#FFF6F7F9",
+      "surfaceContainerHigh": "#FFFFFFFF",
+      "surfaceContainerHighest": "#FFF2F3F6",
+      "outline": "#FFE2E5EA",
+      "outlineVariant": "#FFC9CED8"
+    },
+    "textTheme": {
+      "titleLarge": {
+        "family": "IBM Plex Sans",
+        "fallback": [
+          "Noto Emoji"
+        ],
+        "weight": 600,
+        "size": 14.0,
+        "letterSpacing": null,
+        "height": null,
+        "color": "#FF14171C"
+      },
+      "titleMedium": {
+        "family": "IBM Plex Sans",
+        "fallback": [
+          "Noto Emoji"
+        ],
+        "weight": 400,
+        "size": 13.0,
+        "letterSpacing": null,
+        "height": null,
+        "color": "#FF14171C"
+      },
+      "titleSmall": {
+        "family": "IBM Plex Sans",
+        "fallback": [
+          "Noto Emoji"
+        ],
+        "weight": 600,
+        "size": 10.5,
+        "letterSpacing": 0.8,
+        "height": null,
+        "color": "#FF4D5563"
+      },
+      "bodyLarge": {
+        "family": "IBM Plex Sans",
+        "fallback": [
+          "Noto Emoji"
+        ],
+        "weight": 400,
+        "size": 13.0,
+        "letterSpacing": null,
+        "height": null,
+        "color": "#FF14171C"
+      },
+      "bodySmall": {
+        "family": "IBM Plex Sans",
+        "fallback": [
+          "Noto Emoji"
+        ],
+        "weight": 400,
+        "size": 12.0,
+        "letterSpacing": null,
+        "height": null,
+        "color": "#FF4D5563"
+      },
+      "labelLarge": {
+        "family": "IBM Plex Sans",
+        "fallback": [
+          "Noto Emoji"
+        ],
+        "weight": 400,
+        "size": 12.0,
+        "letterSpacing": null,
+        "height": null,
+        "color": "#FF14171C"
+      },
+      "labelSmall": {
+        "family": "IBM Plex Sans",
+        "fallback": [
+          "Noto Emoji"
+        ],
+        "weight": 600,
+        "size": 10.5,
+        "letterSpacing": 0.8,
+        "height": null,
+        "color": "#FF4D5563"
+      }
+    }
+  },
+  "spacing": {
+    "xxs": 2.0,
+    "xs": 4.0,
+    "sm": 8.0,
+    "md": 12.0,
+    "lg": 16.0,
+    "xl": 24.0,
+    "xxl": 32.0,
+    "canvasPanMargin": 32.0,
+    "commandPaletteTopInset": 96.0,
+    "railWidth": 64.0,
+    "sidebarWidth": 256.0,
+    "tabBarHeight": 36.0,
+    "toolbarHeight": 40.0,
+    "listRowHeightDesktop": 28.0,
+    "listRowHeightPhone": 52.0,
+    "controlHeightDesktop": 28.0,
+    "controlHeightPhone": 44.0,
+    "statusBarHeight": 26.0,
+    "launchPanelMaxWidth": 560.0,
+    "compactBreakpoint": 720.0
+  },
+  "breakpoints": {
+    "compactMax": 600.0,
+    "expandedMin": 1024.0
+  },
+  "radius": {
+    "badge": 4.0,
+    "control": 6.0,
+    "card": 8.0,
+    "phoneCard": 12.0,
+    "badgeRadius": 4.0,
+    "controlRadius": 6.0,
+    "cardRadius": 8.0,
+    "phoneCardRadius": 12.0
+  },
+  "elevation": {
+    "flat": 0.0,
+    "raised": 1.0,
+    "overlay": 3.0,
+    "dialog": 6.0
+  },
+  "type": {
+    "narration": {
+      "family": "IBM Plex Sans",
+      "fallback": [
+        "Noto Emoji"
+      ],
+      "weight": 600,
+      "size": 14.0,
+      "letterSpacing": null,
+      "height": null,
+      "color": null
+    },
+    "body": {
+      "family": "IBM Plex Sans",
+      "fallback": [
+        "Noto Emoji"
+      ],
+      "weight": 400,
+      "size": 13.0,
+      "letterSpacing": null,
+      "height": null,
+      "color": null
+    },
+    "label": {
+      "family": "IBM Plex Sans",
+      "fallback": [
+        "Noto Emoji"
+      ],
+      "weight": 400,
+      "size": 12.0,
+      "letterSpacing": null,
+      "height": null,
+      "color": null
+    },
+    "sectionLabel": {
+      "family": "IBM Plex Sans",
+      "fallback": [
+        "Noto Emoji"
+      ],
+      "weight": 600,
+      "size": 10.5,
+      "letterSpacing": 0.8,
+      "height": null,
+      "color": null
+    },
+    "identifier": {
+      "family": "JetBrains Mono",
+      "fallback": [
+        "Noto Emoji"
+      ],
+      "weight": null,
+      "size": 11.5,
+      "letterSpacing": null,
+      "height": null,
+      "color": null
+    },
+    "caption": {
+      "family": "IBM Plex Sans",
+      "fallback": [
+        "Noto Emoji"
+      ],
+      "weight": 400,
+      "size": 11.0,
+      "letterSpacing": null,
+      "height": null,
+      "color": null
+    },
+    "code": {
+      "family": "JetBrains Mono",
+      "fallback": [
+        "Noto Emoji"
+      ],
+      "weight": 400,
+      "size": 12.0,
+      "letterSpacing": null,
+      "height": 1.5,
+      "color": null
+    }
+  },
+  "brand": {
+    "wordmarkDefault": 28.0,
+    "signInWordmark": 64.0,
+    "signInTagline": 15.0,
+    "signInTaglineLetterSpacing": 0.14,
+    "signInTaglineHeight": 1.5,
+    "signInTaglineStyle": {
+      "family": "JetBrains Mono",
+      "fallback": [
+        "Noto Emoji"
+      ],
+      "weight": null,
+      "size": 15.0,
+      "letterSpacing": 2.1,
+      "height": 1.5,
+      "color": null
+    }
+  },
+  "icons": {
+    "pipeline": {
+      "codePoint": 60982,
+      "family": "MaterialIcons"
+    },
+    "failed": {
+      "codePoint": 57657,
+      "family": "MaterialIcons"
+    },
+    "thread": {
+      "codePoint": 57685,
+      "family": "MaterialIcons"
+    },
+    "succeeded": {
+      "codePoint": 57689,
+      "family": "MaterialIcons"
+    },
+    "pending": {
+      "codePoint": 61267,
+      "family": "MaterialIcons"
+    },
+    "script": {
+      "codePoint": 57718,
+      "family": "MaterialIcons"
+    },
+    "reply": {
+      "codePoint": 62220,
+      "family": "MaterialIcons"
+    },
+    "save": {
+      "codePoint": 62260,
+      "family": "MaterialIcons"
+    },
+    "settings": {
+      "codePoint": 62318,
+      "family": "MaterialIcons"
+    },
+    "hidden": {
+      "codePoint": 62624,
+      "family": "MaterialIcons"
+    },
+    "warning": {
+      "codePoint": 62638,
+      "family": "MaterialIcons"
+    }
+  },
+  "fixed": {
+    "transparent": "#00000000",
+    "rampTransparent": "#00000000",
+    "onSwatch": "#FFFFFFFF",
+    "qrQuietZone": "#FFFFFFFF",
+    "qrModule": "#FF000000"
+  },
+  "modelPalette": [
+    {
+      "output": "#FF9EE5DF",
+      "cacheWrite": "#FF66D6CD",
+      "cacheRead": "#FF33C1B6",
+      "input": "#FF248981"
+    },
+    {
+      "output": "#FFE5BF9E",
+      "cacheWrite": "#FFD69A66",
+      "cacheRead": "#FFC17633",
+      "input": "#FF895324"
+    },
+    {
+      "output": "#FF9EC8E5",
+      "cacheWrite": "#FF66A7D6",
+      "cacheRead": "#FF3386C1",
+      "input": "#FF245F89"
+    },
+    {
+      "output": "#FFE59EB0",
+      "cacheWrite": "#FFD66682",
+      "cacheRead": "#FFC13357",
+      "input": "#FF89243E"
+    },
+    {
+      "output": "#FFE5E39E",
+      "cacheWrite": "#FFD6D366",
+      "cacheRead": "#FFC1BD33",
+      "input": "#FF898624"
+    },
+    {
+      "output": "#FF9EE5B0",
+      "cacheWrite": "#FF66D682",
+      "cacheRead": "#FF33C157",
+      "input": "#FF24893E"
+    },
+    {
+      "output": "#FF9EE5DF",
+      "cacheWrite": "#FF66D6CD",
+      "cacheRead": "#FF33C1B6",
+      "input": "#FF248981"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Secret-scanner configuration for the published tree.
+title = "Artalized client scan"
+
+[extend]
+useDefault = true
+
+# Reviewed false positives: hashes in wire fixtures and demo data, and a made-up test key.
+[[allowlists]]
+description = "Reviewed synthetic keys in tests, demo data and wire fixtures"
+condition = "AND"
+paths = [
+    '''integration_test/fixtures/supervision_wire\.json''',
+    '''integration_test/fixtures/packs_generated_wire\.json''',
+    '''integration_test/fixtures/run_fix_helper_wire\.json''',
+    '''lib/src/demo/demo_services\.dart''',
+    '''tools/tests/test_local_check_and_release\.py''',
+]
+regexes = [
+    '''92491a881bfb681437e5087c8b0f80cf8377f19e5396d94eac9458e083a2faa4''',
+    '''27c85e3272f998e9353e6ebc42874188''',
+    '''ba3e944f373472b1bd24e273223e5923a4ae0d4a23569e999341d045af0f3d65''',
+    '''2c4bd8f520af0785bca909071af60d7f''',
+    '''TM0Imyj/ltqdtsNG7BFOD1uKMZ81q6Yk2oz27U\+4pvs=''',
+]

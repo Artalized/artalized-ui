@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "dart": {
+      "command": "./scripts/dart-mcp-server.sh"
+    }
+  }
+}

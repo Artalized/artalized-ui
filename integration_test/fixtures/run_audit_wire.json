@@ -1,0 +1,781 @@
+{
+  "run_audit_changed": {
+    "type": "run_audit_changed",
+    "pipeline_id": "pipeline-audit-1",
+    "run_id": "run-audit-1",
+    "audit": {
+      "status": "running",
+      "progress": {
+        "done": 2,
+        "total": 5
+      }
+    },
+    "project_id": "project-audit-1"
+  },
+  "runs_get_running": {
+    "type": "run",
+    "run": {
+      "id": "run-audit-1",
+      "pipeline_id": "pipeline-audit-1",
+      "branch_id": "b-audit",
+      "branch_name": "main",
+      "run_number": 1,
+      "trigger_source": "api",
+      "trigger_metadata": null,
+      "dag_snapshot_id": "snapshot-audit-1",
+      "parent_run_id": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-01T00:00:00Z",
+      "end_timestamp": "2026-04-01T00:00:09Z",
+      "failure_reason": null,
+      "failure_kind": null,
+      "validation_errors": [],
+      "invocation_context": null,
+      "result": null,
+      "binding_profile": null,
+      "max_retries": null,
+      "timeout_seconds": null,
+      "audit_option": "{\"agent_sample\": 3, \"scopes\": [\"intent\", \"correctness\", \"efficiency\", \"fit\", \"robustness\"]}",
+      "non_interactive": false,
+      "end_status": null,
+      "end_message": null,
+      "watchdog": null,
+      "audit": {
+        "scopes": [
+          "intent",
+          "correctness",
+          "efficiency",
+          "fit",
+          "robustness"
+        ],
+        "agent_sample": 3,
+        "status": "running",
+        "status_reason": null,
+        "audit_run_id": "audit-run-1",
+        "progress": {
+          "done": 2,
+          "total": 5
+        },
+        "token_cost": {
+          "input": 120,
+          "output": 30,
+          "cache_creation": null,
+          "cache_read": null,
+          "thinking": null,
+          "total": 150
+        },
+        "verdicts": [
+          {
+            "node_run_id": "nr-plan",
+            "node_id": "plan",
+            "short_id": null,
+            "sub_run_depth": 0,
+            "scope": "intent",
+            "scope_version": 1,
+            "verdict": "pass",
+            "severity": null,
+            "reason": "meets its contract",
+            "origin": null,
+            "handbook_rule": null,
+            "proposal": null,
+            "evidence": [],
+            "cached_from_node_run_id": null,
+            "cached_verdict": null,
+            "inputs_digest": null
+          },
+          {
+            "node_run_id": "nr-plan",
+            "node_id": "plan",
+            "short_id": null,
+            "sub_run_depth": 0,
+            "scope": "fit",
+            "scope_version": 1,
+            "verdict": "finding",
+            "severity": "info",
+            "reason": "mechanical work in an agent node",
+            "origin": "projection_or_topology",
+            "handbook_rule": "node-type-selection",
+            "proposal": "Replace the plan node with a script node.",
+            "evidence": [
+              {
+                "kind": "node_run",
+                "id": "nr-plan"
+              }
+            ],
+            "cached_from_node_run_id": null,
+            "cached_verdict": null,
+            "inputs_digest": null
+          }
+        ]
+      },
+      "node_runs": [
+        {
+          "id": "nr-plan",
+          "run_id": "run-audit-1",
+          "node_id": "plan",
+          "short_id": null,
+          "item_key": null,
+          "attempt": 1,
+          "node_identity": "artalized:audited/plan",
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:01Z",
+          "end_timestamp": "2026-04-01T00:00:01Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": null,
+          "output_detail": null,
+          "variable_scope": "run-audit-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [
+            {
+              "scope": "intent",
+              "verdict": "pass",
+              "severity": null,
+              "cached_verdict": null
+            },
+            {
+              "scope": "fit",
+              "verdict": "finding",
+              "severity": "info",
+              "cached_verdict": null
+            }
+          ],
+          "audit_tokens": {
+            "input": 70,
+            "output": 18,
+            "cache_creation": null,
+            "cache_read": null,
+            "thinking": null,
+            "total": 88
+          },
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "plan"
+        },
+        {
+          "id": "nr-invoke",
+          "run_id": "run-audit-1",
+          "node_id": "invoke",
+          "short_id": null,
+          "item_key": null,
+          "attempt": 1,
+          "node_identity": "artalized:audited/invoke",
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:02Z",
+          "end_timestamp": "2026-04-01T00:00:02Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": null,
+          "output_detail": null,
+          "variable_scope": "run-audit-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "invoke"
+        },
+        {
+          "id": "nr-check",
+          "run_id": "run-audit-1",
+          "node_id": "check",
+          "short_id": null,
+          "item_key": null,
+          "attempt": 1,
+          "node_identity": "artalized:inner/check",
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:03Z",
+          "end_timestamp": "2026-04-01T00:00:03Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": null,
+          "output_detail": null,
+          "variable_scope": "run-audit-1/invoke",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "check"
+        }
+      ],
+      "usage_total": null,
+      "fan_out_branches": []
+    }
+  },
+  "runs_get_completed": {
+    "type": "run",
+    "run": {
+      "id": "run-audit-1",
+      "pipeline_id": "pipeline-audit-1",
+      "branch_id": "b-audit",
+      "branch_name": "main",
+      "run_number": 1,
+      "trigger_source": "api",
+      "trigger_metadata": null,
+      "dag_snapshot_id": "snapshot-audit-1",
+      "parent_run_id": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-01T00:00:00Z",
+      "end_timestamp": "2026-04-01T00:00:09Z",
+      "failure_reason": null,
+      "failure_kind": null,
+      "validation_errors": [],
+      "invocation_context": null,
+      "result": null,
+      "binding_profile": null,
+      "max_retries": null,
+      "timeout_seconds": null,
+      "audit_option": "{\"agent_sample\": 3, \"scopes\": [\"intent\", \"correctness\", \"efficiency\", \"fit\", \"robustness\"]}",
+      "non_interactive": false,
+      "end_status": null,
+      "end_message": null,
+      "watchdog": null,
+      "audit": {
+        "scopes": [
+          "intent",
+          "correctness",
+          "efficiency",
+          "fit",
+          "robustness"
+        ],
+        "agent_sample": 3,
+        "status": "completed",
+        "status_reason": null,
+        "audit_run_id": "audit-run-1",
+        "progress": {
+          "done": 5,
+          "total": 5
+        },
+        "token_cost": {
+          "input": 120,
+          "output": 30,
+          "cache_creation": null,
+          "cache_read": null,
+          "thinking": null,
+          "total": 150
+        },
+        "verdicts": [
+          {
+            "node_run_id": "nr-plan",
+            "node_id": "plan",
+            "short_id": null,
+            "sub_run_depth": 0,
+            "scope": "intent",
+            "scope_version": 1,
+            "verdict": "pass",
+            "severity": null,
+            "reason": "meets its contract",
+            "origin": null,
+            "handbook_rule": null,
+            "proposal": null,
+            "evidence": [],
+            "cached_from_node_run_id": null,
+            "cached_verdict": null,
+            "inputs_digest": null
+          },
+          {
+            "node_run_id": "nr-plan",
+            "node_id": "plan",
+            "short_id": null,
+            "sub_run_depth": 0,
+            "scope": "correctness",
+            "scope_version": 1,
+            "verdict": "cached",
+            "severity": "warn",
+            "reason": "Reused the finding verdict of node run nr-plan-earlier: a field is dropped",
+            "origin": null,
+            "handbook_rule": null,
+            "proposal": null,
+            "evidence": [
+              {
+                "kind": "audit_cache",
+                "definition_hash": "hash-plan",
+                "inputs_digest": null,
+                "source_node_run_id": "nr-plan-earlier"
+              }
+            ],
+            "cached_from_node_run_id": "nr-plan-earlier",
+            "cached_verdict": "finding",
+            "inputs_digest": null
+          },
+          {
+            "node_run_id": "nr-plan",
+            "node_id": "plan",
+            "short_id": null,
+            "sub_run_depth": 0,
+            "scope": "efficiency",
+            "scope_version": 1,
+            "verdict": "unauditable",
+            "severity": null,
+            "reason": "insufficient history: 2 executions of this definition",
+            "origin": null,
+            "handbook_rule": null,
+            "proposal": null,
+            "evidence": [],
+            "cached_from_node_run_id": null,
+            "cached_verdict": null,
+            "inputs_digest": null
+          },
+          {
+            "node_run_id": "nr-plan",
+            "node_id": "plan",
+            "short_id": null,
+            "sub_run_depth": 0,
+            "scope": "fit",
+            "scope_version": 1,
+            "verdict": "finding",
+            "severity": "info",
+            "reason": "mechanical work in an agent node",
+            "origin": "projection_or_topology",
+            "handbook_rule": "node-type-selection",
+            "proposal": "Replace the plan node with a script node.",
+            "evidence": [
+              {
+                "kind": "node_run",
+                "id": "nr-plan"
+              }
+            ],
+            "cached_from_node_run_id": null,
+            "cached_verdict": null,
+            "inputs_digest": null
+          },
+          {
+            "node_run_id": "nr-check",
+            "node_id": "check",
+            "short_id": null,
+            "sub_run_depth": 1,
+            "scope": "correctness",
+            "scope_version": 1,
+            "verdict": "finding",
+            "severity": "fail",
+            "reason": "the exit status of the command is ignored",
+            "origin": null,
+            "handbook_rule": null,
+            "proposal": null,
+            "evidence": [
+              {
+                "kind": "node_run",
+                "id": "nr-check"
+              }
+            ],
+            "cached_from_node_run_id": null,
+            "cached_verdict": null,
+            "inputs_digest": null
+          },
+          {
+            "node_run_id": "nr-check",
+            "node_id": "check",
+            "short_id": null,
+            "sub_run_depth": 1,
+            "scope": "robustness",
+            "scope_version": 1,
+            "verdict": "finding",
+            "severity": "warn",
+            "reason": "finished within 5 percent of its timeout",
+            "origin": null,
+            "handbook_rule": null,
+            "proposal": null,
+            "evidence": [],
+            "cached_from_node_run_id": null,
+            "cached_verdict": null,
+            "inputs_digest": null
+          }
+        ]
+      },
+      "node_runs": [
+        {
+          "id": "nr-plan",
+          "run_id": "run-audit-1",
+          "node_id": "plan",
+          "short_id": null,
+          "item_key": null,
+          "attempt": 1,
+          "node_identity": "artalized:audited/plan",
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:01Z",
+          "end_timestamp": "2026-04-01T00:00:01Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": null,
+          "output_detail": null,
+          "variable_scope": "run-audit-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [
+            {
+              "scope": "intent",
+              "verdict": "pass",
+              "severity": null,
+              "cached_verdict": null
+            },
+            {
+              "scope": "correctness",
+              "verdict": "cached",
+              "severity": "warn",
+              "cached_verdict": "finding"
+            },
+            {
+              "scope": "efficiency",
+              "verdict": "unauditable",
+              "severity": null,
+              "cached_verdict": null
+            },
+            {
+              "scope": "fit",
+              "verdict": "finding",
+              "severity": "info",
+              "cached_verdict": null
+            }
+          ],
+          "audit_tokens": {
+            "input": 70,
+            "output": 18,
+            "cache_creation": null,
+            "cache_read": null,
+            "thinking": null,
+            "total": 88
+          },
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "plan"
+        },
+        {
+          "id": "nr-invoke",
+          "run_id": "run-audit-1",
+          "node_id": "invoke",
+          "short_id": null,
+          "item_key": null,
+          "attempt": 1,
+          "node_identity": "artalized:audited/invoke",
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:02Z",
+          "end_timestamp": "2026-04-01T00:00:02Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": null,
+          "output_detail": null,
+          "variable_scope": "run-audit-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "invoke"
+        },
+        {
+          "id": "nr-check",
+          "run_id": "run-audit-1",
+          "node_id": "check",
+          "short_id": null,
+          "item_key": null,
+          "attempt": 1,
+          "node_identity": "artalized:inner/check",
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:03Z",
+          "end_timestamp": "2026-04-01T00:00:03Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": null,
+          "output_detail": null,
+          "variable_scope": "run-audit-1/invoke",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [
+            {
+              "scope": "correctness",
+              "verdict": "finding",
+              "severity": "fail",
+              "cached_verdict": null
+            },
+            {
+              "scope": "robustness",
+              "verdict": "finding",
+              "severity": "warn",
+              "cached_verdict": null
+            }
+          ],
+          "audit_tokens": {
+            "input": 50,
+            "output": 12,
+            "cache_creation": null,
+            "cache_read": null,
+            "thinking": null,
+            "total": 62
+          },
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "check"
+        }
+      ],
+      "usage_total": null,
+      "fan_out_branches": []
+    }
+  },
+  "runs_dag_top": {
+    "type": "run_dag",
+    "dag": {
+      "run_id": "run-audit-1",
+      "variable_scope": "run-audit-1",
+      "pipeline_id": "pipeline-audit-1",
+      "dag_snapshot_id": "snapshot-audit-1",
+      "nodes": [
+        {
+          "group": null,
+          "id": "plan",
+          "type": "agent",
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "group": null,
+          "id": "invoke",
+          "type": "pipeline",
+          "config": {
+            "pipeline": "inner"
+          },
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": [],
+          "sub_run_scopes": [
+            "run-audit-1/invoke"
+          ],
+          "variable_scope": "run-audit-1/invoke",
+          "sub_run_urgency": null
+        }
+      ],
+      "edges": [
+        {
+          "source": "plan",
+          "target": "invoke"
+        }
+      ],
+      "groups": {}
+    }
+  },
+  "runs_dag_invoke": {
+    "type": "run_dag",
+    "dag": {
+      "run_id": "run-audit-1",
+      "variable_scope": "run-audit-1/invoke",
+      "pipeline_id": "pipeline-audit-1",
+      "dag_snapshot_id": "snapshot-audit-1",
+      "nodes": [
+        {
+          "group": null,
+          "id": "check",
+          "type": "script",
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        }
+      ],
+      "edges": [],
+      "groups": {}
+    }
+  },
+  "node_history_get_check": {
+    "type": "node_history_execution",
+    "node_run_id": "nr-check",
+    "run_id": "run-audit-1",
+    "node_identity": "artalized:inner/check",
+    "definition_hash": "hash-check",
+    "execution_root_commit": null,
+    "sub_run_depth": 1,
+    "status": "completed",
+    "start_timestamp": "2026-04-01T00:00:03Z",
+    "end_timestamp": "2026-04-01T00:00:03Z",
+    "duration_seconds": 0.0,
+    "attempt": 1,
+    "pack_revision": null,
+    "served_model": null,
+    "binding_profile": null,
+    "total_tokens": 0,
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_creation_tokens": null,
+      "cache_read_tokens": null,
+      "thinking_tokens": null
+    },
+    "detail_pruned": false,
+    "inputs": {},
+    "output": null,
+    "output_detail": null,
+    "retries": 0,
+    "watchdog_recoveries": 0,
+    "watchdog_not_attempted": null,
+    "failure_reason": null,
+    "failure_diagnostic": null,
+    "stall_terminated_at": null,
+    "prefix_composition": null,
+    "audit_verdicts": [
+      {
+        "node_run_id": "nr-check",
+        "node_id": "check",
+        "short_id": null,
+        "sub_run_depth": 1,
+        "scope": "correctness",
+        "scope_version": 1,
+        "verdict": "finding",
+        "severity": "fail",
+        "reason": "the exit status of the command is ignored",
+        "origin": null,
+        "handbook_rule": null,
+        "proposal": null,
+        "evidence": [
+          {
+            "kind": "node_run",
+            "id": "nr-check"
+          }
+        ],
+        "cached_from_node_run_id": null,
+        "cached_verdict": null,
+        "inputs_digest": null
+      },
+      {
+        "node_run_id": "nr-check",
+        "node_id": "check",
+        "short_id": null,
+        "sub_run_depth": 1,
+        "scope": "robustness",
+        "scope_version": 1,
+        "verdict": "finding",
+        "severity": "warn",
+        "reason": "finished within 5 percent of its timeout",
+        "origin": null,
+        "handbook_rule": null,
+        "proposal": null,
+        "evidence": [],
+        "cached_from_node_run_id": null,
+        "cached_verdict": null,
+        "inputs_digest": null
+      }
+    ],
+    "deep_audit_verdicts": [],
+    "audit_tokens": {
+      "input": 50,
+      "output": 12,
+      "cache_creation": null,
+      "cache_read": null,
+      "thinking": null,
+      "total": 62
+    },
+    "turns": []
+  }
+}

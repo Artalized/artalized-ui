@@ -1,0 +1,29 @@
+{
+  "read_ok_pack_shell": {
+    "type": "script.read_ok",
+    "workspace": "/workspace",
+    "script_ref": "flowpack:scripts/run.sh",
+    "content": "#!/bin/sh\necho flow\n",
+    "content_hash": "sha256:e78246b4cfc9b4d317c76aa299eddd30d8d704eaa5cb65539eeb4346bf43fb73",
+    "path": ".artalized/packs/flowpack/scripts/run.sh",
+    "read_only": true,
+    "pack": "flowpack"
+  },
+  "read_ok_workspace_python": {
+    "type": "script.read_ok",
+    "workspace": "/workspace",
+    "script_ref": "demo/scripts/check.py",
+    "content": "print('check')\n",
+    "content_hash": "sha256:7cc4a1a9dec66caaeb9a31708e0f1657004e356ee435cb2cac55554036e66369",
+    "path": "demo/scripts/check.py",
+    "read_only": true,
+    "pack": null
+  },
+  "read_error_not_found": {
+    "type": "script.read_error",
+    "workspace": "/workspace",
+    "script_ref": "flowpack:scripts/ghost.sh",
+    "code": "not_found",
+    "message": "Script not found: flowpack:scripts/ghost.sh"
+  }
+}

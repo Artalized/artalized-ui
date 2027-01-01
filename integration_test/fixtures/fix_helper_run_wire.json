@@ -1,0 +1,126 @@
+{
+  "capture": {
+    "source": "Server handler shapes (api.py _pipeline_to_dict, _handle_trigger, hitl.pending replay in _handle_runs_subscribe, _handle_hitl_review_decide, _handle_runs_cancel, run_state_changed, _handle_runs_get) with the ids of the real helper run in fix_helper_proposals_wire.json. Re-diffed against a live no-auth server capture of one helper run (approve and reject): key sets and id keying match. Re-diffed 2026-10-08 against 70 live frames from the four demo-script classes: run_state_changed (running, completed, cancelled) carries failure_kind, now included; every other captured frame type matched. server/tests/test_api.py::test_fix_helper_run_state_fixtures_match_real_wire_keys keeps the run_state_changed key sets pinned to the handler.",
+    "date": "2026-10-09"
+  },
+  "pipelines_list_entry": {
+    "id": "pipe-fix-helper",
+    "name": "editor-fix-helper",
+    "workspace_path": "/tmp/test-project",
+    "pipeline_config": "artalized:pipelines/editor-fix-helper.yaml",
+    "status": "registered",
+    "retry_count": 0,
+    "last_error": null,
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "user_invocable": false,
+    "pack": "artalized/artalized",
+    "quarantined": false,
+    "declared_binding_profile": "default"
+  },
+  "pipeline_triggered": {
+    "type": "pipeline_triggered",
+    "pipeline_id": "pipe-fix-helper",
+    "run_id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d"
+  },
+  "runs_subscribed": {
+    "type": "runs_subscribed",
+    "scope": "run",
+    "scope_id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d"
+  },
+  "hitl_pending": {
+    "type": "hitl.pending",
+    "run_id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d",
+    "node_id": "gate",
+    "short_id": "gate",
+    "node_run_id": "01a10abd-5df5-76b1-bb19-fd95dfb27967",
+    "node_label": "gate",
+    "turn_index": 0,
+    "created_at": "2026-10-05T06:25:44.955872+00:00",
+    "variable_scope": null
+  },
+  "hitl_review_decide_ok": {
+    "type": "hitl.review.decide_ok",
+    "run_id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d",
+    "node_run_id": "01a10abd-5df5-76b1-bb19-fd95dfb27967",
+    "decision": "approved"
+  },
+  "hitl_review_decide_ok_rejected": {
+    "type": "hitl.review.decide_ok",
+    "run_id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d",
+    "node_run_id": "01a10abd-5df5-76b1-bb19-fd95dfb27967",
+    "decision": "rejected"
+  },
+  "runs_cancel_ok": {
+    "type": "runs.cancel_ok",
+    "run_id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d",
+    "status": "cancelled"
+  },
+  "run_state_changed_completed": {
+    "type": "run_state_changed",
+    "pipeline_id": "pipe-fix-helper",
+    "run_id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d",
+    "run_number": 1,
+    "status": "completed",
+    "failure_reason": null,
+    "failure_kind": null,
+    "end_status": null,
+    "end_message": null,
+    "started_at": "2026-10-05T06:25:44Z",
+    "ended_at": "2026-10-05T06:25:51Z"
+  },
+  "run_state_changed_cancelled": {
+    "type": "run_state_changed",
+    "pipeline_id": "pipe-fix-helper",
+    "run_id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d",
+    "run_number": 1,
+    "status": "cancelled",
+    "failure_reason": null,
+    "failure_kind": null,
+    "end_status": null,
+    "end_message": null,
+    "started_at": "2026-10-05T06:25:44Z",
+    "ended_at": "2026-10-05T06:25:51Z"
+  },
+  "run": {
+    "type": "run",
+    "run": {
+      "id": "01a10abd-5716-716e-96ea-f6aaa36a8c7d",
+      "pipeline_id": "pipe-fix-helper",
+      "status": "completed",
+      "failure_reason": null,
+      "node_runs": [
+        {
+          "id": "nr-stage",
+          "node_id": "stage",
+          "short_id": "stage",
+          "status": "completed"
+        },
+        {
+          "id": "nr-propose",
+          "node_id": "propose",
+          "short_id": "propose",
+          "status": "completed"
+        },
+        {
+          "id": "nr-render",
+          "node_id": "render",
+          "short_id": "render",
+          "status": "completed"
+        },
+        {
+          "id": "01a10abd-5df5-76b1-bb19-fd95dfb27967",
+          "node_id": "gate",
+          "short_id": "gate",
+          "status": "completed"
+        },
+        {
+          "id": "nr-apply",
+          "node_id": "apply",
+          "short_id": "apply",
+          "status": "completed"
+        }
+      ]
+    }
+  }
+}

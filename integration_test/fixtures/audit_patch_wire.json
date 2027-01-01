@@ -1,0 +1,1557 @@
+{
+  "audit_patch_plan": {
+    "type": "audit_patch_plan",
+    "plan": {
+      "id": "id-1",
+      "project_id": "id-2",
+      "deep_audit_id": "id-3",
+      "status": "proposed",
+      "plan": {
+        "findings": [
+          {
+            "verdict_id": "id-4",
+            "node_identity": "workspace:ap/check",
+            "scope": "correctness",
+            "judged_definition_hash": "hash-1",
+            "node_type": "script",
+            "severity": null,
+            "finding": "it is wrong",
+            "proposal": null,
+            "patchable_files": [
+              "check.sh"
+            ],
+            "samples_per_side": 1,
+            "judging_sessions": 1,
+            "executions": [
+              {
+                "node_run_id": "id-5",
+                "run_id": "id-6",
+                "status": "completed",
+                "replay_estimate_tokens": 0,
+                "preflight": {
+                  "outcome": "ready",
+                  "code": null,
+                  "message": null
+                }
+              }
+            ],
+            "can_be_proven": true,
+            "estimate": {
+              "authoring_tokens": 1000,
+              "authoring_basis": "evidence_size",
+              "replay_tokens": 0,
+              "replay_basis": "no_model",
+              "judging_tokens": 1000,
+              "judging_basis": "evidence_size"
+            },
+            "estimate_tokens": 1000
+          },
+          {
+            "verdict_id": "id-7",
+            "node_identity": "workspace:ap/check",
+            "scope": "intent",
+            "judged_definition_hash": "hash-1",
+            "node_type": "script",
+            "severity": null,
+            "finding": "it is wrong",
+            "proposal": null,
+            "patchable_files": [
+              "check.sh"
+            ],
+            "samples_per_side": 1,
+            "judging_sessions": 1,
+            "executions": [
+              {
+                "node_run_id": "id-5",
+                "run_id": "id-6",
+                "status": "completed",
+                "replay_estimate_tokens": 0,
+                "preflight": {
+                  "outcome": "ready",
+                  "code": null,
+                  "message": null
+                }
+              }
+            ],
+            "can_be_proven": true,
+            "estimate": {
+              "authoring_tokens": 1000,
+              "authoring_basis": "evidence_size",
+              "replay_tokens": 0,
+              "replay_basis": "no_model",
+              "judging_tokens": 1000,
+              "judging_basis": "evidence_size"
+            },
+            "estimate_tokens": 1000
+          },
+          {
+            "verdict_id": "id-8",
+            "node_identity": "workspace:ap/report",
+            "scope": "efficiency",
+            "judged_definition_hash": "hash-2",
+            "node_type": "agent",
+            "severity": null,
+            "finding": "it is wrong",
+            "proposal": null,
+            "patchable_files": [
+              "report.md"
+            ],
+            "samples_per_side": 3,
+            "judging_sessions": 2,
+            "executions": [
+              {
+                "node_run_id": "id-9",
+                "run_id": "id-6",
+                "status": "completed",
+                "replay_estimate_tokens": 600,
+                "preflight": {
+                  "outcome": "ready",
+                  "code": null,
+                  "message": null
+                }
+              }
+            ],
+            "can_be_proven": true,
+            "estimate": {
+              "authoring_tokens": 1000,
+              "authoring_basis": "evidence_size",
+              "replay_tokens": 600,
+              "replay_basis": "definition_mean",
+              "judging_tokens": 1000,
+              "judging_basis": "evidence_size"
+            },
+            "estimate_tokens": 1000
+          }
+        ],
+        "not_patched": [
+          {
+            "verdict_id": "id-10",
+            "node_identity": "workspace:ap/check",
+            "scope": "fit",
+            "judged_definition_hash": "hash-1",
+            "reason": "a fit finding asks for another node type or topology, which a patched copy of the node cannot give"
+          }
+        ],
+        "cap_tokens": 1000,
+        "request": {
+          "verdict_ids": [
+            "id-4",
+            "id-7",
+            "id-8",
+            "id-10"
+          ]
+        }
+      },
+      "cap_tokens": 1000,
+      "approved_cap_tokens": null,
+      "dropped": [],
+      "author_run_id": null,
+      "status_reason": null,
+      "created_at": "2026-04-01T00:00:00Z",
+      "updated_at": "2026-04-01T00:00:00Z"
+    }
+  },
+  "audit_patch_approval_refused": {
+    "type": "error",
+    "code": "invalid_request",
+    "message": "cap_tokens 1000000000000 is above the plan's estimate of 1000 tokens; an approval can only lower the cap",
+    "field": "cap_tokens"
+  },
+  "audit_patch_approval": {
+    "type": "audit_patch_approval",
+    "plan": {
+      "id": "id-1",
+      "project_id": "id-2",
+      "deep_audit_id": "id-3",
+      "status": "running",
+      "plan": {
+        "findings": [
+          {
+            "verdict_id": "id-4",
+            "node_identity": "workspace:ap/check",
+            "scope": "correctness",
+            "judged_definition_hash": "hash-1",
+            "node_type": "script",
+            "severity": null,
+            "finding": "it is wrong",
+            "proposal": null,
+            "patchable_files": [
+              "check.sh"
+            ],
+            "samples_per_side": 1,
+            "judging_sessions": 1,
+            "executions": [
+              {
+                "node_run_id": "id-5",
+                "run_id": "id-6",
+                "status": "completed",
+                "replay_estimate_tokens": 0,
+                "preflight": {
+                  "outcome": "ready",
+                  "code": null,
+                  "message": null
+                }
+              }
+            ],
+            "can_be_proven": true,
+            "estimate": {
+              "authoring_tokens": 1000,
+              "authoring_basis": "evidence_size",
+              "replay_tokens": 0,
+              "replay_basis": "no_model",
+              "judging_tokens": 1000,
+              "judging_basis": "evidence_size"
+            },
+            "estimate_tokens": 1000
+          },
+          {
+            "verdict_id": "id-7",
+            "node_identity": "workspace:ap/check",
+            "scope": "intent",
+            "judged_definition_hash": "hash-1",
+            "node_type": "script",
+            "severity": null,
+            "finding": "it is wrong",
+            "proposal": null,
+            "patchable_files": [
+              "check.sh"
+            ],
+            "samples_per_side": 1,
+            "judging_sessions": 1,
+            "executions": [
+              {
+                "node_run_id": "id-5",
+                "run_id": "id-6",
+                "status": "completed",
+                "replay_estimate_tokens": 0,
+                "preflight": {
+                  "outcome": "ready",
+                  "code": null,
+                  "message": null
+                }
+              }
+            ],
+            "can_be_proven": true,
+            "estimate": {
+              "authoring_tokens": 1000,
+              "authoring_basis": "evidence_size",
+              "replay_tokens": 0,
+              "replay_basis": "no_model",
+              "judging_tokens": 1000,
+              "judging_basis": "evidence_size"
+            },
+            "estimate_tokens": 1000
+          },
+          {
+            "verdict_id": "id-8",
+            "node_identity": "workspace:ap/report",
+            "scope": "efficiency",
+            "judged_definition_hash": "hash-2",
+            "node_type": "agent",
+            "severity": null,
+            "finding": "it is wrong",
+            "proposal": null,
+            "patchable_files": [
+              "report.md"
+            ],
+            "samples_per_side": 3,
+            "judging_sessions": 2,
+            "executions": [
+              {
+                "node_run_id": "id-9",
+                "run_id": "id-6",
+                "status": "completed",
+                "replay_estimate_tokens": 600,
+                "preflight": {
+                  "outcome": "ready",
+                  "code": null,
+                  "message": null
+                }
+              }
+            ],
+            "can_be_proven": true,
+            "estimate": {
+              "authoring_tokens": 1000,
+              "authoring_basis": "evidence_size",
+              "replay_tokens": 600,
+              "replay_basis": "definition_mean",
+              "judging_tokens": 1000,
+              "judging_basis": "evidence_size"
+            },
+            "estimate_tokens": 1000
+          }
+        ],
+        "not_patched": [
+          {
+            "verdict_id": "id-10",
+            "node_identity": "workspace:ap/check",
+            "scope": "fit",
+            "judged_definition_hash": "hash-1",
+            "reason": "a fit finding asks for another node type or topology, which a patched copy of the node cannot give"
+          }
+        ],
+        "cap_tokens": 1000,
+        "request": {
+          "verdict_ids": [
+            "id-4",
+            "id-7",
+            "id-8",
+            "id-10"
+          ]
+        }
+      },
+      "cap_tokens": 1000,
+      "approved_cap_tokens": 1000,
+      "dropped": [],
+      "author_run_id": "id-11",
+      "status_reason": null,
+      "created_at": "2026-04-01T00:00:00Z",
+      "updated_at": "2026-04-01T00:00:00Z"
+    }
+  },
+  "audit_patch_plan_get": {
+    "type": "audit_patch_plan",
+    "plan": {
+      "id": "id-1",
+      "project_id": "id-2",
+      "deep_audit_id": "id-3",
+      "status": "completed",
+      "plan": {
+        "findings": [
+          {
+            "verdict_id": "id-4",
+            "node_identity": "workspace:ap/check",
+            "scope": "correctness",
+            "judged_definition_hash": "hash-1",
+            "node_type": "script",
+            "severity": null,
+            "finding": "it is wrong",
+            "proposal": null,
+            "patchable_files": [
+              "check.sh"
+            ],
+            "samples_per_side": 1,
+            "judging_sessions": 1,
+            "executions": [
+              {
+                "node_run_id": "id-5",
+                "run_id": "id-6",
+                "status": "completed",
+                "replay_estimate_tokens": 0,
+                "preflight": {
+                  "outcome": "ready",
+                  "code": null,
+                  "message": null
+                }
+              }
+            ],
+            "can_be_proven": true,
+            "estimate": {
+              "authoring_tokens": 1000,
+              "authoring_basis": "evidence_size",
+              "replay_tokens": 0,
+              "replay_basis": "no_model",
+              "judging_tokens": 1000,
+              "judging_basis": "evidence_size"
+            },
+            "estimate_tokens": 1000
+          },
+          {
+            "verdict_id": "id-7",
+            "node_identity": "workspace:ap/check",
+            "scope": "intent",
+            "judged_definition_hash": "hash-1",
+            "node_type": "script",
+            "severity": null,
+            "finding": "it is wrong",
+            "proposal": null,
+            "patchable_files": [
+              "check.sh"
+            ],
+            "samples_per_side": 1,
+            "judging_sessions": 1,
+            "executions": [
+              {
+                "node_run_id": "id-5",
+                "run_id": "id-6",
+                "status": "completed",
+                "replay_estimate_tokens": 0,
+                "preflight": {
+                  "outcome": "ready",
+                  "code": null,
+                  "message": null
+                }
+              }
+            ],
+            "can_be_proven": true,
+            "estimate": {
+              "authoring_tokens": 1000,
+              "authoring_basis": "evidence_size",
+              "replay_tokens": 0,
+              "replay_basis": "no_model",
+              "judging_tokens": 1000,
+              "judging_basis": "evidence_size"
+            },
+            "estimate_tokens": 1000
+          },
+          {
+            "verdict_id": "id-8",
+            "node_identity": "workspace:ap/report",
+            "scope": "efficiency",
+            "judged_definition_hash": "hash-2",
+            "node_type": "agent",
+            "severity": null,
+            "finding": "it is wrong",
+            "proposal": null,
+            "patchable_files": [
+              "report.md"
+            ],
+            "samples_per_side": 3,
+            "judging_sessions": 2,
+            "executions": [
+              {
+                "node_run_id": "id-9",
+                "run_id": "id-6",
+                "status": "completed",
+                "replay_estimate_tokens": 600,
+                "preflight": {
+                  "outcome": "ready",
+                  "code": null,
+                  "message": null
+                }
+              }
+            ],
+            "can_be_proven": true,
+            "estimate": {
+              "authoring_tokens": 1000,
+              "authoring_basis": "evidence_size",
+              "replay_tokens": 600,
+              "replay_basis": "definition_mean",
+              "judging_tokens": 1000,
+              "judging_basis": "evidence_size"
+            },
+            "estimate_tokens": 1000
+          }
+        ],
+        "not_patched": [
+          {
+            "verdict_id": "id-10",
+            "node_identity": "workspace:ap/check",
+            "scope": "fit",
+            "judged_definition_hash": "hash-1",
+            "reason": "a fit finding asks for another node type or topology, which a patched copy of the node cannot give"
+          }
+        ],
+        "cap_tokens": 1000,
+        "request": {
+          "verdict_ids": [
+            "id-4",
+            "id-7",
+            "id-8",
+            "id-10"
+          ]
+        }
+      },
+      "cap_tokens": 1000,
+      "approved_cap_tokens": 1000,
+      "dropped": [],
+      "author_run_id": "id-11",
+      "status_reason": null,
+      "created_at": "2026-04-01T00:00:00Z",
+      "updated_at": "2026-04-01T00:00:00Z",
+      "patches": [
+        {
+          "patch_id": "id-12",
+          "plan_id": "id-1",
+          "deep_audit_id": "id-3",
+          "verdict_id": "id-10",
+          "node_identity": "workspace:ap/check",
+          "scope": "fit",
+          "status": "not_patched",
+          "reason": "a fit finding asks for another node type or topology, which a patched copy of the node cannot give",
+          "comparison_ids": [],
+          "decision": null,
+          "finding_path": null,
+          "created_at": "2026-04-01T00:00:00Z",
+          "updated_at": "2026-04-01T00:00:00Z",
+          "execution_node_run_ids": [
+            "id-5"
+          ],
+          "integration": null,
+          "definitions": null,
+          "patch": null,
+          "costs": []
+        },
+        {
+          "patch_id": "id-13",
+          "plan_id": "id-1",
+          "deep_audit_id": "id-3",
+          "verdict_id": "id-4",
+          "node_identity": "workspace:ap/check",
+          "scope": "correctness",
+          "status": "proven",
+          "reason": null,
+          "comparison_ids": [
+            "id-14"
+          ],
+          "decision": {
+            "scope": "correctness",
+            "comparison_ids": [
+              "id-14"
+            ],
+            "executions": [
+              {
+                "node_run_id": "id-5",
+                "comparison_id": "id-14",
+                "original": {
+                  "samples": 1,
+                  "completed": 1,
+                  "failed": 0,
+                  "median_tokens": null,
+                  "verdict": null
+                },
+                "patched": {
+                  "samples": 1,
+                  "completed": 1,
+                  "failed": 0,
+                  "median_tokens": null,
+                  "verdict": {
+                    "verdict": "pass",
+                    "severity": null,
+                    "reason": "right"
+                  }
+                }
+              }
+            ],
+            "failed_samples": {
+              "original": 0,
+              "patched": 0
+            },
+            "regression_test": {
+              "passed_on_installed": false,
+              "passed_on_patched": true
+            }
+          },
+          "finding_path": "/workspace/.artalized/runs/id-11/repair-findings/sub-runs/id-13/check.json",
+          "created_at": "2026-04-01T00:00:00Z",
+          "updated_at": "2026-04-01T00:00:00Z",
+          "execution_node_run_ids": [
+            "id-5"
+          ],
+          "integration": {
+            "status": "not_started",
+            "reason": "not integrated because the pipeline of the node names no integration pipeline (watchdog.integration)",
+            "run_status": null,
+            "run_id": null,
+            "commit": null,
+            "merged_at": null
+          },
+          "definitions": null,
+          "patch": {
+            "assets": {
+              "check.sh": "#!/bin/sh\necho right\n"
+            },
+            "reason": "fixed",
+            "regression_test": "print('a test')\n",
+            "absent_reason": null,
+            "results": {
+              "installed": {
+                "passed": false
+              },
+              "patched": {
+                "passed": true
+              }
+            }
+          },
+          "costs": [
+            {
+              "kind": "author",
+              "state": "done",
+              "run_id": "id-11",
+              "comparison_id": null,
+              "estimate_tokens": 1000,
+              "measured_tokens": null,
+              "charged_tokens": 1000
+            },
+            {
+              "kind": "replay",
+              "state": "done",
+              "run_id": "id-15",
+              "comparison_id": "id-14",
+              "estimate_tokens": 0,
+              "measured_tokens": null,
+              "charged_tokens": 0
+            },
+            {
+              "kind": "judge",
+              "state": "done",
+              "run_id": "id-16",
+              "comparison_id": null,
+              "estimate_tokens": 1000,
+              "measured_tokens": 7,
+              "charged_tokens": 7
+            }
+          ]
+        },
+        {
+          "patch_id": "id-17",
+          "plan_id": "id-1",
+          "deep_audit_id": "id-3",
+          "verdict_id": "id-7",
+          "node_identity": "workspace:ap/check",
+          "scope": "intent",
+          "status": "proven",
+          "reason": null,
+          "comparison_ids": [
+            "id-18"
+          ],
+          "decision": {
+            "scope": "intent",
+            "comparison_ids": [
+              "id-18"
+            ],
+            "executions": [
+              {
+                "node_run_id": "id-5",
+                "comparison_id": "id-18",
+                "original": {
+                  "samples": 1,
+                  "completed": 1,
+                  "failed": 0,
+                  "median_tokens": null,
+                  "verdict": null
+                },
+                "patched": {
+                  "samples": 1,
+                  "completed": 1,
+                  "failed": 0,
+                  "median_tokens": null,
+                  "verdict": {
+                    "verdict": "pass",
+                    "severity": null,
+                    "reason": "right"
+                  }
+                }
+              }
+            ],
+            "failed_samples": {
+              "original": 0,
+              "patched": 0
+            },
+            "regression_test": {
+              "passed_on_installed": false,
+              "passed_on_patched": true
+            }
+          },
+          "finding_path": "/workspace/.artalized/runs/id-11/repair-findings/sub-runs/id-17/check.json",
+          "created_at": "2026-04-01T00:00:00Z",
+          "updated_at": "2026-04-01T00:00:00Z",
+          "execution_node_run_ids": [
+            "id-5"
+          ],
+          "integration": {
+            "status": "not_started",
+            "reason": "not integrated because the pipeline of the node names no integration pipeline (watchdog.integration)",
+            "run_status": null,
+            "run_id": null,
+            "commit": null,
+            "merged_at": null
+          },
+          "definitions": null,
+          "patch": {
+            "assets": {
+              "check.sh": "#!/bin/sh\necho right\n"
+            },
+            "reason": "fixed",
+            "regression_test": "print('a test')\n",
+            "absent_reason": null,
+            "results": {
+              "installed": {
+                "passed": false
+              },
+              "patched": {
+                "passed": true
+              }
+            }
+          },
+          "costs": [
+            {
+              "kind": "author",
+              "state": "done",
+              "run_id": "id-11",
+              "comparison_id": null,
+              "estimate_tokens": 1000,
+              "measured_tokens": null,
+              "charged_tokens": 1000
+            },
+            {
+              "kind": "replay",
+              "state": "done",
+              "run_id": "id-19",
+              "comparison_id": "id-18",
+              "estimate_tokens": 0,
+              "measured_tokens": null,
+              "charged_tokens": 0
+            },
+            {
+              "kind": "judge",
+              "state": "done",
+              "run_id": "id-20",
+              "comparison_id": null,
+              "estimate_tokens": 1000,
+              "measured_tokens": 7,
+              "charged_tokens": 7
+            }
+          ]
+        },
+        {
+          "patch_id": "id-21",
+          "plan_id": "id-1",
+          "deep_audit_id": "id-3",
+          "verdict_id": "id-8",
+          "node_identity": "workspace:ap/report",
+          "scope": "efficiency",
+          "status": "unproven",
+          "reason": "on execution id-9 the median tokens rose from 100 to 120",
+          "comparison_ids": [
+            "id-22"
+          ],
+          "decision": {
+            "scope": "efficiency",
+            "comparison_ids": [
+              "id-22"
+            ],
+            "executions": [
+              {
+                "node_run_id": "id-9",
+                "comparison_id": "id-22",
+                "original": {
+                  "samples": 3,
+                  "completed": 3,
+                  "failed": 0,
+                  "median_tokens": 100,
+                  "verdict": null
+                },
+                "patched": {
+                  "samples": 3,
+                  "completed": 3,
+                  "failed": 0,
+                  "median_tokens": 120,
+                  "verdict": null
+                }
+              }
+            ],
+            "failed_samples": {
+              "original": 0,
+              "patched": 0
+            },
+            "regression_test": null
+          },
+          "finding_path": null,
+          "created_at": "2026-04-01T00:00:00Z",
+          "updated_at": "2026-04-01T00:00:00Z",
+          "execution_node_run_ids": [
+            "id-9"
+          ],
+          "integration": null,
+          "definitions": null,
+          "patch": {
+            "assets": {
+              "report.md": "Be brief.\n"
+            },
+            "reason": "fixed",
+            "regression_test": null,
+            "absent_reason": null,
+            "results": null
+          },
+          "costs": [
+            {
+              "kind": "author",
+              "state": "done",
+              "run_id": "id-11",
+              "comparison_id": null,
+              "estimate_tokens": 1000,
+              "measured_tokens": null,
+              "charged_tokens": 1000
+            },
+            {
+              "kind": "replay",
+              "state": "done",
+              "run_id": "id-23",
+              "comparison_id": "id-22",
+              "estimate_tokens": 1000,
+              "measured_tokens": 660,
+              "charged_tokens": 660
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "audit_patches_list": {
+    "type": "audit_patches_list",
+    "deep_audit_id": "id-3",
+    "run_id": null,
+    "audit_patches": [
+      {
+        "patch_id": "id-12",
+        "plan_id": "id-1",
+        "deep_audit_id": "id-3",
+        "verdict_id": "id-10",
+        "node_identity": "workspace:ap/check",
+        "scope": "fit",
+        "status": "not_patched",
+        "reason": "a fit finding asks for another node type or topology, which a patched copy of the node cannot give",
+        "comparison_ids": [],
+        "decision": null,
+        "finding_path": null,
+        "created_at": "2026-04-01T00:00:00Z",
+        "updated_at": "2026-04-01T00:00:00Z",
+        "execution_node_run_ids": [
+          "id-5"
+        ],
+        "integration": null,
+        "definitions": null
+      },
+      {
+        "patch_id": "id-13",
+        "plan_id": "id-1",
+        "deep_audit_id": "id-3",
+        "verdict_id": "id-4",
+        "node_identity": "workspace:ap/check",
+        "scope": "correctness",
+        "status": "proven",
+        "reason": null,
+        "comparison_ids": [
+          "id-14"
+        ],
+        "decision": {
+          "scope": "correctness",
+          "comparison_ids": [
+            "id-14"
+          ],
+          "executions": [
+            {
+              "node_run_id": "id-5",
+              "comparison_id": "id-14",
+              "original": {
+                "samples": 1,
+                "completed": 1,
+                "failed": 0,
+                "median_tokens": null,
+                "verdict": null
+              },
+              "patched": {
+                "samples": 1,
+                "completed": 1,
+                "failed": 0,
+                "median_tokens": null,
+                "verdict": {
+                  "verdict": "pass",
+                  "severity": null,
+                  "reason": "right"
+                }
+              }
+            }
+          ],
+          "failed_samples": {
+            "original": 0,
+            "patched": 0
+          },
+          "regression_test": {
+            "passed_on_installed": false,
+            "passed_on_patched": true
+          }
+        },
+        "finding_path": "/workspace/.artalized/runs/id-11/repair-findings/sub-runs/id-13/check.json",
+        "created_at": "2026-04-01T00:00:00Z",
+        "updated_at": "2026-04-01T00:00:00Z",
+        "execution_node_run_ids": [
+          "id-5"
+        ],
+        "integration": {
+          "status": "not_started",
+          "reason": "not integrated because the pipeline of the node names no integration pipeline (watchdog.integration)",
+          "run_status": null,
+          "run_id": null,
+          "commit": null,
+          "merged_at": null
+        },
+        "definitions": null
+      },
+      {
+        "patch_id": "id-17",
+        "plan_id": "id-1",
+        "deep_audit_id": "id-3",
+        "verdict_id": "id-7",
+        "node_identity": "workspace:ap/check",
+        "scope": "intent",
+        "status": "proven",
+        "reason": null,
+        "comparison_ids": [
+          "id-18"
+        ],
+        "decision": {
+          "scope": "intent",
+          "comparison_ids": [
+            "id-18"
+          ],
+          "executions": [
+            {
+              "node_run_id": "id-5",
+              "comparison_id": "id-18",
+              "original": {
+                "samples": 1,
+                "completed": 1,
+                "failed": 0,
+                "median_tokens": null,
+                "verdict": null
+              },
+              "patched": {
+                "samples": 1,
+                "completed": 1,
+                "failed": 0,
+                "median_tokens": null,
+                "verdict": {
+                  "verdict": "pass",
+                  "severity": null,
+                  "reason": "right"
+                }
+              }
+            }
+          ],
+          "failed_samples": {
+            "original": 0,
+            "patched": 0
+          },
+          "regression_test": {
+            "passed_on_installed": false,
+            "passed_on_patched": true
+          }
+        },
+        "finding_path": "/workspace/.artalized/runs/id-11/repair-findings/sub-runs/id-17/check.json",
+        "created_at": "2026-04-01T00:00:00Z",
+        "updated_at": "2026-04-01T00:00:00Z",
+        "execution_node_run_ids": [
+          "id-5"
+        ],
+        "integration": {
+          "status": "not_started",
+          "reason": "not integrated because the pipeline of the node names no integration pipeline (watchdog.integration)",
+          "run_status": null,
+          "run_id": null,
+          "commit": null,
+          "merged_at": null
+        },
+        "definitions": null
+      },
+      {
+        "patch_id": "id-21",
+        "plan_id": "id-1",
+        "deep_audit_id": "id-3",
+        "verdict_id": "id-8",
+        "node_identity": "workspace:ap/report",
+        "scope": "efficiency",
+        "status": "unproven",
+        "reason": "on execution id-9 the median tokens rose from 100 to 120",
+        "comparison_ids": [
+          "id-22"
+        ],
+        "decision": {
+          "scope": "efficiency",
+          "comparison_ids": [
+            "id-22"
+          ],
+          "executions": [
+            {
+              "node_run_id": "id-9",
+              "comparison_id": "id-22",
+              "original": {
+                "samples": 3,
+                "completed": 3,
+                "failed": 0,
+                "median_tokens": 100,
+                "verdict": null
+              },
+              "patched": {
+                "samples": 3,
+                "completed": 3,
+                "failed": 0,
+                "median_tokens": 120,
+                "verdict": null
+              }
+            }
+          ],
+          "failed_samples": {
+            "original": 0,
+            "patched": 0
+          },
+          "regression_test": null
+        },
+        "finding_path": null,
+        "created_at": "2026-04-01T00:00:00Z",
+        "updated_at": "2026-04-01T00:00:00Z",
+        "execution_node_run_ids": [
+          "id-9"
+        ],
+        "integration": null,
+        "definitions": null
+      }
+    ]
+  },
+  "audit_patches_list_merged": {
+    "type": "audit_patches_list",
+    "deep_audit_id": "id-3",
+    "run_id": null,
+    "audit_patches": [
+      {
+        "patch_id": "id-12",
+        "plan_id": "id-1",
+        "deep_audit_id": "id-3",
+        "verdict_id": "id-10",
+        "node_identity": "workspace:ap/check",
+        "scope": "fit",
+        "status": "not_patched",
+        "reason": "a fit finding asks for another node type or topology, which a patched copy of the node cannot give",
+        "comparison_ids": [],
+        "decision": null,
+        "finding_path": null,
+        "created_at": "2026-04-01T00:00:00Z",
+        "updated_at": "2026-04-01T00:00:00Z",
+        "execution_node_run_ids": [
+          "id-5"
+        ],
+        "integration": null,
+        "definitions": null
+      },
+      {
+        "patch_id": "id-13",
+        "plan_id": "id-1",
+        "deep_audit_id": "id-3",
+        "verdict_id": "id-4",
+        "node_identity": "workspace:ap/check",
+        "scope": "correctness",
+        "status": "proven",
+        "reason": null,
+        "comparison_ids": [
+          "id-14"
+        ],
+        "decision": {
+          "scope": "correctness",
+          "comparison_ids": [
+            "id-14"
+          ],
+          "executions": [
+            {
+              "node_run_id": "id-5",
+              "comparison_id": "id-14",
+              "original": {
+                "samples": 1,
+                "completed": 1,
+                "failed": 0,
+                "median_tokens": null,
+                "verdict": null
+              },
+              "patched": {
+                "samples": 1,
+                "completed": 1,
+                "failed": 0,
+                "median_tokens": null,
+                "verdict": {
+                  "verdict": "pass",
+                  "severity": null,
+                  "reason": "right"
+                }
+              }
+            }
+          ],
+          "failed_samples": {
+            "original": 0,
+            "patched": 0
+          },
+          "regression_test": {
+            "passed_on_installed": false,
+            "passed_on_patched": true
+          }
+        },
+        "finding_path": "/workspace/.artalized/runs/id-11/repair-findings/sub-runs/id-13/check.json",
+        "created_at": "2026-04-01T00:00:00Z",
+        "updated_at": "2026-04-01T00:00:00Z",
+        "execution_node_run_ids": [
+          "id-5"
+        ],
+        "integration": {
+          "status": "merged",
+          "reason": null,
+          "run_status": "completed",
+          "run_id": "id-24",
+          "commit": "c0ffeec0ffeec0ffeec0ffeec0ffeec0ffeeabcd",
+          "merged_at": "2026-04-01T00:00:00Z"
+        },
+        "definitions": {
+          "before_hash": "hash-1",
+          "after_hash": "hash-3",
+          "before": {
+            "execution_count": 1,
+            "status_counts": {
+              "completed": 1,
+              "failed": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "other": 0
+            },
+            "failure_rate": 0.0,
+            "duration_seconds": {
+              "p50": 4.0,
+              "p95": 4.0,
+              "max": 4.0,
+              "sample_count": 1
+            },
+            "tokens": {
+              "input": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "output": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "cache_creation": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "cache_read": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "thinking": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "total": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              }
+            },
+            "cost": {
+              "total": null,
+              "mean": null,
+              "reported_count": 0
+            },
+            "retry_rate": 0.0,
+            "watchdog_recovery_rate": 0.0,
+            "watchdog_recoveries": 0
+          },
+          "after": {
+            "execution_count": 1,
+            "status_counts": {
+              "completed": 1,
+              "failed": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "other": 0
+            },
+            "failure_rate": 0.0,
+            "duration_seconds": {
+              "p50": 2.0,
+              "p95": 2.0,
+              "max": 2.0,
+              "sample_count": 1
+            },
+            "tokens": {
+              "input": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "output": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "cache_creation": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "cache_read": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "thinking": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "total": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              }
+            },
+            "cost": {
+              "total": null,
+              "mean": null,
+              "reported_count": 0
+            },
+            "retry_rate": 0.0,
+            "watchdog_recovery_rate": 0.0,
+            "watchdog_recoveries": 0
+          },
+          "delta": {
+            "failure_rate": {
+              "absolute": 0.0,
+              "relative": null
+            },
+            "duration_seconds.p50": {
+              "absolute": -2.0,
+              "relative": -0.5
+            },
+            "duration_seconds.p95": {
+              "absolute": -2.0,
+              "relative": -0.5
+            },
+            "duration_seconds.max": {
+              "absolute": -2.0,
+              "relative": -0.5
+            },
+            "tokens.input.mean": {
+              "absolute": null,
+              "relative": null
+            },
+            "tokens.output.mean": {
+              "absolute": null,
+              "relative": null
+            },
+            "tokens.cache_creation.mean": {
+              "absolute": null,
+              "relative": null
+            },
+            "tokens.cache_read.mean": {
+              "absolute": null,
+              "relative": null
+            },
+            "tokens.thinking.mean": {
+              "absolute": null,
+              "relative": null
+            },
+            "tokens.total.mean": {
+              "absolute": null,
+              "relative": null
+            },
+            "cost.mean": {
+              "absolute": null,
+              "relative": null
+            },
+            "retry_rate": {
+              "absolute": 0.0,
+              "relative": null
+            },
+            "watchdog_recovery_rate": {
+              "absolute": 0.0,
+              "relative": null
+            }
+          },
+          "reason": null
+        }
+      },
+      {
+        "patch_id": "id-17",
+        "plan_id": "id-1",
+        "deep_audit_id": "id-3",
+        "verdict_id": "id-7",
+        "node_identity": "workspace:ap/check",
+        "scope": "intent",
+        "status": "proven",
+        "reason": null,
+        "comparison_ids": [
+          "id-18"
+        ],
+        "decision": {
+          "scope": "intent",
+          "comparison_ids": [
+            "id-18"
+          ],
+          "executions": [
+            {
+              "node_run_id": "id-5",
+              "comparison_id": "id-18",
+              "original": {
+                "samples": 1,
+                "completed": 1,
+                "failed": 0,
+                "median_tokens": null,
+                "verdict": null
+              },
+              "patched": {
+                "samples": 1,
+                "completed": 1,
+                "failed": 0,
+                "median_tokens": null,
+                "verdict": {
+                  "verdict": "pass",
+                  "severity": null,
+                  "reason": "right"
+                }
+              }
+            }
+          ],
+          "failed_samples": {
+            "original": 0,
+            "patched": 0
+          },
+          "regression_test": {
+            "passed_on_installed": false,
+            "passed_on_patched": true
+          }
+        },
+        "finding_path": "/workspace/.artalized/runs/id-11/repair-findings/sub-runs/id-17/check.json",
+        "created_at": "2026-04-01T00:00:00Z",
+        "updated_at": "2026-04-01T00:00:00Z",
+        "execution_node_run_ids": [
+          "id-5"
+        ],
+        "integration": {
+          "status": "merged",
+          "reason": null,
+          "run_status": "completed",
+          "run_id": "id-25",
+          "commit": "c0ffeec0ffeec0ffeec0ffeec0ffeec0ffeeabcd",
+          "merged_at": "2026-04-01T00:00:00Z"
+        },
+        "definitions": {
+          "before_hash": "hash-1",
+          "after_hash": "hash-3",
+          "before": {
+            "execution_count": 1,
+            "status_counts": {
+              "completed": 1,
+              "failed": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "other": 0
+            },
+            "failure_rate": 0.0,
+            "duration_seconds": {
+              "p50": 4.0,
+              "p95": 4.0,
+              "max": 4.0,
+              "sample_count": 1
+            },
+            "tokens": {
+              "input": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "output": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "cache_creation": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "cache_read": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "thinking": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "total": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              }
+            },
+            "cost": {
+              "total": null,
+              "mean": null,
+              "reported_count": 0
+            },
+            "retry_rate": 0.0,
+            "watchdog_recovery_rate": 0.0,
+            "watchdog_recoveries": 0
+          },
+          "after": {
+            "execution_count": 1,
+            "status_counts": {
+              "completed": 1,
+              "failed": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "other": 0
+            },
+            "failure_rate": 0.0,
+            "duration_seconds": {
+              "p50": 2.0,
+              "p95": 2.0,
+              "max": 2.0,
+              "sample_count": 1
+            },
+            "tokens": {
+              "input": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "output": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "cache_creation": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "cache_read": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "thinking": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              },
+              "total": {
+                "total": 0,
+                "mean": null,
+                "reported_count": 0
+              }
+            },
+            "cost": {
+              "total": null,
+              "mean": null,
+              "reported_count": 0
+            },
+            "retry_rate": 0.0,
+            "watchdog_recovery_rate": 0.0,
+            "watchdog_recoveries": 0
+          },
+          "delta": {
+            "failure_rate": {
+              "absolute": 0.0,
+              "relative": null
+            },
+            "duration_seconds.p50": {
+              "absolute": -2.0,
+              "relative": -0.5
+            },
+            "duration_seconds.p95": {
+              "absolute": -2.0,
+              "relative": -0.5
+            },
+            "duration_seconds.max": {
+              "absolute": -2.0,
+              "relative": -0.5
+            },
+            "tokens.input.mean": {
+              "absolute": null,
+              "relative": null
+            },
+            "tokens.output.mean": {
+              "absolute": null,
+              "relative": null
+            },
+            "tokens.cache_creation.mean": {
+              "absolute": null,
+              "relative": null
+            },
+            "tokens.cache_read.mean": {
+              "absolute": null,
+              "relative": null
+            },
+            "tokens.thinking.mean": {
+              "absolute": null,
+              "relative": null
+            },
+            "tokens.total.mean": {
+              "absolute": null,
+              "relative": null
+            },
+            "cost.mean": {
+              "absolute": null,
+              "relative": null
+            },
+            "retry_rate": {
+              "absolute": 0.0,
+              "relative": null
+            },
+            "watchdog_recovery_rate": {
+              "absolute": 0.0,
+              "relative": null
+            }
+          },
+          "reason": null
+        }
+      },
+      {
+        "patch_id": "id-21",
+        "plan_id": "id-1",
+        "deep_audit_id": "id-3",
+        "verdict_id": "id-8",
+        "node_identity": "workspace:ap/report",
+        "scope": "efficiency",
+        "status": "unproven",
+        "reason": "on execution id-9 the median tokens rose from 100 to 120",
+        "comparison_ids": [
+          "id-22"
+        ],
+        "decision": {
+          "scope": "efficiency",
+          "comparison_ids": [
+            "id-22"
+          ],
+          "executions": [
+            {
+              "node_run_id": "id-9",
+              "comparison_id": "id-22",
+              "original": {
+                "samples": 3,
+                "completed": 3,
+                "failed": 0,
+                "median_tokens": 100,
+                "verdict": null
+              },
+              "patched": {
+                "samples": 3,
+                "completed": 3,
+                "failed": 0,
+                "median_tokens": 120,
+                "verdict": null
+              }
+            }
+          ],
+          "failed_samples": {
+            "original": 0,
+            "patched": 0
+          },
+          "regression_test": null
+        },
+        "finding_path": null,
+        "created_at": "2026-04-01T00:00:00Z",
+        "updated_at": "2026-04-01T00:00:00Z",
+        "execution_node_run_ids": [
+          "id-9"
+        ],
+        "integration": null,
+        "definitions": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,987 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Artalized Pipeline Configuration",
+  "description": "DAG pipeline schema (REQ-PIPELINE-005). Nodes are declared as a map keyed by node id; edges are expressed by each node's 'input' referencing an upstream node output as '<node>.<output>', a named literal, or being absent for entry nodes.",
+  "type": "object",
+  "required": ["pipeline"],
+  "additionalProperties": false,
+  "properties": {
+    "pipeline": {
+      "type": "object",
+      "required": ["id", "nodes"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique pipeline identifier"
+        },
+        "pack": {
+          "type": "string",
+          "description": "Namespaced provenance of the pipeline (<namespace>/<pack>, e.g. 'artalized/reference'). Surfaced by the server's list_pipelines and rendered as the UI pack badge. Absent for user-created pipelines."
+        },
+        "provenance": {
+          "type": "object",
+          "description": "Generator provenance of a generated pipeline (REQ-EXTENSION-047). Names the generator, its source references and the backport handler pipeline that carries an approved improvement of the generated YAML back to those sources. Distinct from the UI-badge 'pack' field. The handler must declare inputs 'diff' and 'findings_entry' and outputs 'source_changes', 'overlay' and 'status' or the pipeline refuses to start.",
+          "required": ["generator", "sources", "backport_handler"],
+          "additionalProperties": false,
+          "properties": {
+            "generator": { "type": "string", "minLength": 1, "description": "Tool that produced this pipeline." },
+            "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "Source references the pipeline was generated from." },
+            "backport_handler": { "type": "string", "minLength": 1, "description": "Id (optionally '<pack>:<id>') of the pipeline honouring the backport contract." },
+            "regenerate": { "type": "string", "minLength": 1, "description": "Optional command, run in the workspace root, whose stdout is the regenerated pipeline YAML." },
+            "manifest": { "type": "string", "minLength": 1, "description": "Workspace-relative path of the deployed fragment manifest the pipeline was projected from (REQ-EXTENSION-054). Declared together with 'build_identity'." },
+            "build_identity": { "type": "string", "minLength": 1, "description": "Build identity of that manifest at projection time (REQ-EXTENSION-054). The pipeline refuses to start when the deployed manifest's identity differs." },
+            "config": { "type": "object", "additionalProperties": { "type": "string" }, "description": "The settings the generator resolved at build time, as dotted key to the string value it had when the pipeline was generated (REQ-EXTENSION-122). Lets 'regenerate --check' name a setting whose value has since changed." }
+          }
+        },
+        "binding_profile": {
+          "type": "string",
+          "description": "Static default binding profile selected at startup when the trigger does not override it (REQ-PIPELINE-039). The binding file at .artalized/bindings/<pipeline>.<profile>.binding.yaml maps each agent/agent_router node's contract to an implementation and owns the ai_tool selection."
+        },
+        "agent_environment": {
+          "type": "string",
+          "enum": ["ambient", "isolated"],
+          "default": "isolated",
+          "description": "What this pipeline's AI-tool invocations may load beyond what the pipeline declares (REQ-PIPELINE-083, default flipped by REQ-PIPELINE-117). 'isolated' (the default when the field is absent): nothing ambient loads, so a node's context is the engine's own tools plus the node bundles, pipeline context and inputs this pipeline declares. 'ambient': the AI tool's own discovery applies -- workspace and user instruction files, settings, plugins and MCP servers load; it requires 'agent_environment_reason'. Isolation is supported for ai_tool 'claude' only."
+        },
+        "agent_environment_reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why a node of this pipeline needs the ambient environment (REQ-PIPELINE-117), for example a project subagent or a '/skill' slash command that isolation removes. Required when 'agent_environment' is 'ambient'; refused when the environment is isolated or undeclared."
+        },
+        "mcp_servers": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "MCP servers every AI-invoking node of an 'agent_environment: isolated' pipeline loads back in (REQ-PIPELINE-085), by name, resolved from the workspace's '.mcp.json' and then the user's '~/.claude.json'. Each is added beside the engine's own server and pre-allowed. A node's own 'mcp_servers' replaces this list; an empty list loads none. A name configured nowhere, or the engine's own 'artalized', is refused at startup. Refused on an ambient pipeline and for any AI tool other than 'claude'."
+        },
+        "instruction_files": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "Workspace instruction files every AI-invoking node of an 'agent_environment: isolated' pipeline loads into its system prompt on every invocation (REQ-PIPELINE-085): workspace-relative paths or globs ('**' allowed), loaded sorted and de-duplicated. A node's own 'instruction_files' replaces this list; an empty list loads none. An entry matching no file, an absolute entry, a '..' segment, or a match resolving outside the workspace is refused at startup. Refused on an ambient pipeline and for any AI tool other than 'claude'."
+        },
+        "context_sources": {
+          "type": "array",
+          "items": { "enum": ["project_memory", "local_memory", "rules"] },
+          "uniqueItems": true,
+          "description": "Named project-context presets every AI-invoking node of an 'agent_environment: isolated' pipeline loads into its system prompt (REQ-PIPELINE-124): 'project_memory' (CLAUDE.md, .claude/CLAUDE.md), 'local_memory' (CLAUDE.local.md) and 'rules' (.claude/rules/**/*.md). Unlike 'instruction_files' a preset that matches no file is skipped, not refused; nothing outside the workspace is read. A node's own 'context_sources' replaces this list; an empty list loads none. An unknown preset is refused at startup. Refused on an ambient pipeline and for any AI tool other than 'claude'."
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Pipeline-level default model tier (REQ-PIPELINE-095), a key of llm_model_mapping.json, applied to every AI-invoking node that declares no 'model' of its own. A shared or fork node without its own 'model' inherits its base session's model instead."
+        },
+        "cache_ttl": {
+          "type": "string",
+          "enum": ["5m", "1h"],
+          "description": "Pipeline-level default prompt-cache TTL (REQ-PIPELINE-088) applied to every AI-invoking node (agent, agent_router) that does not declare its own 'cache_ttl'. Injected into the spawned claude subprocess's environment: 'context: fork' nodes get CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL, every other context mode gets CLAUDE_CODE_PROMPT_CACHE_TTL. Absent (the default) means no TTL variable is injected and the ambient auth-mode default applies unchanged."
+        },
+        "next_node_index": {
+          "type": "integer",
+          "description": "Global counter: the next node added to this pipeline gets index next_node_index + 1 for its default name."
+        },
+        "confidence_threshold": {
+          "type": "string"
+        },
+        "auto_start": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, the server activates the pipeline immediately after registration and re-activates it on server restart. When false or absent, the pipeline remains idle until explicitly triggered."
+        },
+        "user_invocable": {
+          "type": "boolean",
+          "default": true,
+          "description": "When true (or absent), the pipeline appears in the UI launcher and can be triggered manually (REQ-PIPELINE-016). When false, the pipeline is hidden from the launcher and only runs via watchdog/schedule triggers or programmatic dispatch."
+        },
+        "worktree_lock": {
+          "type": "boolean",
+          "default": true,
+          "description": "When false, the server takes no worktree occupancy lock for this pipeline's runs and does not refuse its trigger while another run holds the worktree (REQ-CLI-035). Declare it only for a pipeline that observes the worktree without changing it, such as the pipeline supervisor, so a run it launches from the same worktree is not refused with worktree_locked. When true or absent, a run started from a git worktree locks it."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "One-line purpose of the pipeline (REQ-CLI-032), at most 160 characters and no line break. The generated assistant skill lists it beside the pipeline. Optional for a user-owned pipeline; a launchable pipeline a pack ships must declare it."
+        },
+        "keywords": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {"type": "string", "maxLength": 40},
+          "description": "Trigger keywords (REQ-CLI-032), at most 8 of at most 40 characters each, that the generated assistant skill uses to tell an assistant when to reach for this pipeline. Optional for a user-owned pipeline; a launchable pipeline a pack ships must declare them."
+        },
+        "variables": {
+          "type": "object",
+          "description": "Run-immutable constants exposed to every node in the pipeline (REQ-PIPELINE-028 AC-001). Keys are non-empty strings; values are scalar (string, number, or boolean) — nested objects and lists are rejected.",
+          "additionalProperties": { "type": ["string", "number", "boolean"] }
+        },
+        "groups": {
+          "type": "object",
+          "description": "Parents of the display groups the nodes name in 'group'. Maps a group name to '{parent: <name>}'; an empty or null entry is a group without a parent. A group needs no entry unless it has a parent, and a parent needs no entry of its own. Names are trimmed. A parent cycle is refused at startup. Groups change how a client draws the run, never how it runs.",
+          "propertyNames": { "minLength": 1 },
+          "additionalProperties": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "properties": {
+              "parent": { "type": "string", "minLength": 1, "description": "Name of the group this group is nested in." }
+            }
+          }
+        },
+        "inputs": {
+          "type": "object",
+          "description": "External pipeline inputs the caller supplies at trigger time (REQ-PIPELINE-035). Map of input_id -> descriptor; node params reference them via ${pipeline.<input_id>}. The engine's _parse_pipeline_inputs enforces the full conditional semantics (hitl_node required when source is 'hitl'; choices required when type is 'choice').",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["type", "label", "source"],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["text", "choice", "number", "boolean", "branch", "session"],
+                "description": "Input value type (PipelineInputType). 'session' (REQ-PIPELINE-079) declares this pipeline as a callee that receives a base session id handed down from a calling pipeline's 'pipeline' node; it must pair with 'source: caller' and never carries 'choices' or 'default'."
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Human-readable label shown in the launcher form."
+              },
+              "source": {
+                "type": "string",
+                "enum": ["external", "hitl", "caller"],
+                "description": "Where the value comes from (PipelineInputSource): 'external' is supplied at trigger time; 'hitl' is linked to an interactive HITL node; 'caller' (REQ-PIPELINE-079) is handed down by the calling pipeline's 'base_session' and is only valid paired with 'type: session'."
+              },
+              "hitl_node": {
+                "type": "string",
+                "description": "Id of the HITL node this input is linked to. Required when source is 'hitl'; rejected otherwise (enforced by the engine)."
+              },
+              "choices": {
+                "type": "array",
+                "items": { "type": "string" },
+                "minItems": 1,
+                "description": "Allowed values. Required when type is 'choice'; rejected otherwise (enforced by the engine)."
+              },
+              "default": {
+                "type": ["string", "number", "boolean"],
+                "description": "Optional default value used when the input is omitted at trigger time."
+              }
+            },
+            "allOf": [
+              {
+                "if": { "properties": { "type": { "const": "choice" } }, "required": ["type"] },
+                "then": { "required": ["choices"] }
+              },
+              {
+                "if": { "properties": { "source": { "const": "hitl" } }, "required": ["source"] },
+                "then": { "required": ["hitl_node"] }
+              },
+              {
+                "if": { "properties": { "type": { "const": "session" } }, "required": ["type"] },
+                "then": {
+                  "properties": { "source": { "const": "caller" } },
+                  "not": { "anyOf": [{ "required": ["choices"] }, { "required": ["default"] }] }
+                }
+              },
+              {
+                "if": { "properties": { "source": { "const": "caller" } }, "required": ["source"] },
+                "then": { "properties": { "type": { "const": "session" } } }
+              }
+            ]
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "description": "Values this pipeline returns to its caller when it is invoked as a subpipeline (REQ-PIPELINE-030). Map of output_name -> declaration. Each value binds a '${...}' expression resolved in THIS pipeline's own run scope; the parent reads it as '${nodes.<invocation_id>.<output_name>}'. An empty or absent block means the pipeline returns nothing (fire-and-forget composition is valid).",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "description": "Shorthand: the binding expression alone; the declared type is 'string'.",
+                "type": "string",
+                "pattern": "^\\$\\{(nodes\\.[^.}]+\\.[^}]+|pipeline\\.[^.}]+)\\}$"
+              },
+              {
+                "description": "Longhand: an explicit declared type plus the binding expression.",
+                "type": "object",
+                "required": ["type", "value"],
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "pattern": "^(string|number|boolean|object|list|list\\[(string|number|boolean|object|list)\\])$",
+                    "description": "Declared type of the returned value. The parametrised 'list[<inner_type>]' form is used when the entry binds a fan-out aggregated output, which crosses the boundary unchanged."
+                  },
+                  "value": {
+                    "type": "string",
+                    "pattern": "^\\$\\{(nodes\\.[^.}]+\\.[^}]+|pipeline\\.[^.}]+)\\}$",
+                    "description": "Binding expression resolved in this pipeline's own run scope."
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "context": {
+          "type": "object",
+          "description": "Declares which InvocationContext fields (REQ-UI-063) are relevant to this pipeline's launch dialog. Map of field_name -> 'relevant'. A node body references a declared field via '${pipeline.<field_name>}', seeded at run time from the run's persisted invocation context (a terminal caller's ambient facts, or a launcher-supplied form value — both resolve through the same server-side path), falling back to an empty string when none was recorded.",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^(cwd|branch|worktree|repo_root)$": {
+              "type": "string",
+              "enum": ["relevant"],
+              "description": "The field's declared mode. Only 'relevant' is supported today."
+            }
+          }
+        },
+        "schedule": {
+          "type": "object",
+          "properties": {
+            "cron": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "state_probe": {
+          "type": "object",
+          "description": "State probe (REQ-PIPELINE-136): an optional run-level block -- beside 'schedule:' and 'watchdog:', not a positional DAG node -- naming a script (never an agent) that reports where the work of a run's inputs stands: which nodes are done (with the outputs that reconstruct them and evidence), not done or undecided, and which artifacts contradict each other. The engine runs it in the sandbox with no agent call and derives the entry plan from its result. Exactly one of 'script' and 'command' is required, each with the meaning it has on a 'script' node; a 'timeout' key is not accepted (the probe takes the default wall-clock limit of a script node). engine._validate_state_probe_config is the authority.",
+          "oneOf": [
+            { "required": ["script"] },
+            { "required": ["command"] }
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "script": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The probe, resolved as a 'script:' value of a script node is (inline body, pack address or file reference). Exactly one of 'script' and 'command' is required."
+            },
+            "command": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The probe as a command, resolved as a 'command:' value of a script node is. Exactly one of 'script' and 'command' is required."
+            },
+            "capabilities": {
+              "$ref": "#/definitions/node/properties/capabilities",
+              "description": "Capabilities the probe asks for, with the meaning they have on a script node."
+            }
+          }
+        },
+        "watchdog": {
+          "type": "object",
+          "description": "Agent Watchdog (REQ-PIPELINE-060/063, REQ-EXTENSION-084): an optional run-level block -- analogous to 'schedule:', not a positional DAG node -- binding a recovery skill or a repair pipeline, invoked when a node reaches a terminal failed state from an unhandled runtime failure, after its own retry budget is exhausted. Exactly one of 'skill' and 'pipeline' is required. Bounds here mirror engine._validate_watchdog_config, which is the authority.",
+          "oneOf": [
+            { "required": ["skill"] },
+            { "required": ["pipeline"] }
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "skill": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Names the bound recovery skill. Exactly one of 'skill' and 'pipeline' is required."
+            },
+            "pipeline": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Names the bound repair pipeline as '<pack>:<id>'. The engine starts it as a nested run with the failed node's evidence as typed inputs; it recovers a node only through the engine's patched re-run. Exactly one of 'skill' and 'pipeline' is required."
+            },
+            "integration": {
+              "type": "string",
+              "minLength": 1,
+              "description": "REQ-PIPELINE-123. Names the pipeline the server starts, as a run of its own, for each repair finding a 'pipeline' binding proved, as '<pack>:<id>'. Valid only beside 'pipeline'; the named pipeline must declare a 'finding_path' input and require no other input. The server starts it only when its watchdog_integration setting is on."
+            },
+            "enabled": {
+              "type": "boolean",
+              "default": true,
+              "description": "When false the block is declared but never invoked."
+            },
+            "max_attempts": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "description": "Maximum recovery attempts per node. Must be a positive integer."
+            },
+            "max_budget": {
+              "type": ["integer", "null"],
+              "minimum": 1,
+              "description": "Optional token budget cap for recovery. A positive integer, or null for no cap."
+            }
+          }
+        },
+        "nodes": {
+          "type": "object",
+          "description": "Map of node id -> node definition",
+          "additionalProperties": { "$ref": "#/definitions/node" }
+        },
+        "layout": {
+          "type": "object",
+          "description": "Optional canvas layout block persisted by the UI editor. Keyed by node UUID; each value carries 'x' and 'y' coordinates for pinned node positions. Absent when no nodes have been manually repositioned. Round-tripped verbatim; ignored by the pipeline engine.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "node": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "description": "Immutable node identifier. Matches the YAML map key; used for all edge references and server-side operations. Auto-generated (UUID v4) for new nodes; preserved as the original map key for migrated pipelines."
+        },
+        "name": {
+          "type": "string",
+          "description": "User-friendly display label shown on the DAG canvas and property panel. Omitted when equal to uuid (omit-if-default)."
+        },
+        "label": {
+          "type": "string",
+          "description": "Optional secondary display label."
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name of the display group this node belongs to, so a client can draw the group as one collapsible node. Valid on every node type; free text, trimmed. Nest groups with the pipeline-level 'groups' block. Changes how the run is drawn, never how it runs."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["script", "agent", "agent_router", "watch", "start", "pipeline", "fan-out", "merge", "review"]
+        },
+        "produces": {
+          "type": "object",
+          "description": "Declares this node's output contract (REQ-PIPELINE-051): whether it hands a payload downstream via '${nodes.<id>.output}' ('in_band', default true), whether it only mutates the workspace on disk ('out_of_band', a declared path list), or both. Omitted entirely on every node that predates this field, which keeps the implicit pre-existing contract (in-band, no declared side-effect paths). A node must declare at least one of the two.",
+          "properties": {
+            "in_band": {
+              "type": "boolean",
+              "default": true,
+              "description": "Whether this node produces an in-band output payload consumable downstream via '${nodes.<id>.output}'."
+            },
+            "out_of_band": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "description": "Declared workspace paths this node creates or modifies as a side-effect, shown to a downstream 'review' node's decision surface."
+            },
+            "decision_form": {
+              "type": "object",
+              "description": "Declares that this node's in-band typed output is a list of decision rows a downstream 'review' node shows as a form and the reviewer answers row by row (REQ-PIPELINE-129). 'rows' names the typed output key (declared as type 'list') holding the rows; 'label' and 'context' name the row keys holding each row's display text; 'choice' names the row key holding the selected choice and the closed set it is drawn from (the row's value is the preselected one); 'text_fields' names row keys the reviewer may edit as text. Requires a typed output schema declaring 'rows' and 'in_band: true'.",
+              "properties": {
+                "rows": { "type": "string", "minLength": 1 },
+                "label": { "type": "string", "minLength": 1 },
+                "context": { "type": "string", "minLength": 1 },
+                "choice": {
+                  "type": "object",
+                  "properties": {
+                    "key": { "type": "string", "minLength": 1 },
+                    "choices": {
+                      "type": "array",
+                      "items": { "type": "string", "minLength": 1 },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": ["key", "choices"],
+                  "additionalProperties": false
+                },
+                "text_fields": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 },
+                  "uniqueItems": true
+                }
+              },
+              "required": ["rows", "label", "context", "choice"],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "interactive": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, the node can pause execution to ask the human one or more questions (REQ-PIPELINE-027). Valid only on 'script' and 'agent' nodes. Interactive scripts receive a dialog directory via ARTALIZED_DIALOG_DIR; interactive agents receive the built-in human_input tool via the MCP server."
+        },
+        "interpolate_inputs": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, this agent node's resolved 'input:' values are embedded directly into the prompt at build time instead of the read_input MCP round trip (REQ-PIPELINE-065). Opt-in and per node -- both modes coexist on the same pipeline with no code change between runs. Valid only on 'agent' nodes."
+        },
+        "single_shot": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, this agent or agent_router node declares that it only turns a short input into a short output (or picks one branch key), so the binding may serve it without a Claude Code session (REQ-FEATURE-004). Under the claude binding with a Messages API key configured it calls the Messages API directly; otherwise it falls back to a Claude Code session. Valid only on 'agent' and 'agent_router' nodes, and refused alongside 'tools', 'mcp_servers', 'interactive: true' or a 'context' other than 'fresh'."
+        },
+        "output_delivery": {
+          "type": "string",
+          "enum": ["write_output", "final_message"],
+          "default": "write_output",
+          "description": "How this agent node returns its declared outputs (REQ-PIPELINE-116). 'write_output' (default) records each key through the write_output MCP tool. 'final_message' takes them from one fenced json block ending the node's final message, validated exactly like write_output, and gives the node no write_output directive. Opt-in and per node -- both modes coexist on the same pipeline. Valid only on 'agent' nodes that declare output keys."
+        },
+        "result": {
+          "type": "boolean",
+          "default": false,
+          "description": "Declares this node's output as the pipeline's run result. The run result is the output of the result-marked node run(s) actually traversed; marking one node per terminal path is the expected shape. A pipeline declaring none falls back to the traversed sink node runs in completion order."
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Concise progress line emitted on the node's output chunk channel (stream 'headline') when the node starts. Variable interpolation is resolved as for 'input' values. Clients render it as the node's live progress; nodes may also append further headlines at runtime via the ARTALIZED_HEADLINE_FILE path."
+        },
+        "contract": {
+          "type": "string",
+          "description": "Contract name declared on agent/agent_router nodes (REQ-PIPELINE-039). The active binding file maps each contract to a concrete <pack>:<agent> implementation; pipelines never reference agents directly.",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*(:[A-Za-z_][A-Za-z0-9_.-]*)?$"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Inline instruction string for 'agent' nodes (REQ-PIPELINE-036). An agent node requires 'contract', 'prompt' or 'prompt_file'; when a contract is present the prompt is passed as additional instructions alongside the contract's workflow invocation. The engine's _parse_node enforces the conditional semantics (neither-set and empty-prompt are rejected)."
+        },
+        "prompt_file": {
+          "type": "string",
+          "minLength": 1,
+          "description": "File-sourced alternative to 'prompt' on 'agent' nodes (REQ-PIPELINE-074): a pack address ('<pack>:<relative/path>') or workspace-relative path of a file whose contents are the instruction text. Mutually exclusive with 'prompt'; combines with 'contract' exactly as 'prompt' does. An address that resolves to no file is refused at startup; the file is read when the node executes and its contents are used verbatim."
+        },
+        "script": {
+          "type": "string",
+          "description": "Shell command or path to a script. Required for 'script' nodes."
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Names a command directly for a 'script' node instead of a script body (REQ-EXTENSION-027). The engine exports the node's resolved inputs into the child environment, runs the command, and reads its declared outputs back. A 'script' node declares exactly one of 'script:' or 'command:'; engine.py refuses at startup otherwise (Fail Fast at Startup)."
+        },
+        "invoke": {
+          "type": "object",
+          "description": "REQ-PIPELINE-034 AC-002: optional CLI-args invocation template, 'script' nodes only. Rendered against the resolved 'input' map and appended after the script path.",
+          "required": ["args"],
+          "additionalProperties": false,
+          "properties": {
+            "args": {
+              "type": "array",
+              "minItems": 1,
+              "description": "Ordered CLI argument templates. A literal string is passed through unchanged; '{name}' interpolates the named resolved input's scalar value (substring interpolation supported); a template that is exactly '{name[*]}' expands the named input -- decoded as a JSON list -- into repeated argument pairs, repeating the immediately preceding literal-flag template once per element.",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "model": { "type": "string" },
+        "context": {
+          "type": "string",
+          "enum": ["fresh", "shared", "fork"],
+          "description": "Session mode of a node that invokes an AI tool. 'fresh' starts a new session; 'shared' continues the base session named by 'base_session', extending it; 'fork' (REQ-PIPELINE-083) starts from a copy of that base session and leaves it unchanged, so any number of nodes -- concurrent fan-out branches included -- can build on one prepared base. 'fork' is valid only on agent and agent_router nodes."
+        },
+        "model_reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why this shared or fork node deliberately runs on a different model than its base session (REQ-PIPELINE-095). Silences the startup cross-model warning."
+        },
+        "cache_ttl": {
+          "type": "string",
+          "enum": ["5m", "1h"],
+          "description": "Explicit prompt-cache TTL for this node's spawned claude subprocess (REQ-PIPELINE-088), overriding the pipeline-level 'cache_ttl' default. 'context: fork' sets CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL; every other context mode sets CLAUDE_CODE_PROMPT_CACHE_TTL. Valid only on nodes that invoke an AI tool (agent, agent_router)."
+        },
+        "side_effects": {
+          "type": "string",
+          "enum": ["none", "workspace", "external"],
+          "description": "What replaying this node's recorded execution may touch (REQ-PIPELINE-108). 'none' replays in place against a scratch copy; 'workspace' replays in a throwaway git worktree at the recorded commit; 'external' never replays live and uses recorded responses or the mock profile. A missing value means 'external'. Refused on structural nodes (start, watch, merge, fan-out, pipeline)."
+        },
+        "tools": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Built-in tools this node's AI tool may use (REQ-PIPELINE-083), passed as its only available tools and pre-allowed, so the node's permissions come from this declaration rather than workspace settings. The engine's own mcp__artalized__* tools are always available. Omit for the tool's full default set. Valid only on agent and agent_router nodes, for ai_tool 'claude'."
+        },
+        "mcp_servers": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "MCP servers this node loads back in under 'agent_environment: isolated' (REQ-PIPELINE-085), replacing the pipeline-level 'mcp_servers'; an empty list loads none. Same resolution and startup refusals as the pipeline-level field. Valid only on agent and agent_router nodes."
+        },
+        "instruction_files": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "Workspace instruction files this node loads under 'agent_environment: isolated' (REQ-PIPELINE-085), replacing the pipeline-level 'instruction_files'; an empty list loads none. Same resolution and startup refusals as the pipeline-level field. Valid only on agent and agent_router nodes."
+        },
+        "context_sources": {
+          "type": "array",
+          "items": { "enum": ["project_memory", "local_memory", "rules"] },
+          "uniqueItems": true,
+          "description": "Named project-context presets this node loads under 'agent_environment: isolated' (REQ-PIPELINE-124), replacing the pipeline-level 'context_sources'; an empty list loads none. Same presets, lenient skip and managed-block exclusion as the pipeline-level field. Valid only on agent and agent_router nodes."
+        },
+        "base_session": {
+          "type": "string",
+          "description": "Which prior agent session this node continues. On a 'context: shared' node (REQ-PIPELINE-078): either the literal 'predecessor' (the omitted-field default, continuing the first upstream node, in input declaration order, that records a session; a shared node with no such upstream is refused at startup), an upstream node id (continuing that specific agent node's session), or 'inputs.<name>' naming a 'type: session' pipeline input handed down by the caller (REQ-PIPELINE-079). On a 'pipeline' node (REQ-PIPELINE-079): the id of a node in the *calling* pipeline whose session is handed to this sub-run as its 'type: session' input. On a 'context: fork' node (REQ-PIPELINE-083): the node whose recorded session is copied, in the same forms; a fork inside a fan-out branch must name it, since its first upstream is the fan-out node. Valid only alongside 'context: shared' or 'context: fork', or on a 'pipeline' node."
+        },
+        "additional_context": { "type": "string" },
+        "when": {
+          "type": "string",
+          "description": "Optional gate expression (REQ-PIPELINE-021). Evaluated once at pipeline startup against a merged config mapping: this pipeline's own declared config settings (REQ-PIPELINE-055, <pipeline>.config.json) shadow the project's .artalized/config.json — a key declared by both resolves from the pipeline's own value. Syntax: 'config.<key>' (truthy) or 'config.<key> <op> <literal>' where <op> is one of ==, !=, >, <, >=, <= and <literal> is a number, a boolean (true/false), or a quoted string. No combinators (&&, ||) in v1. A falsy gate marks the node — and every transitive downstream descendant — as 'skipped'.",
+          "pattern": "^config\\.[A-Za-z_][A-Za-z0-9_]*\\s*((==|!=|>=|<=|>|<)\\s*.+)?$"
+        },
+        "when_false": {
+          "type": "string",
+          "enum": ["prune", "continue"],
+          "description": "Optional sibling of 'when' (REQ-PIPELINE-086) controlling what a falsy gate does to this node's downstream consumers. Omitted or 'prune' keeps the default: the node and every transitive downstream descendant are marked 'skipped'. 'continue' skips only this node, resolves its declared outputs to type-appropriate empty values, and lets its consumers run as though it had completed. Valid only alongside a declared 'when:' gate on the same node -- the engine refuses it otherwise at startup; this schema draft (json-schema draft-07) has no dependentRequired to express that here."
+        },
+        "input": {
+          "description": "Upstream input reference. Two valid shapes (REQ-PIPELINE-028 / REQ-UI-023 AC-006): (1) legacy bare-string upstream ref '<id>.<channel>' (pre-REQ-PIPELINE-028 pipelines and entry-only references); (2) param-keyed input_map whose values are runtime expressions the engine resolves: '${nodes.<id>.<channel>}' (upstream node output — REQ-PIPELINE-028), '${pipeline.<input_id>}' (a declared pipeline input or variable — REQ-PIPELINE-035), or '${item.<key>}' (a fan-out item value — REQ-PIPELINE-012), '${config.<key>}' (a resolved config setting — REQ-EXTENSION-034; the engine's _VALID_SCOPES is the authority on the namespace set), OR the object form '{from, when}' (REQ-EXTENSION-026) declaring a deterministic edge condition: 'from' is the plain expression form above, 'when' is a 'nodes.<id>.<key>' gate expression evaluated at edge-traversal time against the named upstream node's own typed output -- a false condition suppresses this consumer with branch-suppression semantics (never_ran, skipped node_run), not the when:-gate hard-error semantics. Omit the key entirely for entry nodes; null and empty values are rejected. A value that is not a bare expression is a literal (string, number or boolean); a string may embed ${...} expressions, each resolved in place, and every embedded expression must name one of those scopes.",
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_][A-Za-z0-9_-]*(\\.[A-Za-z0-9_][A-Za-z0-9_-]*)?$"
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(?:[^$]|\\$(?!\\{)|\\$\\{(?:nodes\\.[^.}]+\\.[^}]+|pipeline\\.[^.}]+|item\\.[^.}]+|config\\.[^.}]+|[a-z][a-z0-9_]*\\.(?:value|index))\\})*$"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "object",
+                    "required": ["from"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "pattern": "^\\$\\{(nodes\\.[^.}]+\\.[^}]+|pipeline\\.[^.}]+|item\\.[^.}]+|config\\.[^.}]+|[a-z][a-z0-9_]*\\.(?:value|index))\\}$"
+                      },
+                      "when": {
+                        "type": "string",
+                        "pattern": "^\\s*nodes\\.[A-Za-z_][A-Za-z0-9_]*\\.[A-Za-z_][A-Za-z0-9_]*\\s*((==|!=|>=|<=|>|<)\\s*.+)?\\s*$"
+                      },
+                      "required": {
+                        "type": "boolean",
+                        "description": "REQ-EXTENSION-148: when true, the node follows this producer's own state -- a skipped producer skips the node, even when the node also reads a live node."
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "run_lane": {
+          "type": "string",
+          "description": "Run-lane name for 'start' and entry-point 'watch' nodes (the engine concurrency lane for runs originating at this entry point). Required for 'start'; required for entry-point 'watch' (those without 'input'); omitted for mid-pipeline 'watch' nodes."
+        },
+        "max_concurrent_runs": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum number of simultaneously active runs for the declared run_lane. Applies to 'start' and 'watch' nodes. Default: 1."
+        },
+        "on_cap_reached": {
+          "type": "string",
+          "enum": ["queue", "drop", "cancel_oldest"],
+          "description": "Policy applied when max_concurrent_runs is reached. Applies to 'start' and 'watch' nodes. Default: 'queue'."
+        },
+        "pipeline": {
+          "type": "string",
+          "description": "Reference to the nested pipeline to execute. Two forms are accepted. A bare reference ('<id>') resolves '<id>.yaml' from .artalized/pipelines/, then .artalized/extended/pipelines/, then each installed pack's own pipelines/ -- first match wins, with each pack's own authored, then fetched, then platform layers searched inside it. A pack-qualified reference ('<pack>:<id>') resolves '<id>.yaml' under that pack's pipelines/ only and never falls back to a bare search, which is how two packs shipping the same pipeline id stay unambiguous. Either form names a YAML file stem, not a pipeline's declared id."
+        },
+        "inputs": {
+          "type": "object",
+          "description": "Call-site parameter bindings for the nested pipeline (REQ-PIPELINE-030). Each value is either a '${...}' expression resolved in the PARENT's scope, a scalar literal (the pre-REQ-PIPELINE-030 form, still valid), or the longhand '{default: <scalar>}' declaring an optional parameter the call site binds no parent value for. The resolved values seed the subpipeline's '${pipeline.<name>}' scope; the parent's own 'pipeline.*' and 'nodes.*' are never inherited.",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "description": "A '${...}' expression resolved in the parent's scope, or a scalar literal.",
+                "type": ["string", "number", "boolean"]
+              },
+              {
+                "description": "Optional parameter with a declared fallback the engine seeds when the call site supplies no parent value.",
+                "type": "object",
+                "required": ["default"],
+                "additionalProperties": false,
+                "properties": {
+                  "default": { "type": ["string", "number", "boolean"] }
+                }
+              }
+            ]
+          }
+        },
+        "items": {
+          "type": "array",
+          "description": "Inline input list for a 'fan-out' node (REQ-PIPELINE-012). Each scalar element drives one parallel instance; the engine refuses to load pipelines whose 'items' length exceeds the configured fan-out arity cap.",
+          "minItems": 1,
+          "items": {
+            "type": ["string", "number", "boolean"]
+          }
+        },
+        "dynamic": {
+          "type": "boolean",
+          "default": false,
+          "description": "Fan-out node only: when true, the 'items' list is resolved at runtime from the upstream node's output (newline-delimited). When false (default), the items must be declared inline."
+        },
+        "policy": {
+          "type": "string",
+          "enum": ["fail_fast", "partial_success"],
+          "default": "fail_fast",
+          "description": "Fan-out node only: failure policy for spawned branches. 'fail_fast' aborts the fan-out as soon as any branch fails; 'partial_success' lets remaining branches complete and reports per-branch outcomes to the downstream merge."
+        },
+        "concurrency": {
+          "type": "string",
+          "enum": ["parallel", "sequential"],
+          "default": "parallel",
+          "description": "Fan-out node only: the ordering guarantee between branches. 'sequential' starts a branch only once the previous branch has reached a terminal state, in item order; with policy 'fail_fast' a failed branch stops every later branch, which is recorded as not started, and under 'partial_success' the next branch still starts. 'parallel' (default) makes no ordering promise."
+        },
+        "retry_budget": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Agent node only: per-node ceiling on how many times the engine re-prompts this node when its captured outputs fail schema validation (REQ-EXTENSION-036). Overrides the engine-wide ARTALIZED_AGENT_OUTPUT_RETRY_BUDGET default for this node only; omit to inherit it. 'retry_budget: 0' fails on the first non-conforming attempt with no re-prompt. Unrelated to 'retry', which is region retry."
+        },
+        "retry": {
+          "type": "object",
+          "description": "Bounded retry declared on the deciding node (REQ-EXTENSION-026). 'from' names the re-entry node -- the head of the region re-executed -- and must be an ancestor of the declaring node. 'when' is a 'nodes.<id>.<key>' expression over the DECLARING node's own typed outputs, evaluated after each attempt; truthy re-enters at 'from', up to 'max_attempts' additional attempts. 'max_attempts: 0' is legal and means the region runs once with no retry.",
+          "required": ["max_attempts", "from", "when"],
+          "additionalProperties": false,
+          "properties": {
+            "max_attempts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "from": {
+              "type": "string"
+            },
+            "when": {
+              "type": "string",
+              "pattern": "^\\s*nodes\\.[A-Za-z_][A-Za-z0-9_]*\\.[A-Za-z_][A-Za-z0-9_]*\\s*((==|!=|>=|<=|>|<)\\s*.+)?\\s*$"
+            }
+          }
+        },
+        "delivery_verdict": {
+          "type": "object",
+          "description": "Marks this node as the one whose verdict decides whether the run delivered (REQ-PIPELINE-112). 'output' names one of this node's own declared outputs, an enum of 'pass' and 'fail'; 'reason' names one of its declared string outputs, carrying why. A run whose deciding node reports 'fail' ends in the terminal 'incomplete' status -- distinct from 'completed' and from 'failed' with an error -- recorded as '<node>: <reason>'. Downstream nodes still run. At most one node per pipeline may declare it; the engine refuses an undeclared output, a wrong output type or a second deciding node at startup.",
+          "required": ["output", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "output": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "capture_ending": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["completed", "halted", "failed"]
+          },
+          "description": "Pipeline nodes only (REQ-PIPELINE-135): the 'ends_run' end statuses of the called pipeline this node captures. When the callee ends the run with a captured status, the node completes, exposes 'ended', 'end_status' and 'end_message' as outputs, and the caller continues instead of ending. A callee output it did not produce before it ended reads empty. An ending with another status, and a node failure inside the callee, behave as without the property. Refused at startup on any other node type, inside a fan-out region, with an empty list, and when the callee declares an output named 'ended', 'end_status' or 'end_message'; a retry of the node runs the callee again."
+        },
+        "ends_run": {
+            "type": "object",
+            "required": ["status", "message"],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": ["completed", "halted", "failed"],
+                "description": "The status the run ends with: 'completed', 'halted' (a deliberate stop that delivers nothing, recorded as the terminal 'incomplete' run status) or 'failed'."
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The message the run record carries and the UI and CLI show. May carry ${...} expressions, resolved when the node completes."
+              },
+              "when": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "description": "Limits the ending to one of the node's own outcomes (REQ-PIPELINE-127). Declares exactly one of 'channel' (the routing channel the node's exit signal selected; the node has a routing block declaring it) and 'output' with 'equals' (a typed output of the node holding that value). When it does not hold the node routes along its edges as if it declared no ending. Absent, the ending applies whatever the outcome.",
+                "properties": {
+                  "channel": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "A routing channel the node's routing block declares."
+                  },
+                  "output": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "A typed output the node declares; requires 'equals'."
+                  },
+                  "equals": {
+                    "description": "The value the typed output must hold, of that output's type; valid with 'output' only."
+                  }
+                }
+              }
+            }
+          },
+        "non_interactive": {
+          "type": "object",
+          "description": "What a gate takes, with no prompt, when the run is non-interactive (REQ-PIPELINE-126). Valid on a gate only: a 'review' node, or an 'interactive: true' script or agent node. Declares exactly one of 'outputs' (the gate continues with these values as its own outputs; the node does not run) and 'ends_run' (the gate ends the run). When the run is interactive the gate asks the human as usual.",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "outputs": {
+              "type": "object",
+              "minProperties": 1,
+              "description": "Output key to value; every key is one of the node's declared outputs and the values satisfy its schema."
+            },
+            "ends_run": {
+                      "type": "object",
+                      "required": ["status", "message"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": ["completed", "halted", "failed"],
+                          "description": "The status the run ends with: 'completed', 'halted' (a deliberate stop that delivers nothing, recorded as the terminal 'incomplete' run status) or 'failed'."
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "The message the run record carries and the UI and CLI show. May carry ${...} expressions, resolved when the node completes."
+                        }
+                      }
+                    }
+          }
+        },
+        "working_directory": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Agent nodes only (REQ-PIPELINE-126): the directory the agent starts in, a path or an input expression resolved at run time. A path outside the workspace is refused at startup of the node's run. Absent, the agent starts in the run's execution root."
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\.md$",
+          "description": "Script nodes only (REQ-PIPELINE-125): a pack address or workspace-relative path to a Markdown file explaining the step the script runs. It is resolved at startup and never delivered to the script or to any agent node; the Agent Watchdog hands its text to the repair when the node fails."
+        },
+        "converge": {
+          "type": "array",
+          "description": "Multi-upstream convergence list for 'merge' nodes after an agent_router split. Lists upstream references (<node>.<channel>) whose branches converge at this merge. The merge fires when any listed input arrives — only one branch executes in a logic split, so the first arrival is always the terminal one. Requires exactly 'type: merge' and at least two entries. Mutually exclusive with the 'input' field.",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_-]*(\\.[A-Za-z0-9_][A-Za-z0-9_-]*)?$"
+          },
+          "minItems": 2
+        },
+        "outputs": {
+          "type": "object",
+          "description": "Output block for 'script' nodes. A top-level 'mode' key marks the REQ-PIPELINE-020 routing block, which selects an output channel by exit signal; every other key beside it is a typed output of the same node (REQ-PIPELINE-126; 'script' nodes only). Without 'mode', the mapping is the typed output schema alone, declaring the node's produced values for engine-side validation on exit (REQ-PIPELINE-032).",
+          "oneOf": [
+            {
+              "description": "REQ-PIPELINE-020 output routing block: selects an output channel driven by the script's exit signal. Any key other than mode/map/default/expression is a typed output the same node returns beside its routed channel (REQ-PIPELINE-126).",
+              "required": ["mode", "map"],
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": ["type"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": ["string", "number", "boolean", "enum", "object", "list"],
+                        "description": "Declared value type for this output key."
+                      },
+                      "values": {
+                        "type": "array",
+                        "minItems": 1,
+                        "description": "Permitted values; required for and only valid on 'enum' typed keys."
+                      },
+                      "required": {
+                        "type": "boolean",
+                        "description": "Whether the key must be present in the captured outputs. Defaults to true."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Optional human-readable description of the output key."
+                      }
+                    }
+                  },
+                  {
+                    "const": "stdout",
+                    "description": "REQ-PIPELINE-034 AC-005 shorthand: this key's value is the last non-empty whitespace-stripped line of the script's stdout, so the script does not need to write $ARTALIZED_OUTPUT_FILE for this key. Mutually exclusive with a sibling 'mode: stdout' routing block on the same node (AC-006/AC-006a)."
+                  }
+                ]
+              },
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": ["return_code", "stdout", "output_file"],
+                  "description": "Signal used to select the output channel: 'return_code' — exit code; 'stdout' — last non-empty whitespace-stripped stdout line; 'output_file' — JSONPath evaluation of a script-written JSON file."
+                },
+                "map": {
+                  "type": "object",
+                  "description": "Map of signal pattern to output name. For 'return_code': keys are integer literals (as strings) or the reserved words 'success'/'failure'. For 'stdout': keys are case-sensitive string literals matched against the last stdout line. For 'output_file': keys are string values matched against the stringified JSONPath result.",
+                  "additionalProperties": { "type": "string" }
+                },
+                "default": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Output name fired when no map entry matches. When absent and no entry matches, the run fails."
+                },
+                "expression": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "JSONPath expression evaluated against the JSON document written by the script to ARTALIZED_OUTPUT_FILE. Required when mode is 'output_file'; must not be present for other modes."
+                }
+              }
+            },
+            {
+              "description": "REQ-PIPELINE-032 typed output schema: a map of output key to its type specification. The engine validates the node's captured outputs against this schema on exit and writes validated values to nodes.<id>.output.<key>.",
+              "not": { "required": ["mode"] },
+              "minProperties": 1,
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": ["type"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": ["string", "number", "boolean", "enum", "object", "list"],
+                        "description": "Declared value type for this output key."
+                      },
+                      "values": {
+                        "type": "array",
+                        "minItems": 1,
+                        "description": "Permitted values; required for and only valid on 'enum' typed keys."
+                      },
+                      "required": {
+                        "type": "boolean",
+                        "description": "Whether the key must be present in the captured outputs. Defaults to true."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Optional human-readable description of the output key."
+                      }
+                    }
+                  },
+                  {
+                    "const": "stdout",
+                    "description": "REQ-PIPELINE-034 AC-005 shorthand: this key's value is the last non-empty whitespace-stripped line of the script's stdout, so the script does not need to write $ARTALIZED_OUTPUT_FILE for this key. Mutually exclusive with a sibling 'mode: stdout' routing block on the same node (AC-006/AC-006a)."
+                  }
+                ]
+              }
+            },
+            {
+              "description": "REQ-PIPELINE-031 fan-out aggregation block: collects an inner node's output across all branches into an ordered list. Map of aggregated_name -> '${nodes.<inner_id>.<key>}[]'; the '[]' suffix marks collect-across-branches (the only v1 mode). Written to nodes.<fanout_id>.output.<aggregated_name>.",
+              "not": { "required": ["mode"] },
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^\\$\\{nodes\\.[^.}]+\\.[^}]+\\}\\[\\]$"
+              }
+            }
+          ]
+        },
+        "capabilities": {
+          "type": "object",
+          "description": "Capabilities this node's execution asks the platform to convey. A request, not a grant: the declaration is validated when the pipeline is loaded, and whether a validly-declared capability is actually conveyed is decided by operator or workspace policy at execution time. Declarable on 'script' nodes (every kind) and on 'agent' nodes ('credentials' only: an agent execution already holds network egress, and 'executables' is script-only) -- every other node type either already holds these grants or executes no extension code. A node that omits this block keeps the deny-by-default posture: its workspace, no network, no host environment.",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "network": {
+              "type": "boolean",
+              "description": "Request network egress. Conveying it joins the host network namespace, so the execution reaches loopback-bound services as well as external ones."
+            },
+            "credentials": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "Host environment variable names to inject for this execution, each drawn from the platform allowlist. A name outside the allowlist is rejected before any run starts.",
+              "items": {
+                "type": "string",
+                "enum": ["GH_TOKEN", "GITHUB_TOKEN", "GIT_ASKPASS", "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY", "SSH_AUTH_SOCK", "ARTALIZED_SANDBOX", "ARTALIZED_SANDBOX_OAUTH_SESSION", "CLAUDE_CONFIG_DIR", "ARTALIZED_SERVER_URL"]
+              }
+            },
+            "executables": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "Command names the engine resolves on this node's behalf: the platform allowlist, plus names the generating extension declares for a generated pack's pipelines. Membership of a declared name is checked at load against the pipeline's pack, and a declared name is conveyed only to a pack holding the exact generated_executables grant. A granted name resolves to the binary the engine chose ahead of anything the sandbox's baseline PATH offers; the grant settles which binary a name means rather than making an absent command available.",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": ["gh", "git", "artalized-engine", "artalized"]
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+                  }
+                ]
+              }
+            },
+            "publish_branch": {
+              "type": "object",
+              "description": "Script nodes only. Ask the engine, running outside the sandbox, to publish the one named branch to the workspace origin over the operator's own SSH setup. A request, not a grant: operator policy (ARTALIZED_NODE_CAPABILITY_PUBLISH_BRANCH) narrows it, and no key, agent socket or ~/.ssh directory ever enters the sandbox. Also conveys the read-only fetch_origin access.",
+              "required": ["branch"],
+              "additionalProperties": false,
+              "properties": {
+                "branch": {
+                  "description": "A literal branch name, or a single reference such as ${nodes.<id>.<OUTPUT>} the engine resolves at dispatch. A list of references names alternative producers of the same branch, in precedence order: the first non-empty value wins. Never a refs/ path, a wildcard or a refspec.",
+                  "oneOf": [
+                    {"type": "string", "minLength": 1},
+                    {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+                  ]
+                },
+                "force": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Request a non-fast-forward (force-with-lease) update of the declared branch. Narrowed by ARTALIZED_NODE_CAPABILITY_PUBLISH_FORCE."
+                }
+              }
+            },
+            "fetch_origin": {
+              "type": "boolean",
+              "description": "Script nodes only. Ask to run git ls-remote and git fetch against the workspace origin through the engine's git broker. Read-only: every write is refused. Narrowed by ARTALIZED_NODE_CAPABILITY_PUBLISH_BRANCH."
+            }
+          }
+        },
+        "as": {
+          "type": "string",
+          "description": "Fan-out node only: named iteration scope (REQ-PIPELINE-031 AC-005). Introduces ${<name>.*} so nested fan-outs disambiguate iteration variables; ${item.*} always binds the innermost fan-out's current iteration."
+        },
+        "condition": {
+          "type": "object",
+          "description": "Condition that triggers execution for a 'watch' node.",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["git.commit", "git.pr_review", "git.pr_opened", "fs.change", "schedule"],
+              "description": "Condition type. One of the five supported types."
+            },
+            "events": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "For 'git.pr_review': list of review event types to monitor (e.g. ['approved', 'changes_requested', 'commented']). Default: ['approved']."
+            },
+            "path": {
+              "type": "string",
+              "description": "For 'fs.change': glob pattern specifying which paths to watch (e.g. 'src/**/*.py')."
+            },
+            "cron": {
+              "type": "string",
+              "description": "For 'schedule': cron expression (e.g. '0 9 * * 1-5')."
+            }
+          }
+        }
+      }
+    }
+  }
+}

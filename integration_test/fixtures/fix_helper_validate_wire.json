@@ -1,0 +1,87 @@
+{
+  "capture": {
+    "source": "review_pipeline reports: `edge_*` are the real `artalized-engine review --format json` output on the helper e2e's broken-edge workspace before and after the approved fix; `mapping_before` is modelled on the engine's malformed-mapping error text (DEV-001) and `clean` is the real empty report. pipeline.write_error / pipeline.validate_* follow server api.py (_pipeline_write_validation_error, _handle_pipeline_validate).",
+    "date": "2026-10-05"
+  },
+  "pipeline_write_error_schema": {
+    "type": "pipeline.write_error",
+    "message": "Schema validation failed: None is not of type 'array'"
+  },
+  "pipeline_validate_ok": {
+    "type": "pipeline.validate_ok",
+    "workspace": "/tmp/test-project",
+    "pipeline_config": ".artalized/pipelines/broken-schema.yaml"
+  },
+  "pipeline_validate_error": {
+    "type": "pipeline.validate_error",
+    "message": "Schema validation failed: None is not of type 'array'"
+  },
+  "review_edge_before": {
+    "root_pipeline": "/tmp/tmpkyldlr3s/caller/.artalized/pipelines/broken-edge.yaml",
+    "pipelines_visited": [
+      "/tmp/tmpkyldlr3s/caller/.artalized/pipelines/broken-edge.yaml"
+    ],
+    "findings": [
+      {
+        "severity": "fatal",
+        "category": "broken-reference",
+        "message": "node 'finish': param 'upstream_output' references unknown node 'ghost' in expression '${nodes.ghost.output}'",
+        "path": "broken-edge",
+        "node_id": null
+      }
+    ],
+    "summary": {
+      "total": 1,
+      "fatal": 1,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "review_edge_after": {
+    "root_pipeline": "/tmp/tmpkyldlr3s/caller/.artalized/pipelines/broken-edge.yaml",
+    "pipelines_visited": [
+      "/tmp/tmpkyldlr3s/caller/.artalized/pipelines/broken-edge.yaml"
+    ],
+    "findings": [],
+    "summary": {
+      "total": 0,
+      "fatal": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "review_mapping_before": {
+    "root_pipeline": "/tmp/test-project/.artalized/pipelines/demo.yaml",
+    "pipelines_visited": [
+      "/tmp/test-project/.artalized/pipelines/demo.yaml"
+    ],
+    "findings": [
+      {
+        "severity": "fatal",
+        "category": "invalid-config",
+        "message": "Malformed .artalized/pipelines/demo.mapping.json: Expecting property name enclosed in double quotes",
+        "path": ".artalized/pipelines/demo.mapping.json",
+        "node_id": null
+      }
+    ],
+    "summary": {
+      "total": 1,
+      "fatal": 1,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "review_clean": {
+    "root_pipeline": "/tmp/test-project/.artalized/pipelines/demo.yaml",
+    "pipelines_visited": [
+      "/tmp/test-project/.artalized/pipelines/demo.yaml"
+    ],
+    "findings": [],
+    "summary": {
+      "total": 0,
+      "fatal": 0,
+      "warning": 0,
+      "info": 0
+    }
+  }
+}

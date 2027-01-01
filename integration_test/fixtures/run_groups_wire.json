@@ -1,0 +1,202 @@
+{
+  "runs_dag": {
+    "type": "run_dag",
+    "dag": {
+      "run_id": "run-groups-1",
+      "variable_scope": "run-groups-1",
+      "pipeline_id": "pipeline-groups-1",
+      "dag_snapshot_id": "snapshot-groups-1",
+      "nodes": [
+        {
+          "id": "begin",
+          "type": "start",
+          "name": "begin",
+          "resource": "main",
+          "group": null,
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "compile",
+          "type": "script",
+          "name": "compile",
+          "resource": "echo \"[example-group] compile\"",
+          "group": "Build",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "check",
+          "type": "script",
+          "name": "check",
+          "resource": "echo no",
+          "group": "Build",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "package",
+          "type": "script",
+          "name": "package",
+          "resource": "echo \"[example-group] package\"",
+          "group": "Release",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "sign",
+          "type": "script",
+          "name": "sign",
+          "resource": "echo \"[example-group] sign -- runs only when check reports yes\"",
+          "group": "Publish",
+          "interactive": false,
+          "config": {},
+          "run_state": "skipped",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "upload",
+          "type": "script",
+          "name": "upload",
+          "resource": "echo \"[example-group] upload\"",
+          "group": "Publish",
+          "interactive": false,
+          "config": {},
+          "run_state": "skipped",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "announce",
+          "type": "script",
+          "name": "announce",
+          "resource": "echo \"[example-group] announce\"",
+          "group": "Release",
+          "interactive": false,
+          "config": {},
+          "run_state": "skipped",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "id": "report",
+          "type": "script",
+          "name": "report",
+          "resource": "echo \"[example-group] report -- runs whether or not the release was published\"",
+          "group": null,
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        }
+      ],
+      "edges": [
+        {
+          "source": "begin",
+          "target": "compile"
+        },
+        {
+          "source": "compile",
+          "target": "check"
+        },
+        {
+          "source": "check",
+          "target": "package"
+        },
+        {
+          "source": "check",
+          "target": "sign"
+        },
+        {
+          "source": "sign",
+          "target": "upload"
+        },
+        {
+          "source": "upload",
+          "target": "announce"
+        },
+        {
+          "source": "package",
+          "target": "report"
+        },
+        {
+          "source": "announce",
+          "target": "report"
+        }
+      ],
+      "groups": {
+        "Publish": {
+          "parent": "Release"
+        },
+        "Release": {
+          "parent": null
+        },
+        "Build": {
+          "parent": null
+        }
+      }
+    }
+  }
+}

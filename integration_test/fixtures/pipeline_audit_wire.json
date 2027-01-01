@@ -1,0 +1,3449 @@
+{
+ "pipeline_audit": {
+  "type": "pipeline_audit",
+  "pipeline_id": "pipeline-audit-1",
+  "min_sample": 5,
+  "thresholds": {
+   "shift_relative": 0.5,
+   "overlap_margin": 0.25,
+   "low_variation_share": 0.5
+  },
+  "runs": [
+   {
+    "run_id": "run-10",
+    "run_number": 10,
+    "start_timestamp": "2026-04-04T08:00:00Z",
+    "status": "completed"
+   },
+   {
+    "run_id": "run-9",
+    "run_number": 9,
+    "start_timestamp": "2026-04-03T16:00:00Z",
+    "status": "completed"
+   },
+   {
+    "run_id": "run-8",
+    "run_number": 8,
+    "start_timestamp": "2026-04-03T12:00:00Z",
+    "status": "completed"
+   },
+   {
+    "run_id": "run-7",
+    "run_number": 7,
+    "start_timestamp": "2026-04-03T08:00:00Z",
+    "status": "completed"
+   },
+   {
+    "run_id": "run-6",
+    "run_number": 6,
+    "start_timestamp": "2026-04-02T16:00:00Z",
+    "status": "completed"
+   },
+   {
+    "run_id": "run-5",
+    "run_number": 5,
+    "start_timestamp": "2026-04-02T12:00:00Z",
+    "status": "completed"
+   },
+   {
+    "run_id": "run-4",
+    "run_number": 4,
+    "start_timestamp": "2026-04-02T08:00:00Z",
+    "status": "completed"
+   },
+   {
+    "run_id": "run-3",
+    "run_number": 3,
+    "start_timestamp": "2026-04-01T16:00:00Z",
+    "status": "completed"
+   },
+   {
+    "run_id": "run-2",
+    "run_number": 2,
+    "start_timestamp": "2026-04-01T12:00:00Z",
+    "status": "completed"
+   },
+   {
+    "run_id": "run-1",
+    "run_number": 1,
+    "start_timestamp": "2026-04-01T08:00:00Z",
+    "status": "completed"
+   }
+  ],
+  "nodes": [
+   {
+    "node_identity": "reference:pipelines/subject.yaml/archive",
+    "sub_run_depth": 0,
+    "node_type": "script",
+    "execution_count": 0,
+    "total_cost": 0.0,
+    "too_few_runs": true,
+    "aggregates": {
+     "execution_count": 0,
+     "status_counts": {
+      "completed": 0,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "other": 0
+     },
+     "failure_rate": null,
+     "duration_seconds": {
+      "p50": null,
+      "p95": null,
+      "max": null,
+      "sample_count": 0
+     },
+     "tokens": {
+      "input": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "output": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "cache_creation": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "cache_read": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "thinking": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "total": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      }
+     },
+     "cost": {
+      "total": null,
+      "mean": null,
+      "reported_count": 0
+     },
+     "retry_rate": null,
+     "watchdog_recovery_rate": null,
+     "watchdog_recoveries": 0
+    },
+    "trend": {
+     "by_time": [],
+     "by_pack_revision": [],
+     "shifts": []
+    },
+    "checks": {
+     "inconsistency": "too_few_runs",
+     "no_op": "too_few_runs",
+     "low_variation": "too_few_runs"
+    },
+    "attempts": []
+   },
+   {
+    "node_identity": "reference:pipelines/subject.yaml/check",
+    "sub_run_depth": 0,
+    "node_type": "script",
+    "execution_count": 10,
+    "total_cost": 0.0,
+    "too_few_runs": false,
+    "aggregates": {
+     "execution_count": 10,
+     "status_counts": {
+      "completed": 8,
+      "failed": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "other": 0
+     },
+     "failure_rate": 0.2,
+     "duration_seconds": {
+      "p50": 2.0,
+      "p95": 2.0,
+      "max": 2.0,
+      "sample_count": 10
+     },
+     "tokens": {
+      "input": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "output": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "cache_creation": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "cache_read": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "thinking": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "total": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      }
+     },
+     "cost": {
+      "total": null,
+      "mean": null,
+      "reported_count": 0
+     },
+     "retry_rate": 0.0,
+     "watchdog_recovery_rate": 0.0,
+     "watchdog_recoveries": 0
+    },
+    "trend": {
+     "by_time": [
+      {
+       "node_run_id": "id-1",
+       "run_id": "run-1",
+       "start_timestamp": "2026-04-01T08:00:17Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-a"
+      },
+      {
+       "node_run_id": "id-2",
+       "run_id": "run-2",
+       "start_timestamp": "2026-04-01T12:00:17Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-a"
+      },
+      {
+       "node_run_id": "id-3",
+       "run_id": "run-3",
+       "start_timestamp": "2026-04-01T16:00:17Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-a"
+      },
+      {
+       "node_run_id": "id-4",
+       "run_id": "run-4",
+       "start_timestamp": "2026-04-02T08:00:17Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "status": "failed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-a"
+      },
+      {
+       "node_run_id": "id-5",
+       "run_id": "run-5",
+       "start_timestamp": "2026-04-02T12:00:17Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-a"
+      },
+      {
+       "node_run_id": "id-6",
+       "run_id": "run-6",
+       "start_timestamp": "2026-04-02T16:00:17Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      },
+      {
+       "node_run_id": "id-7",
+       "run_id": "run-7",
+       "start_timestamp": "2026-04-03T08:00:17Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      },
+      {
+       "node_run_id": "id-8",
+       "run_id": "run-8",
+       "start_timestamp": "2026-04-03T12:00:17Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "status": "failed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      },
+      {
+       "node_run_id": "id-9",
+       "run_id": "run-9",
+       "start_timestamp": "2026-04-03T16:00:17Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      },
+      {
+       "node_run_id": "id-10",
+       "run_id": "run-10",
+       "start_timestamp": "2026-04-04T08:00:17Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      }
+     ],
+     "by_pack_revision": [
+      {
+       "pack_revision": "rev-a",
+       "first_start_timestamp": "2026-04-01T08:00:17Z",
+       "execution_count": 5,
+       "node_run_ids": [
+        "id-1",
+        "id-2",
+        "id-3",
+        "id-4",
+        "id-5"
+       ],
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "failure_rate": 0.2,
+       "retry_rate": 0.0,
+       "watchdog_repair_rate": 0.0,
+       "skip_rate": 0.0
+      },
+      {
+       "pack_revision": "rev-b",
+       "first_start_timestamp": "2026-04-02T16:00:17Z",
+       "execution_count": 5,
+       "node_run_ids": [
+        "id-6",
+        "id-7",
+        "id-8",
+        "id-9",
+        "id-10"
+       ],
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "failure_rate": 0.2,
+       "retry_rate": 0.0,
+       "watchdog_repair_rate": 0.0,
+       "skip_rate": 0.0
+      }
+     ],
+     "shifts": []
+    },
+    "checks": {
+     "inconsistency": "applicable",
+     "no_op_excluded_node_run_ids": [
+      "id-1",
+      "id-2",
+      "id-3",
+      "id-5",
+      "id-6",
+      "id-7",
+      "id-9",
+      "id-10"
+     ],
+     "no_op": "not_applicable",
+     "low_variation": "not_applicable"
+    },
+    "attempts": [
+     {
+      "node_run_id": "id-1",
+      "run_id": "run-1",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-01T08:00:17Z",
+      "end_timestamp": "2026-04-01T08:00:19Z",
+      "definition_hash": "hash-check",
+      "pack_revision": "rev-a",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-2",
+      "run_id": "run-2",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-01T12:00:17Z",
+      "end_timestamp": "2026-04-01T12:00:19Z",
+      "definition_hash": "hash-check",
+      "pack_revision": "rev-a",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-3",
+      "run_id": "run-3",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-01T16:00:17Z",
+      "end_timestamp": "2026-04-01T16:00:19Z",
+      "definition_hash": "hash-check",
+      "pack_revision": "rev-a",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-4",
+      "run_id": "run-4",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "failed",
+      "start_timestamp": "2026-04-02T08:00:17Z",
+      "end_timestamp": "2026-04-02T08:00:19Z",
+      "definition_hash": "hash-check",
+      "pack_revision": "rev-a",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-5",
+      "run_id": "run-5",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-02T12:00:17Z",
+      "end_timestamp": "2026-04-02T12:00:19Z",
+      "definition_hash": "hash-check",
+      "pack_revision": "rev-a",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-6",
+      "run_id": "run-6",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-02T16:00:17Z",
+      "end_timestamp": "2026-04-02T16:00:19Z",
+      "definition_hash": "hash-check",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-7",
+      "run_id": "run-7",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-03T08:00:17Z",
+      "end_timestamp": "2026-04-03T08:00:19Z",
+      "definition_hash": "hash-check",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-8",
+      "run_id": "run-8",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "failed",
+      "start_timestamp": "2026-04-03T12:00:17Z",
+      "end_timestamp": "2026-04-03T12:00:19Z",
+      "definition_hash": "hash-check",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-9",
+      "run_id": "run-9",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-03T16:00:17Z",
+      "end_timestamp": "2026-04-03T16:00:19Z",
+      "definition_hash": "hash-check",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-10",
+      "run_id": "run-10",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-04T08:00:17Z",
+      "end_timestamp": "2026-04-04T08:00:19Z",
+      "definition_hash": "hash-check",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     }
+    ]
+   },
+   {
+    "node_identity": "reference:pipelines/subject.yaml/draft",
+    "sub_run_depth": 0,
+    "node_type": "agent",
+    "execution_count": 10,
+    "total_cost": 0.2,
+    "too_few_runs": false,
+    "aggregates": {
+     "execution_count": 10,
+     "status_counts": {
+      "completed": 10,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "other": 0
+     },
+     "failure_rate": 0.0,
+     "duration_seconds": {
+      "p50": 4.0,
+      "p95": 9.0,
+      "max": 9.0,
+      "sample_count": 10
+     },
+     "tokens": {
+      "input": {
+       "total": 7545,
+       "mean": 754.5,
+       "reported_count": 10
+      },
+      "output": {
+       "total": 600,
+       "mean": 60.0,
+       "reported_count": 10
+      },
+      "cache_creation": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "cache_read": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "thinking": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "total": {
+       "total": 8145,
+       "mean": 814.5,
+       "reported_count": 10
+      }
+     },
+     "cost": {
+      "total": 0.2,
+      "mean": 0.02,
+      "reported_count": 10
+     },
+     "retry_rate": 0.0,
+     "watchdog_recovery_rate": 0.0,
+     "watchdog_recoveries": 0
+    },
+    "trend": {
+     "by_time": [
+      {
+       "node_run_id": "id-11",
+       "run_id": "run-1",
+       "start_timestamp": "2026-04-01T08:00:05Z",
+       "cost": 0.01,
+       "tokens": 460,
+       "duration_seconds": 4.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-a"
+      },
+      {
+       "node_run_id": "id-12",
+       "run_id": "run-2",
+       "start_timestamp": "2026-04-01T12:00:05Z",
+       "cost": 0.01,
+       "tokens": 461,
+       "duration_seconds": 4.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-a"
+      },
+      {
+       "node_run_id": "id-13",
+       "run_id": "run-3",
+       "start_timestamp": "2026-04-01T16:00:05Z",
+       "cost": 0.01,
+       "tokens": 462,
+       "duration_seconds": 4.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-a"
+      },
+      {
+       "node_run_id": "id-14",
+       "run_id": "run-4",
+       "start_timestamp": "2026-04-02T08:00:05Z",
+       "cost": 0.01,
+       "tokens": 463,
+       "duration_seconds": 4.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-a"
+      },
+      {
+       "node_run_id": "id-15",
+       "run_id": "run-5",
+       "start_timestamp": "2026-04-02T12:00:05Z",
+       "cost": 0.01,
+       "tokens": 464,
+       "duration_seconds": 4.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-a"
+      },
+      {
+       "node_run_id": "id-16",
+       "run_id": "run-6",
+       "start_timestamp": "2026-04-02T16:00:05Z",
+       "cost": 0.03,
+       "tokens": 1165,
+       "duration_seconds": 9.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      },
+      {
+       "node_run_id": "id-17",
+       "run_id": "run-7",
+       "start_timestamp": "2026-04-03T08:00:05Z",
+       "cost": 0.03,
+       "tokens": 1166,
+       "duration_seconds": 9.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      },
+      {
+       "node_run_id": "id-18",
+       "run_id": "run-8",
+       "start_timestamp": "2026-04-03T12:00:05Z",
+       "cost": 0.03,
+       "tokens": 1167,
+       "duration_seconds": 9.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      },
+      {
+       "node_run_id": "id-19",
+       "run_id": "run-9",
+       "start_timestamp": "2026-04-03T16:00:05Z",
+       "cost": 0.03,
+       "tokens": 1168,
+       "duration_seconds": 9.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      },
+      {
+       "node_run_id": "id-20",
+       "run_id": "run-10",
+       "start_timestamp": "2026-04-04T08:00:05Z",
+       "cost": 0.03,
+       "tokens": 1169,
+       "duration_seconds": 9.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      }
+     ],
+     "by_pack_revision": [
+      {
+       "pack_revision": "rev-a",
+       "first_start_timestamp": "2026-04-01T08:00:05Z",
+       "execution_count": 5,
+       "node_run_ids": [
+        "id-11",
+        "id-12",
+        "id-13",
+        "id-14",
+        "id-15"
+       ],
+       "cost": 0.01,
+       "tokens": 462.0,
+       "duration_seconds": 4.0,
+       "failure_rate": 0.0,
+       "retry_rate": 0.0,
+       "watchdog_repair_rate": 0.0,
+       "skip_rate": 0.0
+      },
+      {
+       "pack_revision": "rev-b",
+       "first_start_timestamp": "2026-04-02T16:00:05Z",
+       "execution_count": 5,
+       "node_run_ids": [
+        "id-16",
+        "id-17",
+        "id-18",
+        "id-19",
+        "id-20"
+       ],
+       "cost": 0.03,
+       "tokens": 1167.0,
+       "duration_seconds": 9.0,
+       "failure_rate": 0.0,
+       "retry_rate": 0.0,
+       "watchdog_repair_rate": 0.0,
+       "skip_rate": 0.0
+      }
+     ],
+     "shifts": [
+      {
+       "metric": "cost",
+       "from_pack_revision": "rev-a",
+       "to_pack_revision": "rev-b",
+       "before": 0.01,
+       "after": 0.03,
+       "relative_change": 2.0,
+       "before_node_run_ids": [
+        "id-11",
+        "id-12",
+        "id-13",
+        "id-14",
+        "id-15"
+       ],
+       "after_node_run_ids": [
+        "id-16",
+        "id-17",
+        "id-18",
+        "id-19",
+        "id-20"
+       ]
+      },
+      {
+       "metric": "tokens",
+       "from_pack_revision": "rev-a",
+       "to_pack_revision": "rev-b",
+       "before": 462.0,
+       "after": 1167.0,
+       "relative_change": 1.526,
+       "before_node_run_ids": [
+        "id-11",
+        "id-12",
+        "id-13",
+        "id-14",
+        "id-15"
+       ],
+       "after_node_run_ids": [
+        "id-16",
+        "id-17",
+        "id-18",
+        "id-19",
+        "id-20"
+       ]
+      },
+      {
+       "metric": "duration_seconds",
+       "from_pack_revision": "rev-a",
+       "to_pack_revision": "rev-b",
+       "before": 4.0,
+       "after": 9.0,
+       "relative_change": 1.25,
+       "before_node_run_ids": [
+        "id-11",
+        "id-12",
+        "id-13",
+        "id-14",
+        "id-15"
+       ],
+       "after_node_run_ids": [
+        "id-16",
+        "id-17",
+        "id-18",
+        "id-19",
+        "id-20"
+       ]
+      }
+     ]
+    },
+    "checks": {
+     "inconsistency": "applicable",
+     "no_op_excluded_node_run_ids": [
+      "id-11",
+      "id-12",
+      "id-13",
+      "id-14",
+      "id-15",
+      "id-16",
+      "id-17",
+      "id-18",
+      "id-19",
+      "id-20"
+     ],
+     "no_op": "not_applicable",
+     "low_variation": "applicable"
+    },
+    "attempts": [
+     {
+      "node_run_id": "id-11",
+      "run_id": "run-1",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-01T08:00:05Z",
+      "end_timestamp": "2026-04-01T08:00:09Z",
+      "definition_hash": "hash-draft-1",
+      "pack_revision": "rev-a",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-12",
+      "run_id": "run-2",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-01T12:00:05Z",
+      "end_timestamp": "2026-04-01T12:00:09Z",
+      "definition_hash": "hash-draft-1",
+      "pack_revision": "rev-a",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-13",
+      "run_id": "run-3",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-01T16:00:05Z",
+      "end_timestamp": "2026-04-01T16:00:09Z",
+      "definition_hash": "hash-draft-1",
+      "pack_revision": "rev-a",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-14",
+      "run_id": "run-4",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-02T08:00:05Z",
+      "end_timestamp": "2026-04-02T08:00:09Z",
+      "definition_hash": "hash-draft-1",
+      "pack_revision": "rev-a",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-15",
+      "run_id": "run-5",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-02T12:00:05Z",
+      "end_timestamp": "2026-04-02T12:00:09Z",
+      "definition_hash": "hash-draft-1",
+      "pack_revision": "rev-a",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-16",
+      "run_id": "run-6",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-02T16:00:05Z",
+      "end_timestamp": "2026-04-02T16:00:14Z",
+      "definition_hash": "hash-draft-2",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-17",
+      "run_id": "run-7",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-03T08:00:05Z",
+      "end_timestamp": "2026-04-03T08:00:14Z",
+      "definition_hash": "hash-draft-2",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-18",
+      "run_id": "run-8",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-03T12:00:05Z",
+      "end_timestamp": "2026-04-03T12:00:14Z",
+      "definition_hash": "hash-draft-2",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-19",
+      "run_id": "run-9",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-03T16:00:05Z",
+      "end_timestamp": "2026-04-03T16:00:14Z",
+      "definition_hash": "hash-draft-2",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-20",
+      "run_id": "run-10",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-04T08:00:05Z",
+      "end_timestamp": "2026-04-04T08:00:14Z",
+      "definition_hash": "hash-draft-2",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     }
+    ]
+   },
+   {
+    "node_identity": "reference:pipelines/subject.yaml/report",
+    "sub_run_depth": 0,
+    "node_type": "script",
+    "execution_count": 3,
+    "total_cost": 0.0,
+    "too_few_runs": true,
+    "aggregates": {
+     "execution_count": 3,
+     "status_counts": {
+      "completed": 3,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "other": 0
+     },
+     "failure_rate": 0.0,
+     "duration_seconds": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "max": 1.0,
+      "sample_count": 3
+     },
+     "tokens": {
+      "input": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "output": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "cache_creation": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "cache_read": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "thinking": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "total": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      }
+     },
+     "cost": {
+      "total": null,
+      "mean": null,
+      "reported_count": 0
+     },
+     "retry_rate": 0.0,
+     "watchdog_recovery_rate": 0.0,
+     "watchdog_recoveries": 0
+    },
+    "trend": {
+     "by_time": [
+      {
+       "node_run_id": "id-21",
+       "run_id": "run-8",
+       "start_timestamp": "2026-04-03T12:00:29Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 1.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      },
+      {
+       "node_run_id": "id-22",
+       "run_id": "run-9",
+       "start_timestamp": "2026-04-03T16:00:29Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 1.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      },
+      {
+       "node_run_id": "id-23",
+       "run_id": "run-10",
+       "start_timestamp": "2026-04-04T08:00:29Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 1.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      }
+     ],
+     "by_pack_revision": [
+      {
+       "pack_revision": "rev-b",
+       "first_start_timestamp": "2026-04-03T12:00:29Z",
+       "execution_count": 3,
+       "node_run_ids": [
+        "id-21",
+        "id-22",
+        "id-23"
+       ],
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 1.0,
+       "failure_rate": 0.0,
+       "retry_rate": 0.0,
+       "watchdog_repair_rate": 0.0,
+       "skip_rate": 0.0
+      }
+     ],
+     "shifts": []
+    },
+    "checks": {
+     "inconsistency": "too_few_runs",
+     "no_op": "too_few_runs",
+     "low_variation": "too_few_runs"
+    },
+    "attempts": [
+     {
+      "node_run_id": "id-21",
+      "run_id": "run-8",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-03T12:00:29Z",
+      "end_timestamp": "2026-04-03T12:00:30Z",
+      "definition_hash": "hash-report",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-22",
+      "run_id": "run-9",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-03T16:00:29Z",
+      "end_timestamp": "2026-04-03T16:00:30Z",
+      "definition_hash": "hash-report",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-23",
+      "run_id": "run-10",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-04T08:00:29Z",
+      "end_timestamp": "2026-04-04T08:00:30Z",
+      "definition_hash": "hash-report",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "kind": "never_executed",
+    "category": "no_earn_place",
+    "node_identity": "reference:pipelines/subject.yaml/archive",
+    "summary": "declared but never completed or failed in the audited runs",
+    "figures": {
+     "execution_count": 0,
+     "audited_runs": 10
+    },
+    "node_run_ids": [],
+    "run_ids": [
+     "run-10",
+     "run-9",
+     "run-8",
+     "run-7",
+     "run-6",
+     "run-5",
+     "run-4",
+     "run-3",
+     "run-2",
+     "run-1"
+    ]
+   },
+   {
+    "kind": "same_inputs_different_result",
+    "category": "inconsistency",
+    "node_identity": "reference:pipelines/subject.yaml/check",
+    "summary": "10 executions with the same definition and inputs differ in status",
+    "figures": {
+     "differs_in": "status",
+     "definition_hash": "hash-check",
+     "inputs_digest": "8fc2ba50802639720909e8840703871c688d35419ad336b67a88ec449a12056f",
+     "statuses": [
+      "completed",
+      "failed"
+     ],
+     "distinct_outputs": 1
+    },
+    "node_run_ids": [
+     "id-1",
+     "id-2",
+     "id-3",
+     "id-4",
+     "id-5",
+     "id-6",
+     "id-7",
+     "id-8",
+     "id-9",
+     "id-10"
+    ],
+    "run_ids": [
+     "run-1",
+     "run-2",
+     "run-3",
+     "run-4",
+     "run-5",
+     "run-6",
+     "run-7",
+     "run-8",
+     "run-9",
+     "run-10"
+    ]
+   }
+  ],
+  "suspects": [
+   {
+    "rank": 1,
+    "kind": "same_inputs_different_result",
+    "category": "inconsistency",
+    "node_identity": "reference:pipelines/subject.yaml/check",
+    "node_run_ids": [
+     "id-1",
+     "id-2",
+     "id-3",
+     "id-4",
+     "id-5",
+     "id-6",
+     "id-7",
+     "id-8",
+     "id-9",
+     "id-10"
+    ],
+    "run_ids": [
+     "run-1",
+     "run-2",
+     "run-3",
+     "run-4",
+     "run-5",
+     "run-6",
+     "run-7",
+     "run-8",
+     "run-9",
+     "run-10"
+    ],
+    "total_cost": 0.0
+   },
+   {
+    "rank": 2,
+    "kind": "never_executed",
+    "category": "no_earn_place",
+    "node_identity": "reference:pipelines/subject.yaml/archive",
+    "node_run_ids": [],
+    "run_ids": [
+     "run-10",
+     "run-9",
+     "run-8",
+     "run-7",
+     "run-6",
+     "run-5",
+     "run-4",
+     "run-3",
+     "run-2",
+     "run-1"
+    ],
+    "total_cost": 0.0
+   }
+  ]
+ },
+ "pipeline_audit_too_few": {
+  "type": "pipeline_audit",
+  "pipeline_id": "pipeline-audit-1",
+  "min_sample": 5,
+  "thresholds": {
+   "shift_relative": 0.5,
+   "overlap_margin": 0.25,
+   "low_variation_share": 0.5
+  },
+  "runs": [
+   {
+    "run_id": "run-10",
+    "run_number": 10,
+    "start_timestamp": "2026-04-04T08:00:00Z",
+    "status": "completed"
+   },
+   {
+    "run_id": "run-9",
+    "run_number": 9,
+    "start_timestamp": "2026-04-03T16:00:00Z",
+    "status": "completed"
+   }
+  ],
+  "nodes": [
+   {
+    "node_identity": "reference:pipelines/subject.yaml/archive",
+    "sub_run_depth": 0,
+    "node_type": "script",
+    "execution_count": 0,
+    "total_cost": 0.0,
+    "too_few_runs": true,
+    "aggregates": {
+     "execution_count": 0,
+     "status_counts": {
+      "completed": 0,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "other": 0
+     },
+     "failure_rate": null,
+     "duration_seconds": {
+      "p50": null,
+      "p95": null,
+      "max": null,
+      "sample_count": 0
+     },
+     "tokens": {
+      "input": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "output": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "cache_creation": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "cache_read": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "thinking": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "total": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      }
+     },
+     "cost": {
+      "total": null,
+      "mean": null,
+      "reported_count": 0
+     },
+     "retry_rate": null,
+     "watchdog_recovery_rate": null,
+     "watchdog_recoveries": 0
+    },
+    "trend": {
+     "by_time": [],
+     "by_pack_revision": [],
+     "shifts": []
+    },
+    "checks": {
+     "inconsistency": "too_few_runs",
+     "no_op": "too_few_runs",
+     "low_variation": "too_few_runs"
+    },
+    "attempts": []
+   },
+   {
+    "node_identity": "reference:pipelines/subject.yaml/check",
+    "sub_run_depth": 0,
+    "node_type": "script",
+    "execution_count": 2,
+    "total_cost": 0.0,
+    "too_few_runs": true,
+    "aggregates": {
+     "execution_count": 2,
+     "status_counts": {
+      "completed": 2,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "other": 0
+     },
+     "failure_rate": 0.0,
+     "duration_seconds": {
+      "p50": 2.0,
+      "p95": 2.0,
+      "max": 2.0,
+      "sample_count": 2
+     },
+     "tokens": {
+      "input": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "output": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "cache_creation": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "cache_read": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "thinking": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "total": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      }
+     },
+     "cost": {
+      "total": null,
+      "mean": null,
+      "reported_count": 0
+     },
+     "retry_rate": 0.0,
+     "watchdog_recovery_rate": 0.0,
+     "watchdog_recoveries": 0
+    },
+    "trend": {
+     "by_time": [
+      {
+       "node_run_id": "id-9",
+       "run_id": "run-9",
+       "start_timestamp": "2026-04-03T16:00:17Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      },
+      {
+       "node_run_id": "id-10",
+       "run_id": "run-10",
+       "start_timestamp": "2026-04-04T08:00:17Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      }
+     ],
+     "by_pack_revision": [
+      {
+       "pack_revision": "rev-b",
+       "first_start_timestamp": "2026-04-03T16:00:17Z",
+       "execution_count": 2,
+       "node_run_ids": [
+        "id-9",
+        "id-10"
+       ],
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 2.0,
+       "failure_rate": 0.0,
+       "retry_rate": 0.0,
+       "watchdog_repair_rate": 0.0,
+       "skip_rate": 0.0
+      }
+     ],
+     "shifts": []
+    },
+    "checks": {
+     "inconsistency": "too_few_runs",
+     "no_op": "too_few_runs",
+     "low_variation": "too_few_runs"
+    },
+    "attempts": [
+     {
+      "node_run_id": "id-9",
+      "run_id": "run-9",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-03T16:00:17Z",
+      "end_timestamp": "2026-04-03T16:00:19Z",
+      "definition_hash": "hash-check",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-10",
+      "run_id": "run-10",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-04T08:00:17Z",
+      "end_timestamp": "2026-04-04T08:00:19Z",
+      "definition_hash": "hash-check",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     }
+    ]
+   },
+   {
+    "node_identity": "reference:pipelines/subject.yaml/draft",
+    "sub_run_depth": 0,
+    "node_type": "agent",
+    "execution_count": 2,
+    "total_cost": 0.06,
+    "too_few_runs": true,
+    "aggregates": {
+     "execution_count": 2,
+     "status_counts": {
+      "completed": 2,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "other": 0
+     },
+     "failure_rate": 0.0,
+     "duration_seconds": {
+      "p50": 9.0,
+      "p95": 9.0,
+      "max": 9.0,
+      "sample_count": 2
+     },
+     "tokens": {
+      "input": {
+       "total": 2217,
+       "mean": 1108.5,
+       "reported_count": 2
+      },
+      "output": {
+       "total": 120,
+       "mean": 60.0,
+       "reported_count": 2
+      },
+      "cache_creation": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "cache_read": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "thinking": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "total": {
+       "total": 2337,
+       "mean": 1168.5,
+       "reported_count": 2
+      }
+     },
+     "cost": {
+      "total": 0.06,
+      "mean": 0.03,
+      "reported_count": 2
+     },
+     "retry_rate": 0.0,
+     "watchdog_recovery_rate": 0.0,
+     "watchdog_recoveries": 0
+    },
+    "trend": {
+     "by_time": [
+      {
+       "node_run_id": "id-19",
+       "run_id": "run-9",
+       "start_timestamp": "2026-04-03T16:00:05Z",
+       "cost": 0.03,
+       "tokens": 1168,
+       "duration_seconds": 9.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      },
+      {
+       "node_run_id": "id-20",
+       "run_id": "run-10",
+       "start_timestamp": "2026-04-04T08:00:05Z",
+       "cost": 0.03,
+       "tokens": 1169,
+       "duration_seconds": 9.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      }
+     ],
+     "by_pack_revision": [
+      {
+       "pack_revision": "rev-b",
+       "first_start_timestamp": "2026-04-03T16:00:05Z",
+       "execution_count": 2,
+       "node_run_ids": [
+        "id-19",
+        "id-20"
+       ],
+       "cost": 0.03,
+       "tokens": 1168.5,
+       "duration_seconds": 9.0,
+       "failure_rate": 0.0,
+       "retry_rate": 0.0,
+       "watchdog_repair_rate": 0.0,
+       "skip_rate": 0.0
+      }
+     ],
+     "shifts": []
+    },
+    "checks": {
+     "inconsistency": "too_few_runs",
+     "no_op": "too_few_runs",
+     "low_variation": "too_few_runs"
+    },
+    "attempts": [
+     {
+      "node_run_id": "id-19",
+      "run_id": "run-9",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-03T16:00:05Z",
+      "end_timestamp": "2026-04-03T16:00:14Z",
+      "definition_hash": "hash-draft-2",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-20",
+      "run_id": "run-10",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-04T08:00:05Z",
+      "end_timestamp": "2026-04-04T08:00:14Z",
+      "definition_hash": "hash-draft-2",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     }
+    ]
+   },
+   {
+    "node_identity": "reference:pipelines/subject.yaml/report",
+    "sub_run_depth": 0,
+    "node_type": "script",
+    "execution_count": 2,
+    "total_cost": 0.0,
+    "too_few_runs": true,
+    "aggregates": {
+     "execution_count": 2,
+     "status_counts": {
+      "completed": 2,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "other": 0
+     },
+     "failure_rate": 0.0,
+     "duration_seconds": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "max": 1.0,
+      "sample_count": 2
+     },
+     "tokens": {
+      "input": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "output": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "cache_creation": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "cache_read": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "thinking": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      },
+      "total": {
+       "total": 0,
+       "mean": null,
+       "reported_count": 0
+      }
+     },
+     "cost": {
+      "total": null,
+      "mean": null,
+      "reported_count": 0
+     },
+     "retry_rate": 0.0,
+     "watchdog_recovery_rate": 0.0,
+     "watchdog_recoveries": 0
+    },
+    "trend": {
+     "by_time": [
+      {
+       "node_run_id": "id-22",
+       "run_id": "run-9",
+       "start_timestamp": "2026-04-03T16:00:29Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 1.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      },
+      {
+       "node_run_id": "id-23",
+       "run_id": "run-10",
+       "start_timestamp": "2026-04-04T08:00:29Z",
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 1.0,
+       "status": "completed",
+       "attempt": 1,
+       "watchdog_recoveries": 0,
+       "pack_revision": "rev-b"
+      }
+     ],
+     "by_pack_revision": [
+      {
+       "pack_revision": "rev-b",
+       "first_start_timestamp": "2026-04-03T16:00:29Z",
+       "execution_count": 2,
+       "node_run_ids": [
+        "id-22",
+        "id-23"
+       ],
+       "cost": null,
+       "tokens": null,
+       "duration_seconds": 1.0,
+       "failure_rate": 0.0,
+       "retry_rate": 0.0,
+       "watchdog_repair_rate": 0.0,
+       "skip_rate": 0.0
+      }
+     ],
+     "shifts": []
+    },
+    "checks": {
+     "inconsistency": "too_few_runs",
+     "no_op": "too_few_runs",
+     "low_variation": "too_few_runs"
+    },
+    "attempts": [
+     {
+      "node_run_id": "id-22",
+      "run_id": "run-9",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-03T16:00:29Z",
+      "end_timestamp": "2026-04-03T16:00:30Z",
+      "definition_hash": "hash-report",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     },
+     {
+      "node_run_id": "id-23",
+      "run_id": "run-10",
+      "attempt": 1,
+      "scope_attempt": null,
+      "status": "completed",
+      "start_timestamp": "2026-04-04T08:00:29Z",
+      "end_timestamp": "2026-04-04T08:00:30Z",
+      "definition_hash": "hash-report",
+      "pack_revision": "rev-b",
+      "workspace_change": {
+       "files_changed": null,
+       "commits_made": null,
+       "attribution": "unknown"
+      }
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "kind": "never_executed",
+    "category": "no_earn_place",
+    "node_identity": "reference:pipelines/subject.yaml/archive",
+    "summary": "declared but never completed or failed in the audited runs",
+    "figures": {
+     "execution_count": 0,
+     "audited_runs": 2
+    },
+    "node_run_ids": [],
+    "run_ids": [
+     "run-10",
+     "run-9"
+    ]
+   }
+  ],
+  "suspects": [
+   {
+    "rank": 1,
+    "kind": "never_executed",
+    "category": "no_earn_place",
+    "node_identity": "reference:pipelines/subject.yaml/archive",
+    "node_run_ids": [],
+    "run_ids": [
+     "run-10",
+     "run-9"
+    ],
+    "total_cost": 0.0
+   }
+  ]
+ },
+ "pipeline_audit_empty": {
+  "type": "pipeline_audit",
+  "pipeline_id": "pipeline-audit-1",
+  "min_sample": 5,
+  "thresholds": {
+   "shift_relative": 0.5,
+   "overlap_margin": 0.25,
+   "low_variation_share": 0.5
+  },
+  "runs": [],
+  "nodes": [],
+  "findings": [],
+  "suspects": []
+ },
+ "deep_audit_plan": {
+  "type": "deep_audit_plan",
+  "plan": {
+   "id": "id-24",
+   "project_id": "project-audit-1",
+   "pipeline_id": "pipeline-audit-1",
+   "status": "proposed",
+   "plan": {
+    "nodes": [
+     {
+      "node_identity": "reference:pipelines/subject.yaml/draft",
+      "node_type": "agent",
+      "definition_hash": "hash-draft-2",
+      "definition": {
+       "id": "draft",
+       "type": "agent",
+       "prompt": "Summarise the notes."
+      },
+      "sources": [
+       {
+        "kind": "inline_prompt",
+        "path": null,
+        "size": 20,
+        "full_size": 20,
+        "digest": "397ad52da38a99bda9a27035ffdcf30708505c5b162ee8a1f7e270f3c7c6347a",
+        "changed_since_run": null
+       }
+      ],
+      "executions": [
+       {
+        "node_run_id": "id-16",
+        "run_id": "run-6",
+        "status": "completed",
+        "reason": "cheapest",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 806,
+        "missing_evidence": []
+       },
+       {
+        "node_run_id": "id-20",
+        "run_id": "run-10",
+        "status": "completed",
+        "reason": "most_expensive",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 806,
+        "missing_evidence": []
+       }
+      ],
+      "sessions": 1,
+      "model_tier": "sonnet",
+      "estimate_tokens": 1908,
+      "estimate_basis": "evidence_size"
+     },
+     {
+      "node_identity": "reference:pipelines/subject.yaml/check",
+      "node_type": "script",
+      "definition_hash": "hash-check",
+      "definition": {
+       "id": "check",
+       "type": "script",
+       "script": "echo ok"
+      },
+      "sources": [
+       {
+        "kind": "inline_script",
+        "path": null,
+        "size": 7,
+        "full_size": 7,
+        "digest": "7d10fced96b38c84f90db07708f266e83da48ca763189eaed7fe1a00348385eb",
+        "changed_since_run": null
+       }
+      ],
+      "executions": [
+       {
+        "node_run_id": "id-1",
+        "run_id": "run-1",
+        "status": "completed",
+        "reason": "diverging",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 314,
+        "missing_evidence": []
+       },
+       {
+        "node_run_id": "id-4",
+        "run_id": "run-4",
+        "status": "failed",
+        "reason": "diverging",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 313,
+        "missing_evidence": []
+       }
+      ],
+      "sessions": 1,
+      "model_tier": "sonnet",
+      "estimate_tokens": 1659,
+      "estimate_basis": "evidence_size"
+     },
+     {
+      "node_identity": "reference:pipelines/subject.yaml/report",
+      "node_type": "script",
+      "definition_hash": "hash-report",
+      "definition": {
+       "id": "report",
+       "type": "script",
+       "script": "echo done"
+      },
+      "sources": [
+       {
+        "kind": "inline_script",
+        "path": null,
+        "size": 9,
+        "full_size": 9,
+        "digest": "16a60ff20e2f65e0ab71375af1cf7d1e9e09c428fc6c5dcc6c6edccc0b0cef50",
+        "changed_since_run": null
+       }
+      ],
+      "executions": [
+       {
+        "node_run_id": "id-21",
+        "run_id": "run-8",
+        "status": "completed",
+        "reason": "cheapest",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 317,
+        "missing_evidence": []
+       },
+       {
+        "node_run_id": "id-23",
+        "run_id": "run-10",
+        "status": "completed",
+        "reason": "most_expensive",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 317,
+        "missing_evidence": []
+       }
+      ],
+      "sessions": 1,
+      "model_tier": "sonnet",
+      "estimate_tokens": 1661,
+      "estimate_basis": "evidence_size"
+     }
+    ],
+    "already_judged": [],
+    "model_tier": "sonnet",
+    "cap_tokens": 5228,
+    "audited_run_ids": [
+     "run-10",
+     "run-9",
+     "run-8",
+     "run-7",
+     "run-6",
+     "run-5",
+     "run-4",
+     "run-3",
+     "run-2",
+     "run-1"
+    ],
+    "request": {
+     "nodes": [
+      "reference:pipelines/subject.yaml/draft",
+      "reference:pipelines/subject.yaml/check",
+      "reference:pipelines/subject.yaml/report",
+      "reference:pipelines/subject.yaml/archive"
+     ],
+     "suspects": false,
+     "rejudge": [],
+     "last_runs": null
+    }
+   },
+   "cap_tokens": 5228,
+   "approved_cap_tokens": null,
+   "dropped_nodes": [],
+   "evidence_fingerprint": "8f9c0bdcdb258673d75b78c37cf2451355f6faa775f7cc76c75935b822e00abd",
+   "audit_run_id": null,
+   "superseded_by": null,
+   "not_covered": [
+    {
+     "node_identity": "reference:pipelines/subject.yaml/archive",
+     "reason": "no executed run in the audited window"
+    }
+   ],
+   "status_reason": null,
+   "created_at": "2026-04-10T00:00:00Z",
+   "updated_at": "2026-04-10T00:00:00Z"
+  }
+ },
+ "deep_audit_approval_running": {
+  "type": "deep_audit_approval",
+  "status": "running",
+  "plan": {
+   "id": "id-24",
+   "project_id": "project-audit-1",
+   "pipeline_id": "pipeline-audit-1",
+   "status": "running",
+   "plan": {
+    "nodes": [
+     {
+      "node_identity": "reference:pipelines/subject.yaml/draft",
+      "node_type": "agent",
+      "definition_hash": "hash-draft-2",
+      "definition": {
+       "id": "draft",
+       "type": "agent",
+       "prompt": "Summarise the notes."
+      },
+      "sources": [
+       {
+        "kind": "inline_prompt",
+        "path": null,
+        "size": 20,
+        "full_size": 20,
+        "digest": "397ad52da38a99bda9a27035ffdcf30708505c5b162ee8a1f7e270f3c7c6347a",
+        "changed_since_run": null
+       }
+      ],
+      "executions": [
+       {
+        "node_run_id": "id-16",
+        "run_id": "run-6",
+        "status": "completed",
+        "reason": "cheapest",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 806,
+        "missing_evidence": []
+       },
+       {
+        "node_run_id": "id-20",
+        "run_id": "run-10",
+        "status": "completed",
+        "reason": "most_expensive",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 806,
+        "missing_evidence": []
+       }
+      ],
+      "sessions": 1,
+      "model_tier": "sonnet",
+      "estimate_tokens": 1908,
+      "estimate_basis": "evidence_size"
+     },
+     {
+      "node_identity": "reference:pipelines/subject.yaml/check",
+      "node_type": "script",
+      "definition_hash": "hash-check",
+      "definition": {
+       "id": "check",
+       "type": "script",
+       "script": "echo ok"
+      },
+      "sources": [
+       {
+        "kind": "inline_script",
+        "path": null,
+        "size": 7,
+        "full_size": 7,
+        "digest": "7d10fced96b38c84f90db07708f266e83da48ca763189eaed7fe1a00348385eb",
+        "changed_since_run": null
+       }
+      ],
+      "executions": [
+       {
+        "node_run_id": "id-1",
+        "run_id": "run-1",
+        "status": "completed",
+        "reason": "diverging",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 314,
+        "missing_evidence": []
+       },
+       {
+        "node_run_id": "id-4",
+        "run_id": "run-4",
+        "status": "failed",
+        "reason": "diverging",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 313,
+        "missing_evidence": []
+       }
+      ],
+      "sessions": 1,
+      "model_tier": "sonnet",
+      "estimate_tokens": 1659,
+      "estimate_basis": "evidence_size"
+     },
+     {
+      "node_identity": "reference:pipelines/subject.yaml/report",
+      "node_type": "script",
+      "definition_hash": "hash-report",
+      "definition": {
+       "id": "report",
+       "type": "script",
+       "script": "echo done"
+      },
+      "sources": [
+       {
+        "kind": "inline_script",
+        "path": null,
+        "size": 9,
+        "full_size": 9,
+        "digest": "16a60ff20e2f65e0ab71375af1cf7d1e9e09c428fc6c5dcc6c6edccc0b0cef50",
+        "changed_since_run": null
+       }
+      ],
+      "executions": [
+       {
+        "node_run_id": "id-21",
+        "run_id": "run-8",
+        "status": "completed",
+        "reason": "cheapest",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 317,
+        "missing_evidence": []
+       },
+       {
+        "node_run_id": "id-23",
+        "run_id": "run-10",
+        "status": "completed",
+        "reason": "most_expensive",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 317,
+        "missing_evidence": []
+       }
+      ],
+      "sessions": 1,
+      "model_tier": "sonnet",
+      "estimate_tokens": 1661,
+      "estimate_basis": "evidence_size"
+     }
+    ],
+    "already_judged": [],
+    "model_tier": "sonnet",
+    "cap_tokens": 5228,
+    "audited_run_ids": [
+     "run-10",
+     "run-9",
+     "run-8",
+     "run-7",
+     "run-6",
+     "run-5",
+     "run-4",
+     "run-3",
+     "run-2",
+     "run-1"
+    ],
+    "request": {
+     "nodes": [
+      "reference:pipelines/subject.yaml/draft",
+      "reference:pipelines/subject.yaml/check",
+      "reference:pipelines/subject.yaml/report",
+      "reference:pipelines/subject.yaml/archive"
+     ],
+     "suspects": false,
+     "rejudge": [],
+     "last_runs": null
+    }
+   },
+   "cap_tokens": 5228,
+   "approved_cap_tokens": 5128,
+   "dropped_nodes": [
+    "reference:pipelines/subject.yaml/report"
+   ],
+   "evidence_fingerprint": "8f9c0bdcdb258673d75b78c37cf2451355f6faa775f7cc76c75935b822e00abd",
+   "audit_run_id": "id-25",
+   "superseded_by": null,
+   "not_covered": [
+    {
+     "node_identity": "reference:pipelines/subject.yaml/archive",
+     "reason": "no executed run in the audited window"
+    }
+   ],
+   "status_reason": null,
+   "created_at": "2026-04-10T00:00:00Z",
+   "updated_at": "2026-04-10T00:00:00Z"
+  }
+ },
+ "deep_audit_get": {
+  "type": "deep_audit",
+  "deep_audit": {
+   "id": "id-24",
+   "project_id": "project-audit-1",
+   "pipeline_id": "pipeline-audit-1",
+   "status": "completed",
+   "plan": {
+    "nodes": [
+     {
+      "node_identity": "reference:pipelines/subject.yaml/draft",
+      "node_type": "agent",
+      "definition_hash": "hash-draft-2",
+      "definition": {
+       "id": "draft",
+       "type": "agent",
+       "prompt": "Summarise the notes."
+      },
+      "sources": [
+       {
+        "kind": "inline_prompt",
+        "path": null,
+        "size": 20,
+        "full_size": 20,
+        "digest": "397ad52da38a99bda9a27035ffdcf30708505c5b162ee8a1f7e270f3c7c6347a",
+        "changed_since_run": null
+       }
+      ],
+      "executions": [
+       {
+        "node_run_id": "id-16",
+        "run_id": "run-6",
+        "status": "completed",
+        "reason": "cheapest",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 806,
+        "missing_evidence": []
+       },
+       {
+        "node_run_id": "id-20",
+        "run_id": "run-10",
+        "status": "completed",
+        "reason": "most_expensive",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 806,
+        "missing_evidence": []
+       }
+      ],
+      "sessions": 1,
+      "model_tier": "sonnet",
+      "estimate_tokens": 1908,
+      "estimate_basis": "evidence_size"
+     },
+     {
+      "node_identity": "reference:pipelines/subject.yaml/check",
+      "node_type": "script",
+      "definition_hash": "hash-check",
+      "definition": {
+       "id": "check",
+       "type": "script",
+       "script": "echo ok"
+      },
+      "sources": [
+       {
+        "kind": "inline_script",
+        "path": null,
+        "size": 7,
+        "full_size": 7,
+        "digest": "7d10fced96b38c84f90db07708f266e83da48ca763189eaed7fe1a00348385eb",
+        "changed_since_run": null
+       }
+      ],
+      "executions": [
+       {
+        "node_run_id": "id-1",
+        "run_id": "run-1",
+        "status": "completed",
+        "reason": "diverging",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 314,
+        "missing_evidence": []
+       },
+       {
+        "node_run_id": "id-4",
+        "run_id": "run-4",
+        "status": "failed",
+        "reason": "diverging",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 313,
+        "missing_evidence": []
+       }
+      ],
+      "sessions": 1,
+      "model_tier": "sonnet",
+      "estimate_tokens": 1659,
+      "estimate_basis": "evidence_size"
+     },
+     {
+      "node_identity": "reference:pipelines/subject.yaml/report",
+      "node_type": "script",
+      "definition_hash": "hash-report",
+      "definition": {
+       "id": "report",
+       "type": "script",
+       "script": "echo done"
+      },
+      "sources": [
+       {
+        "kind": "inline_script",
+        "path": null,
+        "size": 9,
+        "full_size": 9,
+        "digest": "16a60ff20e2f65e0ab71375af1cf7d1e9e09c428fc6c5dcc6c6edccc0b0cef50",
+        "changed_since_run": null
+       }
+      ],
+      "executions": [
+       {
+        "node_run_id": "id-21",
+        "run_id": "run-8",
+        "status": "completed",
+        "reason": "cheapest",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 317,
+        "missing_evidence": []
+       },
+       {
+        "node_run_id": "id-23",
+        "run_id": "run-10",
+        "status": "completed",
+        "reason": "most_expensive",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 317,
+        "missing_evidence": []
+       }
+      ],
+      "sessions": 1,
+      "model_tier": "sonnet",
+      "estimate_tokens": 1661,
+      "estimate_basis": "evidence_size"
+     }
+    ],
+    "already_judged": [],
+    "model_tier": "sonnet",
+    "cap_tokens": 5228,
+    "audited_run_ids": [
+     "run-10",
+     "run-9",
+     "run-8",
+     "run-7",
+     "run-6",
+     "run-5",
+     "run-4",
+     "run-3",
+     "run-2",
+     "run-1"
+    ],
+    "request": {
+     "nodes": [
+      "reference:pipelines/subject.yaml/draft",
+      "reference:pipelines/subject.yaml/check",
+      "reference:pipelines/subject.yaml/report",
+      "reference:pipelines/subject.yaml/archive"
+     ],
+     "suspects": false,
+     "rejudge": [],
+     "last_runs": null
+    }
+   },
+   "cap_tokens": 5228,
+   "approved_cap_tokens": 5128,
+   "dropped_nodes": [
+    "reference:pipelines/subject.yaml/report"
+   ],
+   "evidence_fingerprint": "8f9c0bdcdb258673d75b78c37cf2451355f6faa775f7cc76c75935b822e00abd",
+   "audit_run_id": "id-25",
+   "superseded_by": null,
+   "not_covered": [
+    {
+     "node_identity": "reference:pipelines/subject.yaml/archive",
+     "reason": "no executed run in the audited window"
+    },
+    {
+     "node_identity": "reference:pipelines/subject.yaml/report",
+     "reason": "dropped at approval"
+    },
+    {
+     "node_identity": "reference:pipelines/subject.yaml/check",
+     "reason": "spend cap reached: the run's measured tokens plus this session's estimate exceed the cap"
+    }
+   ],
+   "status_reason": null,
+   "created_at": "2026-04-10T00:00:00Z",
+   "updated_at": "2026-04-10T00:00:00Z",
+   "costs": [
+    {
+     "deep_audit_id": "id-24",
+     "audit_node_run_id": "id-26",
+     "node_identity": "reference:pipelines/subject.yaml/draft",
+     "definition_hash": "hash-draft-2",
+     "model_tier": "sonnet",
+     "input_tokens": 1000,
+     "output_tokens": 1000,
+     "cache_creation_tokens": null,
+     "cache_read_tokens": null,
+     "thinking_tokens": null,
+     "created_at": "2026-04-10T00:00:00Z"
+    }
+   ],
+   "measured_tokens": 2000,
+   "verdicts": [
+    {
+     "node_run_id": "id-16",
+     "node_id": "draft",
+     "short_id": "draft",
+     "sub_run_depth": 0,
+     "scope": "intent",
+     "scope_version": 1,
+     "verdict": "pass",
+     "severity": null,
+     "reason": "Evidence satisfies it.",
+     "origin": null,
+     "handbook_rule": null,
+     "proposal": null,
+     "evidence": [
+      {
+       "kind": "node_run",
+       "id": "id-16",
+       "fields": [
+        "inputs",
+        "output",
+        "duration",
+        "status"
+       ]
+      },
+      {
+       "kind": "node_run_turns",
+       "ids": [
+        "turn-id-16"
+       ]
+      },
+      {
+       "kind": "offered_context",
+       "node_run_id": "id-16",
+       "attempt_number": 1
+      },
+      {
+       "kind": "node_run",
+       "id": "id-20",
+       "fields": [
+        "inputs",
+        "output",
+        "duration",
+        "status"
+       ]
+      },
+      {
+       "kind": "node_run_turns",
+       "ids": [
+        "turn-id-20"
+       ]
+      },
+      {
+       "kind": "offered_context",
+       "node_run_id": "id-20",
+       "attempt_number": 1
+      }
+     ],
+     "cached_from_node_run_id": null,
+     "cached_verdict": null,
+     "inputs_digest": "",
+     "deep_audit_id": "id-24",
+     "node_identity": "reference:pipelines/subject.yaml/draft",
+     "execution_node_run_ids": [
+      "id-16",
+      "id-20"
+     ]
+    },
+    {
+     "node_run_id": "id-16",
+     "node_id": "draft",
+     "short_id": "draft",
+     "sub_run_depth": 0,
+     "scope": "correctness",
+     "scope_version": 1,
+     "verdict": "unauditable",
+     "severity": null,
+     "reason": "auditor returned an invalid verdict: the auditor returned no verdict for the requested correctness scope",
+     "origin": null,
+     "handbook_rule": null,
+     "proposal": null,
+     "evidence": [
+      {
+       "kind": "node_run",
+       "id": "id-16",
+       "fields": [
+        "inputs",
+        "output",
+        "duration",
+        "status"
+       ]
+      },
+      {
+       "kind": "node_run_turns",
+       "ids": [
+        "turn-id-16"
+       ]
+      },
+      {
+       "kind": "offered_context",
+       "node_run_id": "id-16",
+       "attempt_number": 1
+      },
+      {
+       "kind": "node_run",
+       "id": "id-20",
+       "fields": [
+        "inputs",
+        "output",
+        "duration",
+        "status"
+       ]
+      },
+      {
+       "kind": "node_run_turns",
+       "ids": [
+        "turn-id-20"
+       ]
+      },
+      {
+       "kind": "offered_context",
+       "node_run_id": "id-20",
+       "attempt_number": 1
+      }
+     ],
+     "cached_from_node_run_id": null,
+     "cached_verdict": null,
+     "inputs_digest": "",
+     "deep_audit_id": "id-24",
+     "node_identity": "reference:pipelines/subject.yaml/draft",
+     "execution_node_run_ids": [
+      "id-16",
+      "id-20"
+     ]
+    },
+    {
+     "node_run_id": "id-16",
+     "node_id": "draft",
+     "short_id": "draft",
+     "sub_run_depth": 0,
+     "scope": "efficiency",
+     "scope_version": 1,
+     "verdict": "pass",
+     "severity": null,
+     "reason": "Evidence satisfies it.",
+     "origin": null,
+     "handbook_rule": null,
+     "proposal": null,
+     "evidence": [
+      {
+       "kind": "node_run",
+       "id": "id-16",
+       "fields": [
+        "inputs",
+        "output",
+        "duration",
+        "status"
+       ]
+      },
+      {
+       "kind": "node_run_turns",
+       "ids": [
+        "turn-id-16"
+       ]
+      },
+      {
+       "kind": "offered_context",
+       "node_run_id": "id-16",
+       "attempt_number": 1
+      },
+      {
+       "kind": "node_run",
+       "id": "id-20",
+       "fields": [
+        "inputs",
+        "output",
+        "duration",
+        "status"
+       ]
+      },
+      {
+       "kind": "node_run_turns",
+       "ids": [
+        "turn-id-20"
+       ]
+      },
+      {
+       "kind": "offered_context",
+       "node_run_id": "id-20",
+       "attempt_number": 1
+      }
+     ],
+     "cached_from_node_run_id": null,
+     "cached_verdict": null,
+     "inputs_digest": "",
+     "deep_audit_id": "id-24",
+     "node_identity": "reference:pipelines/subject.yaml/draft",
+     "execution_node_run_ids": [
+      "id-16",
+      "id-20"
+     ]
+    },
+    {
+     "node_run_id": "id-16",
+     "node_id": "draft",
+     "short_id": "draft",
+     "sub_run_depth": 0,
+     "scope": "fit",
+     "scope_version": 1,
+     "verdict": "finding",
+     "severity": "warn",
+     "reason": "The recorded work was a mechanical rewrite.",
+     "origin": "projection_or_topology",
+     "handbook_rule": "node-type-selection",
+     "proposal": "Replace the draft agent node with a script node.",
+     "evidence": [
+      {
+       "kind": "node_run",
+       "id": "id-16",
+       "fields": [
+        "inputs",
+        "output",
+        "duration",
+        "status"
+       ]
+      },
+      {
+       "kind": "node_run_turns",
+       "ids": [
+        "turn-id-16"
+       ]
+      },
+      {
+       "kind": "offered_context",
+       "node_run_id": "id-16",
+       "attempt_number": 1
+      },
+      {
+       "kind": "node_run",
+       "id": "id-20",
+       "fields": [
+        "inputs",
+        "output",
+        "duration",
+        "status"
+       ]
+      },
+      {
+       "kind": "node_run_turns",
+       "ids": [
+        "turn-id-20"
+       ]
+      },
+      {
+       "kind": "offered_context",
+       "node_run_id": "id-20",
+       "attempt_number": 1
+      }
+     ],
+     "cached_from_node_run_id": null,
+     "cached_verdict": null,
+     "inputs_digest": "",
+     "deep_audit_id": "id-24",
+     "node_identity": "reference:pipelines/subject.yaml/draft",
+     "execution_node_run_ids": [
+      "id-16",
+      "id-20"
+     ]
+    },
+    {
+     "node_run_id": "id-16",
+     "node_id": "draft",
+     "short_id": "draft",
+     "sub_run_depth": 0,
+     "scope": "robustness",
+     "scope_version": 1,
+     "verdict": "pass",
+     "severity": null,
+     "reason": "Evidence satisfies it.",
+     "origin": null,
+     "handbook_rule": null,
+     "proposal": null,
+     "evidence": [
+      {
+       "kind": "node_run",
+       "id": "id-16",
+       "fields": [
+        "inputs",
+        "output",
+        "duration",
+        "status"
+       ]
+      },
+      {
+       "kind": "node_run_turns",
+       "ids": [
+        "turn-id-16"
+       ]
+      },
+      {
+       "kind": "offered_context",
+       "node_run_id": "id-16",
+       "attempt_number": 1
+      },
+      {
+       "kind": "node_run",
+       "id": "id-20",
+       "fields": [
+        "inputs",
+        "output",
+        "duration",
+        "status"
+       ]
+      },
+      {
+       "kind": "node_run_turns",
+       "ids": [
+        "turn-id-20"
+       ]
+      },
+      {
+       "kind": "offered_context",
+       "node_run_id": "id-20",
+       "attempt_number": 1
+      }
+     ],
+     "cached_from_node_run_id": null,
+     "cached_verdict": null,
+     "inputs_digest": "",
+     "deep_audit_id": "id-24",
+     "node_identity": "reference:pipelines/subject.yaml/draft",
+     "execution_node_run_ids": [
+      "id-16",
+      "id-20"
+     ]
+    }
+   ]
+  }
+ },
+ "node_history_execution": {
+  "type": "node_history_execution",
+  "node_run_id": "id-16",
+  "run_id": "run-6",
+  "node_identity": "reference:pipelines/subject.yaml/draft",
+  "definition_hash": "hash-draft-2",
+  "execution_root_commit": null,
+  "sub_run_depth": 0,
+  "status": "completed",
+  "start_timestamp": "2026-04-02T16:00:05Z",
+  "end_timestamp": "2026-04-02T16:00:14Z",
+  "duration_seconds": 9.0,
+  "attempt": 1,
+  "pack_revision": "rev-b",
+  "served_model": null,
+  "binding_profile": null,
+  "total_tokens": 1165,
+  "usage": {
+   "input_tokens": 1105,
+   "output_tokens": 60,
+   "cache_creation_tokens": null,
+   "cache_read_tokens": null,
+   "thinking_tokens": null
+  },
+  "detail_pruned": false,
+  "inputs": {
+   "payload": "p5"
+  },
+  "output": "answer 5",
+  "output_detail": null,
+  "retries": 0,
+  "watchdog_recoveries": 0,
+  "watchdog_not_attempted": null,
+  "failure_reason": null,
+  "failure_diagnostic": null,
+  "stall_terminated_at": null,
+  "prefix_composition": {
+   "attempt_number": 1,
+   "source": "measured",
+   "total_tokens": 1200,
+   "assistant_base_tokens": null,
+   "mcp_tool_schema_tokens": null,
+   "instruction_file_tokens": null,
+   "listing_tokens": null,
+   "node_prompt_tokens": null,
+   "unattributed_tokens": null,
+   "derivation": null,
+   "instruction_sources": null
+  },
+  "audit_verdicts": [],
+  "deep_audit_verdicts": [
+   {
+    "node_run_id": "id-16",
+    "node_id": "draft",
+    "short_id": "draft",
+    "sub_run_depth": 0,
+    "scope": "intent",
+    "scope_version": 1,
+    "verdict": "pass",
+    "severity": null,
+    "reason": "Evidence satisfies it.",
+    "origin": null,
+    "handbook_rule": null,
+    "proposal": null,
+    "evidence": [
+     {
+      "kind": "node_run",
+      "id": "id-16",
+      "fields": [
+       "inputs",
+       "output",
+       "duration",
+       "status"
+      ]
+     },
+     {
+      "kind": "node_run_turns",
+      "ids": [
+       "turn-id-16"
+      ]
+     },
+     {
+      "kind": "offered_context",
+      "node_run_id": "id-16",
+      "attempt_number": 1
+     },
+     {
+      "kind": "node_run",
+      "id": "id-20",
+      "fields": [
+       "inputs",
+       "output",
+       "duration",
+       "status"
+      ]
+     },
+     {
+      "kind": "node_run_turns",
+      "ids": [
+       "turn-id-20"
+      ]
+     },
+     {
+      "kind": "offered_context",
+      "node_run_id": "id-20",
+      "attempt_number": 1
+     }
+    ],
+    "cached_from_node_run_id": null,
+    "cached_verdict": null,
+    "inputs_digest": "",
+    "deep_audit_id": "id-24",
+    "node_identity": "reference:pipelines/subject.yaml/draft",
+    "execution_node_run_ids": [
+     "id-16",
+     "id-20"
+    ]
+   },
+   {
+    "node_run_id": "id-16",
+    "node_id": "draft",
+    "short_id": "draft",
+    "sub_run_depth": 0,
+    "scope": "correctness",
+    "scope_version": 1,
+    "verdict": "unauditable",
+    "severity": null,
+    "reason": "auditor returned an invalid verdict: the auditor returned no verdict for the requested correctness scope",
+    "origin": null,
+    "handbook_rule": null,
+    "proposal": null,
+    "evidence": [
+     {
+      "kind": "node_run",
+      "id": "id-16",
+      "fields": [
+       "inputs",
+       "output",
+       "duration",
+       "status"
+      ]
+     },
+     {
+      "kind": "node_run_turns",
+      "ids": [
+       "turn-id-16"
+      ]
+     },
+     {
+      "kind": "offered_context",
+      "node_run_id": "id-16",
+      "attempt_number": 1
+     },
+     {
+      "kind": "node_run",
+      "id": "id-20",
+      "fields": [
+       "inputs",
+       "output",
+       "duration",
+       "status"
+      ]
+     },
+     {
+      "kind": "node_run_turns",
+      "ids": [
+       "turn-id-20"
+      ]
+     },
+     {
+      "kind": "offered_context",
+      "node_run_id": "id-20",
+      "attempt_number": 1
+     }
+    ],
+    "cached_from_node_run_id": null,
+    "cached_verdict": null,
+    "inputs_digest": "",
+    "deep_audit_id": "id-24",
+    "node_identity": "reference:pipelines/subject.yaml/draft",
+    "execution_node_run_ids": [
+     "id-16",
+     "id-20"
+    ]
+   },
+   {
+    "node_run_id": "id-16",
+    "node_id": "draft",
+    "short_id": "draft",
+    "sub_run_depth": 0,
+    "scope": "efficiency",
+    "scope_version": 1,
+    "verdict": "pass",
+    "severity": null,
+    "reason": "Evidence satisfies it.",
+    "origin": null,
+    "handbook_rule": null,
+    "proposal": null,
+    "evidence": [
+     {
+      "kind": "node_run",
+      "id": "id-16",
+      "fields": [
+       "inputs",
+       "output",
+       "duration",
+       "status"
+      ]
+     },
+     {
+      "kind": "node_run_turns",
+      "ids": [
+       "turn-id-16"
+      ]
+     },
+     {
+      "kind": "offered_context",
+      "node_run_id": "id-16",
+      "attempt_number": 1
+     },
+     {
+      "kind": "node_run",
+      "id": "id-20",
+      "fields": [
+       "inputs",
+       "output",
+       "duration",
+       "status"
+      ]
+     },
+     {
+      "kind": "node_run_turns",
+      "ids": [
+       "turn-id-20"
+      ]
+     },
+     {
+      "kind": "offered_context",
+      "node_run_id": "id-20",
+      "attempt_number": 1
+     }
+    ],
+    "cached_from_node_run_id": null,
+    "cached_verdict": null,
+    "inputs_digest": "",
+    "deep_audit_id": "id-24",
+    "node_identity": "reference:pipelines/subject.yaml/draft",
+    "execution_node_run_ids": [
+     "id-16",
+     "id-20"
+    ]
+   },
+   {
+    "node_run_id": "id-16",
+    "node_id": "draft",
+    "short_id": "draft",
+    "sub_run_depth": 0,
+    "scope": "fit",
+    "scope_version": 1,
+    "verdict": "finding",
+    "severity": "warn",
+    "reason": "The recorded work was a mechanical rewrite.",
+    "origin": "projection_or_topology",
+    "handbook_rule": "node-type-selection",
+    "proposal": "Replace the draft agent node with a script node.",
+    "evidence": [
+     {
+      "kind": "node_run",
+      "id": "id-16",
+      "fields": [
+       "inputs",
+       "output",
+       "duration",
+       "status"
+      ]
+     },
+     {
+      "kind": "node_run_turns",
+      "ids": [
+       "turn-id-16"
+      ]
+     },
+     {
+      "kind": "offered_context",
+      "node_run_id": "id-16",
+      "attempt_number": 1
+     },
+     {
+      "kind": "node_run",
+      "id": "id-20",
+      "fields": [
+       "inputs",
+       "output",
+       "duration",
+       "status"
+      ]
+     },
+     {
+      "kind": "node_run_turns",
+      "ids": [
+       "turn-id-20"
+      ]
+     },
+     {
+      "kind": "offered_context",
+      "node_run_id": "id-20",
+      "attempt_number": 1
+     }
+    ],
+    "cached_from_node_run_id": null,
+    "cached_verdict": null,
+    "inputs_digest": "",
+    "deep_audit_id": "id-24",
+    "node_identity": "reference:pipelines/subject.yaml/draft",
+    "execution_node_run_ids": [
+     "id-16",
+     "id-20"
+    ]
+   },
+   {
+    "node_run_id": "id-16",
+    "node_id": "draft",
+    "short_id": "draft",
+    "sub_run_depth": 0,
+    "scope": "robustness",
+    "scope_version": 1,
+    "verdict": "pass",
+    "severity": null,
+    "reason": "Evidence satisfies it.",
+    "origin": null,
+    "handbook_rule": null,
+    "proposal": null,
+    "evidence": [
+     {
+      "kind": "node_run",
+      "id": "id-16",
+      "fields": [
+       "inputs",
+       "output",
+       "duration",
+       "status"
+      ]
+     },
+     {
+      "kind": "node_run_turns",
+      "ids": [
+       "turn-id-16"
+      ]
+     },
+     {
+      "kind": "offered_context",
+      "node_run_id": "id-16",
+      "attempt_number": 1
+     },
+     {
+      "kind": "node_run",
+      "id": "id-20",
+      "fields": [
+       "inputs",
+       "output",
+       "duration",
+       "status"
+      ]
+     },
+     {
+      "kind": "node_run_turns",
+      "ids": [
+       "turn-id-20"
+      ]
+     },
+     {
+      "kind": "offered_context",
+      "node_run_id": "id-20",
+      "attempt_number": 1
+     }
+    ],
+    "cached_from_node_run_id": null,
+    "cached_verdict": null,
+    "inputs_digest": "",
+    "deep_audit_id": "id-24",
+    "node_identity": "reference:pipelines/subject.yaml/draft",
+    "execution_node_run_ids": [
+     "id-16",
+     "id-20"
+    ]
+   }
+  ],
+  "audit_tokens": null,
+  "turns": [
+   {
+    "turn_index": 0,
+    "turn_kind": "human_prompt",
+    "prompt_source": "node_prompt",
+    "tool_name": null,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "sub_agent": null
+   }
+  ]
+ },
+ "deep_audit_plan_suspects": {
+  "type": "deep_audit_plan",
+  "plan": {
+   "id": "id-27",
+   "project_id": "project-audit-1",
+   "pipeline_id": "pipeline-audit-1",
+   "status": "proposed",
+   "plan": {
+    "nodes": [
+     {
+      "node_identity": "reference:pipelines/subject.yaml/check",
+      "node_type": "script",
+      "definition_hash": "hash-check",
+      "definition": {
+       "id": "check",
+       "type": "script",
+       "script": "echo ok"
+      },
+      "sources": [
+       {
+        "kind": "inline_script",
+        "path": null,
+        "size": 7,
+        "full_size": 7,
+        "digest": "7d10fced96b38c84f90db07708f266e83da48ca763189eaed7fe1a00348385eb",
+        "changed_since_run": null
+       }
+      ],
+      "executions": [
+       {
+        "node_run_id": "id-1",
+        "run_id": "run-1",
+        "status": "completed",
+        "reason": "diverging",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 314,
+        "missing_evidence": []
+       },
+       {
+        "node_run_id": "id-4",
+        "run_id": "run-4",
+        "status": "failed",
+        "reason": "diverging",
+        "transcript_size": 0,
+        "rendered_prompt_size": 0,
+        "log_size": 0,
+        "evidence_size": 313,
+        "missing_evidence": []
+       }
+      ],
+      "sessions": 1,
+      "model_tier": "sonnet",
+      "estimate_tokens": 2000,
+      "estimate_basis": "deep_audit_costs"
+     }
+    ],
+    "already_judged": [],
+    "model_tier": "sonnet",
+    "cap_tokens": 2000,
+    "audited_run_ids": [
+     "run-10",
+     "run-9",
+     "run-8",
+     "run-7",
+     "run-6",
+     "run-5",
+     "run-4",
+     "run-3",
+     "run-2",
+     "run-1"
+    ],
+    "request": {
+     "nodes": null,
+     "suspects": true,
+     "rejudge": [],
+     "last_runs": null
+    }
+   },
+   "cap_tokens": 2000,
+   "approved_cap_tokens": null,
+   "dropped_nodes": [],
+   "evidence_fingerprint": "e8ef8001dd199d4b7503fed10ba4ae3def0a6faf222339472207bcff75bf0dc8",
+   "audit_run_id": null,
+   "superseded_by": null,
+   "not_covered": [
+    {
+     "node_identity": "reference:pipelines/subject.yaml/archive",
+     "reason": "no executed run in the audited window"
+    }
+   ],
+   "status_reason": null,
+   "created_at": "2026-04-10T00:00:00Z",
+   "updated_at": "2026-04-10T00:00:00Z"
+  }
+ },
+ "deep_audit_plan_already_judged": {
+  "type": "deep_audit_plan",
+  "plan": {
+   "id": "id-28",
+   "project_id": "project-audit-1",
+   "pipeline_id": "pipeline-audit-1",
+   "status": "proposed",
+   "plan": {
+    "nodes": [],
+    "already_judged": [
+     {
+      "node_identity": "reference:pipelines/subject.yaml/check",
+      "definition_hash": "hash-check",
+      "verdict_ids": [
+       "id-29",
+       "id-30",
+       "id-31",
+       "id-32",
+       "id-33"
+      ]
+     }
+    ],
+    "model_tier": "sonnet",
+    "cap_tokens": 0,
+    "audited_run_ids": [
+     "run-10",
+     "run-9",
+     "run-8",
+     "run-7",
+     "run-6",
+     "run-5",
+     "run-4",
+     "run-3",
+     "run-2",
+     "run-1"
+    ],
+    "request": {
+     "nodes": [
+      "reference:pipelines/subject.yaml/check"
+     ],
+     "suspects": false,
+     "rejudge": [],
+     "last_runs": null
+    }
+   },
+   "cap_tokens": 0,
+   "approved_cap_tokens": null,
+   "dropped_nodes": [],
+   "evidence_fingerprint": "b4d528db98e8b56ea7f45d2df6b33b9925aa97010eb6e31684090b9a76381e03",
+   "audit_run_id": null,
+   "superseded_by": null,
+   "not_covered": [],
+   "status_reason": null,
+   "created_at": "2026-04-10T00:00:00Z",
+   "updated_at": "2026-04-10T00:00:00Z"
+  }
+ }
+}

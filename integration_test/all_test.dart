@@ -1,0 +1,180 @@
+// Copyright 2026 Dennis Logghe
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import 'package:integration_test/integration_test.dart';
+
+import 'app_launch_test.dart' as app_launch;
+import 'auth_gate_test.dart' as auth_gate;
+import 'canvas_dag_renderer_test.dart' as canvas_dag_renderer;
+import 'connection_status_test.dart' as connection_status;
+import 'node_detail_test.dart' as node_detail;
+import 'pipeline_editor_test.dart' as pipeline_editor;
+import 'pipeline_editor_active_run_test.dart' as pipeline_editor_active_run;
+import 'pipeline_editor_run_button_test.dart' as pipeline_editor_run_button;
+import 'oauth_test.dart' as oauth;
+import 'pipeline_launcher_test.dart' as pipeline_launcher;
+import 'pipeline_monitor_test.dart' as pipeline_monitor;
+import 'pipeline_overview_test.dart' as pipeline_overview;
+import 'project_selection_test.dart' as project_selection;
+import 'dev_json_discovery_test.dart' as dev_json_discovery;
+import 'global_chat_test.dart' as global_chat;
+import 'thread_list_test.dart' as thread_list;
+import 'token_wire_contract_test.dart' as token_wire_contract;
+import 'run_tokens_tab_test.dart' as run_tokens_tab;
+import 'inspector_interactions_tab_test.dart' as inspector_interactions_tab;
+import 'req_ui_028_test.dart' as req_ui_028;
+import 'req_ui_029_test.dart' as req_ui_029;
+import 'req_ui_043_test.dart' as req_ui_043;
+import 'req_ui_081_test.dart' as req_ui_081;
+import 'req_ui_101_test.dart' as req_ui_101;
+import 'req_ui_133_test.dart' as req_ui_133;
+import 'req_ui_099_test.dart' as req_ui_099;
+import 'req_ui_082_shell_test.dart' as req_ui_082_shell;
+import 'req_ui_082_status_bar_test.dart' as req_ui_082_status_bar;
+import 'req_ui_136_test.dart' as req_ui_136;
+import 'req_ui_083_test.dart' as req_ui_083;
+import 'req_ui_087_test.dart' as req_ui_087;
+import 'req_ui_100_shell_test.dart' as req_ui_100_shell;
+import 'req_ui_100_run_controls_test.dart' as req_ui_100_run_controls;
+import 'req_ui_100_inspector_test.dart' as req_ui_100_inspector;
+import 'req_ui_100_phone_inspector_test.dart' as req_ui_100_phone_inspector;
+import 'req_ui_100_incidents_test.dart' as req_ui_100_incidents;
+import 'req_ui_100_touch_test.dart' as req_ui_100_touch;
+import 'req_ui_100_compact_shell_test.dart' as req_ui_100_compact_shell;
+import 'req_ui_120_test.dart' as req_ui_120;
+import 'req_ui_127_test.dart' as req_ui_127;
+import 'req_ui_128_test.dart' as req_ui_128;
+import 'req_ui_134_demo_test.dart' as req_ui_134_demo;
+import 'req_ui_134_test.dart' as req_ui_134;
+import 'req_ui_135_test.dart' as req_ui_135;
+import 'req_ui_086_table_test.dart' as req_ui_086_table;
+import 'req_ui_086_panel_test.dart' as req_ui_086_panel;
+import 'req_ui_086_inputs_test.dart' as req_ui_086_inputs;
+import 'req_ui_102_editor_chrome_test.dart' as req_ui_102_editor_chrome;
+import 'req_ui_102_launcher_form_test.dart' as req_ui_102_launcher_form;
+import 'req_ui_102_launch_handoff_test.dart' as req_ui_102_launch_handoff;
+import 'req_ui_102_read_only_test.dart' as req_ui_102_read_only;
+import 'req_ui_102_review_on_open_test.dart' as req_ui_102_review_on_open;
+import 'req_ui_102_right_panel_test.dart' as req_ui_102_right_panel;
+import 'req_ui_102_table_test.dart' as req_ui_102_table;
+import 'req_ui_102_topology_test.dart' as req_ui_102_topology;
+import 'req_ui_102_demo_test.dart' as req_ui_102_demo;
+import 'req_ui_104_demo_test.dart' as req_ui_104_demo;
+import 'node_analytics_test.dart' as node_analytics;
+import 'node_history_test.dart' as node_history;
+import 'req_ui_104_test.dart' as req_ui_104;
+import 'command_palette_test.dart' as command_palette;
+import 'req_bug_013_demo_fixtures_test.dart' as req_bug_013_demo_fixtures;
+import 'req_ui_109_test.dart' as req_ui_109;
+import 'req_ui_113_sub_pipeline_drilldown_test.dart' as req_ui_113;
+import 'req_ui_116_repair_run_drilldown_test.dart' as req_ui_116;
+import 'req_ui_118_test.dart' as req_ui_118;
+import 'req_ui_131_test.dart' as req_ui_131;
+import 'req_ui_139_test.dart' as req_ui_139;
+import 'req_ui_119_test.dart' as req_ui_119;
+import 'req_bug_011_test.dart' as req_bug_011;
+import 'req_bug_016_test.dart' as req_bug_016;
+import 'req_bug_026_test.dart' as req_bug_026;
+import 'req_bug_027_test.dart' as req_bug_027;
+import 'req_ui_080_companion_test.dart' as req_ui_080_companion;
+import 'req_ui_080_demo_test.dart' as req_ui_080_demo;
+import 'req_ui_080_test.dart' as req_ui_080;
+import 'req_platform_081_test.dart' as req_platform_081;
+import 'req_ui_108_demo_test.dart' as req_ui_108_demo;
+import 'req_ui_108_test.dart' as req_ui_108;
+import 'server_url_test.dart' as server_url;
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  app_launch.main();
+  dev_json_discovery.main();
+  global_chat.main();
+  thread_list.main();
+  token_wire_contract.main();
+  req_ui_109.main();
+  req_ui_113.main();
+  req_ui_116.main();
+  req_ui_118.main();
+  req_ui_131.main();
+  req_ui_139.main();
+  req_ui_119.main();
+  req_ui_108.main();
+  req_platform_081.main();
+  req_ui_108_demo.main();
+  run_tokens_tab.main();
+  inspector_interactions_tab.main();
+  req_ui_028.main();
+  req_ui_029.main();
+  req_ui_043.main();
+  req_ui_081.main();
+  req_ui_099.main();
+  req_ui_101.main();
+  req_ui_133.main();
+  server_url.main();
+  auth_gate.main();
+  oauth.main();
+  connection_status.main();
+  project_selection.main();
+  pipeline_overview.main();
+  pipeline_launcher.main();
+  pipeline_monitor.main();
+  node_detail.main();
+  pipeline_editor.main();
+  pipeline_editor_run_button.main();
+  pipeline_editor_active_run.main();
+  canvas_dag_renderer.main();
+  req_ui_082_shell.main();
+  req_ui_136.main();
+  req_ui_082_status_bar.main();
+  req_ui_083.main();
+  req_ui_087.main();
+  req_ui_100_shell.main();
+  req_ui_100_run_controls.main();
+  req_ui_100_inspector.main();
+  req_ui_100_phone_inspector.main();
+  req_ui_100_incidents.main();
+  req_ui_100_touch.main();
+  req_ui_100_compact_shell.main();
+  req_ui_120.main();
+  req_ui_127.main();
+  req_ui_128.main();
+  req_ui_134.main();
+  req_ui_134_demo.main();
+  req_ui_135.main();
+  req_ui_086_table.main();
+  req_ui_086_panel.main();
+  req_ui_086_inputs.main();
+  req_ui_102_editor_chrome.main();
+  req_ui_102_launcher_form.main();
+  req_ui_102_launch_handoff.main();
+  req_ui_102_read_only.main();
+  req_ui_102_review_on_open.main();
+  req_ui_102_right_panel.main();
+  req_ui_102_table.main();
+  req_ui_102_topology.main();
+  req_ui_102_demo.main();
+  req_ui_104.main();
+  req_ui_104_demo.main();
+  node_history.main();
+  node_analytics.main();
+  command_palette.main();
+  req_ui_080.main();
+  req_ui_080_companion.main();
+  req_ui_080_demo.main();
+  req_bug_013_demo_fixtures.main();
+  req_bug_011.main();
+  req_bug_016.main();
+  req_bug_026.main();
+  req_bug_027.main();
+}

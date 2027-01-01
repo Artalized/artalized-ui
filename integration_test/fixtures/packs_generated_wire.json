@@ -1,0 +1,40 @@
+{
+  "packs_healthy": {
+    "type": "installed_packs_list",
+    "packs": [
+      {
+        "name": "reference-generated",
+        "version": "0.1.0",
+        "supported_artalized_version": ">=0.1.0, <0.2.0",
+        "signature": {
+          "status": "unsigned"
+        },
+        "provenance": "generated",
+        "generated_by": "reference",
+        "generation_key": "00000000000000000000000000000000",
+        "generation_error": null,
+        "pipelines_shipped": 1,
+        "pipelines_registered": 1,
+        "state": "installed"
+      }
+    ]
+  },
+  "packs_failing": {
+    "type": "installed_packs_list",
+    "packs": [
+      {
+        "name": "reference-generated",
+        "signature": {
+          "status": "unsigned"
+        },
+        "provenance": "generated",
+        "generated_by": "reference",
+        "generation_key": null,
+        "generation_error": "Generated pack 'reference-generated' could not be produced by the extension 'reference': <traceback elided>\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)",
+        "pipelines_shipped": 0,
+        "pipelines_registered": 0,
+        "state": "installed"
+      }
+    ]
+  }
+}

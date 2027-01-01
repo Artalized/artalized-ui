@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "build": "0.2.0+7",
+  "tag": "v0.2.0",
+  "published_at": "2026-01-02T00:00:00Z",
+  "release_url": "https://artalized.com/downloads/client/v0.2.0/",
+  "public_api_major": 1,
+  "assets": [
+    {
+      "platform": "android-bundle",
+      "name": "artalized_ui-0.2.0+7-android.aab",
+      "url": "https://artalized.com/downloads/client/v0.2.0/artalized_ui-0.2.0%2B7-android.aab",
+      "sha256": "05e4d434bee0ee9134b3e5a2e7c051c3992d382b53a02873babeb91f8ce4144d",
+      "size": 11
+    },
+    {
+      "platform": "android",
+      "name": "artalized_ui-0.2.0+7-android.apk",
+      "url": "https://artalized.com/downloads/client/v0.2.0/artalized_ui-0.2.0%2B7-android.apk",
+      "sha256": "7e66fefbfcd25214f9d8697d3fdd84c72cc551e67e4b84f0c8af245f53aad9f4",
+      "size": 11
+    },
+    {
+      "platform": "linux",
+      "name": "artalized_ui-0.2.0+7-linux-x64.tar.gz",
+      "url": "https://artalized.com/downloads/client/v0.2.0/artalized_ui-0.2.0%2B7-linux-x64.tar.gz",
+      "sha256": "8c5d72f9c097abfc09cfcbfc042fac3c37f6f2ad684a89e31f08beb00c506a5b",
+      "size": 16
+    },
+    {
+      "platform": "web",
+      "name": "artalized_ui-0.2.0+7-web.tar.gz",
+      "url": "https://artalized.com/downloads/client/v0.2.0/artalized_ui-0.2.0%2B7-web.tar.gz",
+      "sha256": "46a9405dec8f9c20e5b26cb3b4db3a443ce636abc1881a6f4922a576cd0d2637",
+      "size": 10
+    }
+  ]
+}

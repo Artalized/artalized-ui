@@ -1,0 +1,793 @@
+{
+  "runs_get": {
+    "type": "run",
+    "run": {
+      "id": "run-fan-1",
+      "pipeline_id": "pipeline-fan-1",
+      "branch_id": "branch-fan-1",
+      "branch_name": "main",
+      "run_number": 1,
+      "trigger_source": "api",
+      "trigger_metadata": null,
+      "dag_snapshot_id": "snapshot-fan-1",
+      "parent_run_id": null,
+      "status": "running",
+      "start_timestamp": "2026-04-01T00:00:00Z",
+      "end_timestamp": null,
+      "failure_reason": null,
+      "failure_kind": null,
+      "validation_errors": [],
+      "invocation_context": null,
+      "result": null,
+      "binding_profile": null,
+      "max_retries": null,
+      "timeout_seconds": null,
+      "audit_option": null,
+      "non_interactive": false,
+      "end_status": null,
+      "end_message": null,
+      "watchdog": null,
+      "resolved_config": {
+        "fan-records": {
+          "engine.assistant": {
+            "origin": "engine",
+            "value": "claude"
+          }
+        }
+      },
+      "audit": null,
+      "node_runs": [
+        {
+          "id": "node-run-0",
+          "run_id": "run-fan-1",
+          "node_id": "begin",
+          "short_id": null,
+          "item_key": null,
+          "attempt": 1,
+          "node_identity": "workspace:pipeline-fan-1/begin",
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:00Z",
+          "end_timestamp": "2026-04-01T00:00:00Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": null,
+          "output_detail": null,
+          "variable_scope": "run-fan-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "begin"
+        },
+        {
+          "id": "node-run-1",
+          "run_id": "run-fan-1",
+          "node_id": "regions.branches.0.nodes.check",
+          "short_id": "check",
+          "item_key": "regions/0",
+          "attempt": 1,
+          "node_identity": "workspace:pipeline-fan-1/check",
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:00Z",
+          "end_timestamp": "2026-04-01T00:00:00Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": "{\"value\": 0}",
+          "output_detail": null,
+          "variable_scope": "run-fan-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "check"
+        },
+        {
+          "id": "node-run-2",
+          "run_id": "run-fan-1",
+          "node_id": "regions.branches.0.nodes.rewrite",
+          "short_id": "rewrite",
+          "item_key": "regions/0",
+          "attempt": 1,
+          "node_identity": "workspace:pipeline-fan-1/rewrite",
+          "status": "skipped",
+          "start_timestamp": "2026-04-01T00:00:00Z",
+          "end_timestamp": "2026-04-01T00:00:00Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": null,
+          "output_detail": null,
+          "variable_scope": "run-fan-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "rewrite"
+        },
+        {
+          "id": "node-run-3",
+          "run_id": "run-fan-1",
+          "node_id": "regions.branches.0.nodes.write",
+          "short_id": "write",
+          "item_key": "regions/0",
+          "attempt": 1,
+          "node_identity": "workspace:pipeline-fan-1/write",
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:00Z",
+          "end_timestamp": "2026-04-01T00:00:00Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": "written-a",
+          "output_detail": null,
+          "variable_scope": "run-fan-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "input_tokens": 11,
+            "output_tokens": 1,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null,
+            "cache_lapse": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 1,
+          "invocations": [
+            {
+              "attempt_number": 1,
+              "invocation_kind": "agent_node",
+              "outcome_status": "completed",
+              "usage_reported": true,
+              "usage": {
+                "input_tokens": 11,
+                "output_tokens": 1,
+                "cache_creation_tokens": null,
+                "cache_read_tokens": null,
+                "thinking_tokens": null,
+                "reported_cost": null
+              },
+              "reported_cost_scope": null,
+              "session_usage": null,
+              "served_model": "claude-sonnet-5-5",
+              "created_at": "2026-04-01T00:00:00Z"
+            }
+          ],
+          "served_model": "claude-sonnet-5-5",
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "write"
+        },
+        {
+          "id": "node-run-4",
+          "run_id": "run-fan-1",
+          "node_id": "regions.branches.1.nodes.check",
+          "short_id": "check",
+          "item_key": "regions/1",
+          "attempt": 1,
+          "node_identity": "workspace:pipeline-fan-1/check",
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:00Z",
+          "end_timestamp": "2026-04-01T00:00:00Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": "{\"value\": 1}",
+          "output_detail": null,
+          "variable_scope": "run-fan-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "check"
+        },
+        {
+          "id": "node-run-5",
+          "run_id": "run-fan-1",
+          "node_id": "regions.branches.1.nodes.rewrite",
+          "short_id": "rewrite",
+          "item_key": "regions/1",
+          "attempt": 1,
+          "node_identity": "workspace:pipeline-fan-1/rewrite",
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:00Z",
+          "end_timestamp": "2026-04-01T00:00:00Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": "rewritten",
+          "output_detail": null,
+          "variable_scope": "run-fan-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "rewrite"
+        },
+        {
+          "id": "node-run-6",
+          "run_id": "run-fan-1",
+          "node_id": "regions.branches.1.nodes.write",
+          "short_id": "write",
+          "item_key": "regions/1",
+          "attempt": 1,
+          "node_identity": "workspace:pipeline-fan-1/write",
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:00Z",
+          "end_timestamp": "2026-04-01T00:00:00Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": "written-b",
+          "output_detail": null,
+          "variable_scope": "run-fan-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "input_tokens": 22,
+            "output_tokens": 1,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null,
+            "cache_lapse": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 1,
+          "invocations": [
+            {
+              "attempt_number": 1,
+              "invocation_kind": "agent_node",
+              "outcome_status": "completed",
+              "usage_reported": true,
+              "usage": {
+                "input_tokens": 22,
+                "output_tokens": 1,
+                "cache_creation_tokens": null,
+                "cache_read_tokens": null,
+                "thinking_tokens": null,
+                "reported_cost": null
+              },
+              "reported_cost_scope": null,
+              "session_usage": null,
+              "served_model": "claude-sonnet-5-5",
+              "created_at": "2026-04-01T00:00:00Z"
+            }
+          ],
+          "served_model": "claude-sonnet-5-5",
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "write"
+        },
+        {
+          "id": "node-run-7",
+          "run_id": "run-fan-1",
+          "node_id": "regions.branches.2.nodes.check",
+          "short_id": "check",
+          "item_key": "regions/2",
+          "attempt": 1,
+          "node_identity": "workspace:pipeline-fan-1/check",
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:00Z",
+          "end_timestamp": "2026-04-01T00:00:00Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": "{\"value\": 0}",
+          "output_detail": null,
+          "variable_scope": "run-fan-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "check"
+        },
+        {
+          "id": "node-run-8",
+          "run_id": "run-fan-1",
+          "node_id": "regions.branches.2.nodes.rewrite",
+          "short_id": "rewrite",
+          "item_key": "regions/2",
+          "attempt": 1,
+          "node_identity": "workspace:pipeline-fan-1/rewrite",
+          "status": "skipped",
+          "start_timestamp": "2026-04-01T00:00:00Z",
+          "end_timestamp": "2026-04-01T00:00:00Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": null,
+          "output_detail": null,
+          "variable_scope": "run-fan-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "cache_lapse": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 0,
+          "invocations": [],
+          "served_model": null,
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "rewrite"
+        },
+        {
+          "id": "node-run-9",
+          "run_id": "run-fan-1",
+          "node_id": "regions.branches.2.nodes.write",
+          "short_id": "write",
+          "item_key": "regions/2",
+          "attempt": 1,
+          "node_identity": "workspace:pipeline-fan-1/write",
+          "status": "completed",
+          "start_timestamp": "2026-04-01T00:00:00Z",
+          "end_timestamp": "2026-04-01T00:00:00Z",
+          "failure_reason": null,
+          "recovery": null,
+          "recovery_outputs": [],
+          "output": "written-c",
+          "output_detail": null,
+          "variable_scope": "run-fan-1",
+          "failure_diagnostic": null,
+          "usage": {
+            "input_tokens": 33,
+            "output_tokens": 1,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "thinking_tokens": null,
+            "reported_cost": null,
+            "cache_lapse": null
+          },
+          "prompt_resolution": null,
+          "invocation_count": 1,
+          "invocations": [
+            {
+              "attempt_number": 1,
+              "invocation_kind": "agent_node",
+              "outcome_status": "completed",
+              "usage_reported": true,
+              "usage": {
+                "input_tokens": 33,
+                "output_tokens": 1,
+                "cache_creation_tokens": null,
+                "cache_read_tokens": null,
+                "thinking_tokens": null,
+                "reported_cost": null
+              },
+              "reported_cost_scope": null,
+              "session_usage": null,
+              "served_model": "claude-sonnet-5-5",
+              "created_at": "2026-04-01T00:00:00Z"
+            }
+          ],
+          "served_model": "claude-sonnet-5-5",
+          "audit_verdicts": [],
+          "audit_tokens": null,
+          "integration": null,
+          "last_output_at": null,
+          "output_chunks": [],
+          "resolved_inputs": {},
+          "node_name": "write"
+        }
+      ],
+      "usage_total": {
+        "input_tokens": 66,
+        "output_tokens": 3,
+        "cache_creation_tokens": null,
+        "cache_read_tokens": null,
+        "thinking_tokens": null,
+        "reported_cost": null
+      },
+      "fan_out_branches": []
+    }
+  },
+  "runs_dag": {
+    "type": "run_dag",
+    "dag": {
+      "run_id": "run-fan-1",
+      "variable_scope": "run-fan-1",
+      "pipeline_id": "pipeline-fan-1",
+      "dag_snapshot_id": "snapshot-fan-1",
+      "nodes": [
+        {
+          "group": null,
+          "id": "begin",
+          "type": "start",
+          "name": "begin",
+          "resource": "main",
+          "interactive": false,
+          "config": {},
+          "run_state": "completed",
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": 1,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "group": null,
+          "id": "check",
+          "type": "script",
+          "name": "check",
+          "resource": "echo check",
+          "interactive": false,
+          "config": {
+            "inputs": {
+              "item": "${nodes.regions.output}"
+            },
+            "outputs": {
+              "value": {
+                "type": "number"
+              }
+            },
+            "script": "echo check"
+          },
+          "run_state": "completed",
+          "item_runs": [
+            {
+              "node_run_id": "node-run-1",
+              "node_id": "regions.branches.0.nodes.check",
+              "item_key": "regions/0",
+              "attempt": 1,
+              "status": "completed",
+              "failure_reason": null,
+              "start_timestamp": "2026-04-01T00:00:00Z",
+              "end_timestamp": "2026-04-01T00:00:00Z",
+              "elapsed_seconds": 0.0
+            },
+            {
+              "node_run_id": "node-run-4",
+              "node_id": "regions.branches.1.nodes.check",
+              "item_key": "regions/1",
+              "attempt": 1,
+              "status": "completed",
+              "failure_reason": null,
+              "start_timestamp": "2026-04-01T00:00:00Z",
+              "end_timestamp": "2026-04-01T00:00:00Z",
+              "elapsed_seconds": 0.0
+            },
+            {
+              "node_run_id": "node-run-7",
+              "node_id": "regions.branches.2.nodes.check",
+              "item_key": "regions/2",
+              "attempt": 1,
+              "status": "completed",
+              "failure_reason": null,
+              "start_timestamp": "2026-04-01T00:00:00Z",
+              "end_timestamp": "2026-04-01T00:00:00Z",
+              "elapsed_seconds": 0.0
+            }
+          ],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": null,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "group": null,
+          "id": "regions",
+          "type": "fan-out",
+          "name": "regions",
+          "resource": "a, b, c",
+          "interactive": false,
+          "config": {
+            "inputs": {
+              "u": "${nodes.begin.output}"
+            }
+          },
+          "run_state": null,
+          "item_runs": [],
+          "failure_reason": null,
+          "elapsed_seconds": null,
+          "attempt": null,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "group": null,
+          "id": "rewrite",
+          "type": "script",
+          "name": "rewrite",
+          "resource": "echo rewrite",
+          "interactive": false,
+          "config": {
+            "inputs": {
+              "from_check": {
+                "from": "${nodes.check.value}",
+                "when": "nodes.check.value > 0"
+              }
+            },
+            "script": "echo rewrite"
+          },
+          "run_state": "completed",
+          "item_runs": [
+            {
+              "node_run_id": "node-run-2",
+              "node_id": "regions.branches.0.nodes.rewrite",
+              "item_key": "regions/0",
+              "attempt": 1,
+              "status": "skipped",
+              "failure_reason": null,
+              "start_timestamp": "2026-04-01T00:00:00Z",
+              "end_timestamp": "2026-04-01T00:00:00Z",
+              "elapsed_seconds": 0.0
+            },
+            {
+              "node_run_id": "node-run-5",
+              "node_id": "regions.branches.1.nodes.rewrite",
+              "item_key": "regions/1",
+              "attempt": 1,
+              "status": "completed",
+              "failure_reason": null,
+              "start_timestamp": "2026-04-01T00:00:00Z",
+              "end_timestamp": "2026-04-01T00:00:00Z",
+              "elapsed_seconds": 0.0
+            },
+            {
+              "node_run_id": "node-run-8",
+              "node_id": "regions.branches.2.nodes.rewrite",
+              "item_key": "regions/2",
+              "attempt": 1,
+              "status": "skipped",
+              "failure_reason": null,
+              "start_timestamp": "2026-04-01T00:00:00Z",
+              "end_timestamp": "2026-04-01T00:00:00Z",
+              "elapsed_seconds": 0.0
+            }
+          ],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": null,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        },
+        {
+          "group": null,
+          "id": "write",
+          "type": "agent",
+          "name": "write",
+          "resource": null,
+          "interactive": false,
+          "config": {
+            "inputs": {
+              "item": "${nodes.regions.output}"
+            },
+            "has_inline_prompt": true,
+            "prompt": "write ${item.value}"
+          },
+          "run_state": "completed",
+          "item_runs": [
+            {
+              "node_run_id": "node-run-3",
+              "node_id": "regions.branches.0.nodes.write",
+              "item_key": "regions/0",
+              "attempt": 1,
+              "status": "completed",
+              "failure_reason": null,
+              "start_timestamp": "2026-04-01T00:00:00Z",
+              "end_timestamp": "2026-04-01T00:00:00Z",
+              "elapsed_seconds": 0.0
+            },
+            {
+              "node_run_id": "node-run-6",
+              "node_id": "regions.branches.1.nodes.write",
+              "item_key": "regions/1",
+              "attempt": 1,
+              "status": "completed",
+              "failure_reason": null,
+              "start_timestamp": "2026-04-01T00:00:00Z",
+              "end_timestamp": "2026-04-01T00:00:00Z",
+              "elapsed_seconds": 0.0
+            },
+            {
+              "node_run_id": "node-run-9",
+              "node_id": "regions.branches.2.nodes.write",
+              "item_key": "regions/2",
+              "attempt": 1,
+              "status": "completed",
+              "failure_reason": null,
+              "start_timestamp": "2026-04-01T00:00:00Z",
+              "end_timestamp": "2026-04-01T00:00:00Z",
+              "elapsed_seconds": 0.0
+            }
+          ],
+          "failure_reason": null,
+          "elapsed_seconds": 0.0,
+          "attempt": null,
+          "max_attempts": null,
+          "recovery": null,
+          "integration": null,
+          "repair_runs": []
+        }
+      ],
+      "edges": [
+        {
+          "source": "regions",
+          "target": "check",
+          "kind": "data"
+        },
+        {
+          "source": "begin",
+          "target": "regions",
+          "kind": "data"
+        },
+        {
+          "source": "check",
+          "target": "rewrite",
+          "kind": "conditional",
+          "when": "nodes.check.value > 0"
+        },
+        {
+          "source": "regions",
+          "target": "write",
+          "kind": "data"
+        }
+      ],
+      "groups": {}
+    }
+  },
+  "runs_usage": {
+    "type": "run_usage",
+    "run_id": "run-fan-1",
+    "invocations": [
+      {
+        "node_id": "write",
+        "item_key": "regions/0",
+        "attempt": 1,
+        "served_model": "claude-sonnet-5-5",
+        "input_tokens": 11,
+        "output_tokens": 1,
+        "cache_write_tokens": null,
+        "cache_read_tokens": null,
+        "cache_status": "cold_start_expected"
+      },
+      {
+        "node_id": "write",
+        "item_key": "regions/1",
+        "attempt": 1,
+        "served_model": "claude-sonnet-5-5",
+        "input_tokens": 22,
+        "output_tokens": 1,
+        "cache_write_tokens": null,
+        "cache_read_tokens": null,
+        "cache_status": "cold_start_expected"
+      },
+      {
+        "node_id": "write",
+        "item_key": "regions/2",
+        "attempt": 1,
+        "served_model": "claude-sonnet-5-5",
+        "input_tokens": 33,
+        "output_tokens": 1,
+        "cache_write_tokens": null,
+        "cache_read_tokens": null,
+        "cache_status": "cold_start_expected"
+      }
+    ]
+  }
+}

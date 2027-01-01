@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Artalized
+Comment=The AI ecosystem for orchestrating agent pipelines to build anything.
+Exec=artalized_ui
+Icon=artalized_ui
+Terminal=false
+Categories=Development;

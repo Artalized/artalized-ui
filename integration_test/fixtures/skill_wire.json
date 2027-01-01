@@ -1,0 +1,35 @@
+{
+  "read_ok": {
+    "type": "skill.read_ok",
+    "workspace": "/ws",
+    "skill_ref": "analyse",
+    "content": "# Analyse\n\nReview the diff.\n",
+    "content_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "path": ".artalized/nodes/analyse/context.md",
+    "read_only": false
+  },
+  "read_only_read_ok": {
+    "type": "skill.read_ok",
+    "workspace": "/ws",
+    "skill_ref": "reference:judge",
+    "content": "# Judge\n",
+    "content_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "path": "platform:reference/nodes/judge/context.md",
+    "read_only": true,
+    "read_only_reason": "This skill ships with the platform and cannot be edited."
+  },
+  "write_ok": {
+    "type": "skill.write_ok",
+    "workspace": "/ws",
+    "skill_ref": "analyse",
+    "content_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "write_conflict": {
+    "type": "skill.write_error",
+    "workspace": "/ws",
+    "skill_ref": "analyse",
+    "code": "conflict",
+    "message": "The skill file changed since it was read.",
+    "current_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  }
+}

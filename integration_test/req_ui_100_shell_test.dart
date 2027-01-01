@@ -34,6 +34,7 @@ import 'helpers/fake_project_api_service.dart';
 import 'helpers/fake_running_pipelines_api_service.dart';
 import 'helpers/fake_secure_session_store.dart';
 import 'helpers/mock_server.dart';
+import 'helpers/pump_helpers.dart';
 import 'helpers/shell_navigation.dart';
 
 const _project = Project(
@@ -49,6 +50,14 @@ const _pipeline = Pipeline(
   id: 'pipe-100-shell',
   pipelineConfig: '.artalized/pipelines/shell.yaml',
   status: 'registered',
+);
+
+const _run = PipelineRun(
+  id: 'run-100-shell',
+  runNumber: 1,
+  branch: 'main',
+  status: 'running',
+  startedAt: '2026-01-01T00:00:00Z',
 );
 
 MockResponse _okHealth(MockRequest _) =>
@@ -75,7 +84,14 @@ Future<void> _pumpShellAt(WidgetTester tester, Size size) async {
       ),
       pipelineOverviewApiServiceFactory: () =>
           FakePipelineOverviewApiService(initialPipelines: const [_pipeline]),
-      runningPipelinesApiServiceFactory: () => FakeRunningPipelinesApiService(),
+      runningPipelinesApiServiceFactory: () => FakeRunningPipelinesApiService(
+        pipelinesByProject: {
+          _project.id: const [_pipeline],
+        },
+        runsByPipeline: {
+          _pipeline.id: const [_run],
+        },
+      ),
       incidentsApiServiceFactory: () => FakeIncidentsApiService(),
       packsApiServiceFactory: () => FakePacksApiService(),
       monitorServiceFactory: (_, _) => FakePipelineMonitorApiService(),
@@ -149,13 +165,28 @@ void main() {
       expect(find.byKey(WorkbenchShell.sidebarSlotKey), findsNothing);
     });
 
-    testWidgets('opening a pipeline from the overlaid sidebar closes it', (
+    testWidgets('opening a run from the overlaid sidebar closes it', (
       tester,
     ) async {
       await _pumpShellAt(tester, const Size(800, 900));
       await tester.tap(find.byKey(WorkbenchShell.sidebarExpandToggleKey));
       await tester.pumpAndSettle();
-      await openPipelineEditor(tester, _pipeline.id);
+      final row = find.descendant(
+        of: find.byKey(WorkbenchShell.sidebarSlotKey),
+        matching: find.byType(WorkbenchRunRow),
+      );
+      await pumpUntil(
+        tester,
+        () => row.evaluate().isNotEmpty,
+        description: 'the run in the sidebar',
+      );
+      await tester.tap(row);
+      // Not `pumpAndSettle`: a running run keeps its indicator moving.
+      await pumpUntil(
+        tester,
+        () => find.byType(PipelineMonitorScreen).evaluate().isNotEmpty,
+        description: 'the run on screen',
+      );
       expect(find.byKey(WorkbenchShell.sidebarSlotKey), findsNothing);
     });
 

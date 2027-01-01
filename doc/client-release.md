@@ -57,7 +57,7 @@ built on a newer Linux can need newer system libraries and then does not start o
 release never packages a Linux build made directly on the release machine:
 
 ```bash
-scripts/build-linux-package.sh --dist-dir dist/0.1.0+1
+scripts/build-linux-package.sh --dist-dir dist/0.1.1+2
 ```
 
 This runs the `linux` build of `scripts/release-ui.py` in a container with Ubuntu 22.04
@@ -65,11 +65,11 @@ This runs the `linux` build of `scripts/release-ui.py` in a container with Ubunt
 cache. It needs Docker or Podman. `scripts/release-ui.py` reads which library versions the bundle needs:
 with `--require-release-credentials` it refuses one that Ubuntu 22.04 cannot run, otherwise it warns.
 
-On the user's system the package needs GTK 3, libsecret and EGL, which desktop installations have. On a
+On the user's system the package needs GTK 3, libsecret, EGL and OpenGL ES, which desktop installations have. On a
 minimal Ubuntu or Debian:
 
 ```bash
-sudo apt install libgtk-3-0 libsecret-1-0 libegl1
+sudo apt install libgtk-3-0 libsecret-1-0 libegl1 libgles2
 ```
 
 ### Android
@@ -313,10 +313,10 @@ be published.
 Prove a built artifact runs before it is ever published:
 
 ```bash
-mkdir -p .temp/verify-ui && tar -xzf dist/0.1.0+1/artalized_ui-0.1.0+1-linux-x64.tar.gz -C .temp/verify-ui
-GOOGLE_CLIENT_SECRET=... python3 scripts/verify-ui-release-linux.py --tarball dist/0.1.0+1/artalized_ui-0.1.0+1-linux-x64.tar.gz
+mkdir -p .temp/verify-ui && tar -xzf dist/0.1.1+2/artalized_ui-0.1.1+2-linux-x64.tar.gz -C .temp/verify-ui
+GOOGLE_CLIENT_SECRET=... python3 scripts/verify-ui-release-linux.py --tarball dist/0.1.1+2/artalized_ui-0.1.1+2-linux-x64.tar.gz
 
-mkdir -p .temp/verify-web && tar -xzf dist/0.1.0+1/artalized_ui-0.1.0+1-web.tar.gz -C .temp/verify-web
+mkdir -p .temp/verify-web && tar -xzf dist/0.1.1+2/artalized_ui-0.1.1+2-web.tar.gz -C .temp/verify-web
 python3 -m http.server 8901 --bind 127.0.0.1 --directory .temp/verify-web/web &
 curl -sf http://127.0.0.1:8901/version.json
 ```

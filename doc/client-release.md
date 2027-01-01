@@ -74,8 +74,8 @@ where a confidential one is needed.
 
 ## Cutting a release
 
-This repository runs no GitHub Actions, so a release is cut on the owner's Linux
-machine with `scripts/release.sh`:
+A release is cut on the owner's Linux machine with `scripts/release.sh`, not by a workflow on
+GitHub:
 
 1. Bump `pubspec.yaml` with `scripts/release-ui.py --version X.Y.Z+B`, commit, and merge to
    `main`.

@@ -15,7 +15,9 @@
         "generation_error": null,
         "pipelines_shipped": 1,
         "pipelines_registered": 1,
-        "state": "installed"
+        "state": "installed",
+        "permissions": [],
+        "usable": true
       }
     ]
   },
@@ -33,7 +35,9 @@
         "generation_error": "Generated pack 'reference-generated' could not be produced by the extension 'reference': <traceback elided>\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)",
         "pipelines_shipped": 0,
         "pipelines_registered": 0,
-        "state": "installed"
+        "state": "installed",
+        "permissions": [],
+        "usable": true
       }
     ]
   }

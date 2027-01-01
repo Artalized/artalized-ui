@@ -15,8 +15,7 @@
 #
 # Cut a client release from the owner's machine and publish it on artalized.com.
 #
-# This repository runs no GitHub Actions, so a release is made here, not by a
-# tag workflow. In order, the script:
+# A release is made here, not by a workflow on GitHub. In order, the script:
 #
 #   1. refuses a tag that is not vX.Y.Z or disagrees with pubspec.yaml (scripts/release-ui.py
 #      --check-tag), an uncommitted tree, a tag that already exists, and missing credentials;

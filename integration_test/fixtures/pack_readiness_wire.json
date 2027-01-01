@@ -25,6 +25,13 @@
           }
         ]
       }
+    ],
+    "pack_permissions": [
+      {
+        "pack": "reference",
+        "permissions": [],
+        "usable": true
+      }
     ]
   },
   "pack_readiness": {

@@ -2,6 +2,8 @@
 
 # Artalized UI
 
+[![Test status](https://github.com/Artalized/artalized-ui/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/Artalized/artalized-ui/actions/workflows/ci.yml?query=branch%3Amain)
+
 The app for [Artalized](https://github.com/Artalized/artalized), which runs the work you do with AI as a
 fixed list of steps: a pipeline. In the app you see a pipeline as a graph, follow each step while it runs,
 and answer when it asks you something.

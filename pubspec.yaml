@@ -2,7 +2,7 @@ name: artalized_ui
 description: "Artalized multi-platform UI client (Flutter) for Linux, Windows, macOS, web, iOS, and Android."
 # Licensed under the Apache License 2.0; see LICENSE.
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.11.1
